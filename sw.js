@@ -1,12 +1,12 @@
 // 오프라인 지원 — 지하철에서도 앱과 음성이 동작하도록
 // 앱 파일을 고치면 VERSION 숫자를 올려 주세요 (새 버전이 폰에 반영됨)
-const VERSION = "je-v22";
+const VERSION = "je-v23";
 const SHELL = `${VERSION}-shell`;
 const AUDIO = "je-audio-2";     // 음성 파일 저장소 (주소의 ?h= 버전이 바뀌면 새로 받음)
 const RUNTIME = "je-runtime";   // 글꼴·라이브러리
 const SHELL_FILES = [
-  "./", "index.html", "parent.html", "css/style.css", "manifest.json",
-  "js/app.js", "js/parent.js", "js/config.js", "js/db.js", "js/srs.js", "js/audio.js", "js/speech.js", "js/ui.js", "js/celebrate.js", "js/pitch.js",
+  "./", "index.html", "parent.html", "css/style.css", "manifest.json", "manifest-parent.json",
+  "js/app.js", "js/parent.js", "js/config.js", "js/db.js", "js/srs.js", "js/audio.js", "js/speech.js", "js/ui.js", "js/celebrate.js", "js/push.js", "js/pitch.js",
   "data/words_g4.json", "data/words_g5.json", "data/words_g6.json", "icons/icon-192.png", "icons/icon-512.png",
 ];
 
@@ -81,3 +81,21 @@ async function audioResponse(req) {
     },
   });
 }
+
+// 🔔 푸시 알림 받기 (서버: Supabase Edge Function 'push')
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "지후 English", {
+    body: d.body || "", icon: "icons/icon-192.png", badge: "icons/icon-192.png",
+    tag: d.tag || "je", data: { url: d.url || "./" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) if (c.url.split("?")[0] === url.split("?")[0] && "focus" in c) return c.focus();
+    return self.clients.openWindow(url);
+  }));
+});

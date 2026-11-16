@@ -6,6 +6,9 @@
   <title>지후 English · 부모</title>
   <meta name="theme-color" content="#FFF6E9">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest-parent.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="지후 부모">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,5 +76,8 @@
   <main id="app" class="app viz-root"><p class="muted" style="text-align:center;padding-top:40vh">불러오는 중…</p></main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <script type="module" src="js/parent.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  </script>
 </body>
 </html>

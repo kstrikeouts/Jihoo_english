@@ -3,6 +3,7 @@ import { CONFIG } from "./config.js";
 import { DB } from "./db.js";
 import * as S from "./srs.js";
 import { ask, notice } from "./ui.js";
+import { pushState, enablePush, disablePush, testPush } from "./push.js";
 const ss = { get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} } };
 
 const $app = document.getElementById("app");
@@ -182,6 +183,8 @@ function render() {
 
     <h2>보상 약속</h2>
     <div class="card">${rewardsBlock(streak, grad)}</div>
+
+    ${DB.mode === "cloud" ? `<h2>🔔 알림</h2><div class="card stack" id="pushBox"></div>` : ""}
 
     ${DB.mode === "cloud" ? `<h2>가족</h2><div class="card stack" id="family"><p class="muted">불러오는 중…</p></div>` : ""}
 
@@ -454,7 +457,40 @@ async function familyBlock() {
 }
 
 // ═════════════════════════ 이벤트 ═════════════════════════
+// 🔔 부모님 폰 알림: 통과 즉시 + 밤 9시까지 안 했으면 한 번
+function pushBlock() {
+  const box = document.getElementById("pushBox");
+  if (!box) return;
+  const s = pushState();
+  const what = `<p style="font-size:15px;margin:0">지후가 하루치를 <b>통과하면 바로</b>, 밤 <b>9시까지 안 했으면</b> 한 번 알려 드려요. 지후 폰에는 아침 7:30 · 밤 9시에 독려 알림이 가요 (끝낸 날은 안 울림).</p>`;
+  if (s === "need-install") {
+    box.innerHTML = `${what}<p class="note">알림을 받으려면 이 페이지를 <b>홈 화면에 추가</b>해야 해요: 사파리 아래쪽 <b>공유(⬆️) → 홈 화면에 추가</b> → 홈 화면의 <b>지후 부모</b> 앱으로 열고 여기서 알림을 켜 주세요.</p>`;
+    return;
+  }
+  if (s === "unsupported") { box.innerHTML = `${what}<p class="note">이 브라우저는 알림을 지원하지 않아요. 아이폰 사파리(iOS 16.4 이상)나 크롬을 써 주세요.</p>`; return; }
+  if (s === "denied") { box.innerHTML = `${what}<p class="note">알림이 거부돼 있어요. 아이폰 <b>설정 → 알림 → 지후 부모</b> 에서 허용해 주세요.</p>`; return; }
+  box.innerHTML = `${what}
+    <p style="margin:0;font-size:16px">이 기기: ${s === "on" ? "<b>🔔 켜짐</b>" : "꺼짐"}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      ${s === "on" ? `<button class="btn small" id="pushTest">테스트 알림</button><button class="btn ghost small" id="pushOff">알림 끄기</button>`
+                   : `<button class="btn small" id="pushOn">이 기기에서 알림 받기</button>`}
+    </div><div class="err" id="pushErr"></div>`;
+  const err = (m) => { document.getElementById("pushErr").textContent = m; };
+  document.getElementById("pushOn")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try { await enablePush("parent"); notice("알림을 켰어요"); pushBlock(); } catch (x) { err(x.message); b.disabled = false; }
+  });
+  document.getElementById("pushOff")?.addEventListener("click", async () => { await disablePush().catch(() => {}); notice("이 기기 알림을 껐어요"); pushBlock(); });
+  document.getElementById("pushTest")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget; b.disabled = true;
+    try { const r = await testPush("parent"); notice(r.sent ? `알림을 보냈어요 (기기 ${r.sent}대)` : "보낼 기기가 없어요. 알림을 다시 켜 주세요"); }
+    catch (x) { err(x.message); }
+    b.disabled = false;
+  });
+}
+
 function bind() {
+  pushBlock();
   familyBlock();
   document.getElementById("refresh").onclick = load;
 

@@ -491,3 +491,9 @@ button.sync.test { background: #FFF1D6; color: #9A5B00; border-radius: 999px; pa
 
 /* 마이크 버튼 쉬는 중 (연타 방지) */
 #mic.cool { opacity: .55; pointer-events: none; filter: grayscale(.3); transition: opacity .2s; }
+
+/* 🔔 알림 켜기 카드 */
+.push-card { background: #EAF5FF; border: 2px solid #BFE0FF; display: flex; flex-direction: column; gap: 8px; }
+.push-card b { font-size: 20px; }
+.push-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.push-card .hint-btn { align-self: flex-end; }

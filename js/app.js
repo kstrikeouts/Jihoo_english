@@ -7,6 +7,7 @@ import { say, sayText, stopAll, fx, ListenPlayer, loadAudioManifest, mp3Count, m
 import { canRecognize, listenOnce, scoreSpeech, scoreSentence, relaxedJudge, normalize, karaokeMatch } from "./speech.js";
 import { ask } from "./ui.js";
 import { celebrate } from "./celebrate.js";
+import { pushState, enablePush } from "./push.js";
 
 const $app = document.getElementById("app");
 const $tabs = document.getElementById("tabs");
@@ -226,6 +227,41 @@ function stampBoard(highlight, around = highlight) {
 }
 
 // ── 홈 ───────────────────────────────────────────
+// 🔔 지후 폰: 알림 켜기 카드 (아침 7:30 · 밤 9시 독려) — 테스트 기기·체험 모드에선 안 보임
+function pushCardHTML() {
+  if (DB.mode !== "cloud" || DB.sandbox) return "";
+  const s = pushState();
+  if (s === "on" || s === "unsupported" || s === "local") return "";
+  try { if (localStorage.getItem("je.push.hide") === "1" && s !== "off") return ""; } catch {}
+  if (s === "need-install") return `<section class="card push-card"><b>🔔 알림을 받으려면</b>
+    <p>사파리 아래쪽 <b>공유 버튼(⬆️) → 홈 화면에 추가</b>를 누르고, 홈 화면의 지후 English 로 열어 주세요.</p>
+    <button class="hint-btn" id="pushHide">나중에</button></section>`;
+  if (s === "denied") return `<section class="card push-card"><b>🔕 알림이 꺼져 있어요</b>
+    <p>아이폰 <b>설정 → 알림 → 지후 English</b> 에서 '알림 허용'을 켜 주세요.</p>
+    <button class="hint-btn" id="pushHide">닫기</button></section>`;
+  return `<section class="card push-card"><b>🔔 알림 켜기</b>
+    <p>아침 7:30, 밤 9시에 오늘 공부를 알려 줄게! (다 끝낸 날엔 안 울려요)</p>
+    <button class="btn sky" id="pushOn">알림 켜기</button><div class="err" id="pushErr"></div></section>`;
+}
+function bindPushCard() {
+  document.getElementById("pushHide")?.addEventListener("click", () => {
+    try { localStorage.setItem("je.push.hide", "1"); } catch {}
+    document.querySelector(".push-card")?.remove();
+  });
+  document.getElementById("pushOn")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = "켜는 중…";
+    try {
+      await enablePush("kid");
+      const card = document.querySelector(".push-card");
+      if (card) card.innerHTML = `<b>🔔 알림이 켜졌어요!</b><p>아침 7:30, 밤 9시에 만나요 🦊</p>`;
+      setTimeout(() => document.querySelector(".push-card")?.remove(), 4000);
+    } catch (err) {
+      document.getElementById("pushErr").textContent = err.message;
+      b.disabled = false; b.textContent = "알림 켜기";
+    }
+  });
+}
+
 function renderHome() {
   const due = reviewDue().length;
   const doneRec = passedToday();
@@ -274,10 +310,12 @@ function renderHome() {
     <h1>${esc(callName())}, 안녕! 👋</h1>
     <p class="muted">레벨 ${lv} · 다음 레벨까지 ⭐ ${lv * 200 - totalXP()}</p>
     ${main}
+    ${pushCardHTML()}
     ${(() => { const b = blockOf(d || lastDay()); const n = passedDays().filter((r) => r.day >= b.from && r.day <= b.to).length;
       return `<h2>${gradeOf(b.from)} 도장판 <small class="muted" style="font-size:18px">${n}/${b.to - b.from + 1} · 전체 ${passed}/${lastDay()} Day</small></h2>`; })()}
     <div class="card">${stampBoard(d)}<p class="stamp-note">5일 배우고, 6일째는 🌟 복습 Day</p></div>`;
   document.getElementById("startL")?.addEventListener("click", () => startToday());
+  bindPushCard();
   document.getElementById("reLearn")?.addEventListener("click", () => startToday({ relearn: true }));
   document.getElementById("revOnly")?.addEventListener("click", () => startToday({ reviewOnly: true }));
   document.getElementById("toListen")?.addEventListener("click", () => { st.listen.list = "today"; go("listen"); });
