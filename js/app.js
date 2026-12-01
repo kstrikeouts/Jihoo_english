@@ -8,6 +8,7 @@ import { canRecognize, listenOnce, scoreSpeech, scoreSentence, relaxedJudge, nor
 import { ask } from "./ui.js";
 import { celebrate } from "./celebrate.js";
 import { pushState, enablePush } from "./push.js";
+import { azureReady, azureOff, assess, weakest, warmAzure, AZ_PASS } from "./azure.js";
 
 const $app = document.getElementById("app");
 const $tabs = document.getElementById("tabs");
@@ -65,6 +66,7 @@ async function start() {
   if (DB.mode === "cloud" && !DB.device) await pickDevice();
   DB.useDevice();
   try { await DB.loadLearner(); } catch (e) { return renderError(e.message); }
+  warmAzure();   // 발음 평가 준비 (실패해도 기존 방식으로 동작)
   const mig = DB.localSummary();
   if (mig) {
     const what = mig.passed ? `Day ${mig.lastDay}까지 통과 기록(단어 ${mig.words}개)` : `단어 ${mig.words}개 학습 기록`;
@@ -507,7 +509,7 @@ addEventListener("je-play", (e) => {
 });
 
 // 말하기 1번: 받아쓰기(+그래프용 마이크) — 어떤 경우에도 멈추지 않게 시간 제한·정리
-async function captureSpeech({ timeoutMs, onInterim, onLive }) {
+async function captureSpeech({ timeoutMs, onInterim, onLive, azureRef }) {
   const ctrl = {};
   st.speakCtrl = ctrl;
   st.speakAt = Date.now(); st.heardAny = false; st.stopping = false;
@@ -518,6 +520,7 @@ async function captureSpeech({ timeoutMs, onInterim, onLive }) {
   let watchdog;
   try {
     const interim = (t) => { if (t && t.trim()) st.heardAny = true; onInterim?.(t); };
+    if (azureRef) return { az: await assess({ reference: azureRef, timeoutMs, onInterim: interim, ctrl }) };
     const listen = () => listenOnce({ timeoutMs, onInterim: interim, ctrl });
     const guard = new Promise((_, no) => { watchdog = setTimeout(() => no(new Error("watchdog")), timeoutMs + 3000); });
     const alts = await Promise.race([listen(), guard]);
@@ -535,6 +538,59 @@ async function captureSpeech({ timeoutMs, onInterim, onLive }) {
   }
 }
 const micLocked = () => Date.now() < (st.micLockUntil || 0);
+
+// 🎯 말하기 1회 채점: Azure 발음 평가(소리 단위) → 안 되면 아이폰 받아쓰기(relaxedJudge)로 자동 대체
+// 결과: { pass, score(0~3), transcript, wrong[], missing[], az?, tip? }
+async function judgeSpeech({ target, keys = [], timeoutMs, onInterim }) {
+  if (azureReady()) {
+    try {
+      const { az } = await captureSpeech({ timeoutMs, onInterim, azureRef: target });
+      return azJudge(target, keys, az);
+    } catch (e) {
+      if (/no-speech|not-allowed/.test(e.message)) throw e;    // 말을 안 했거나 마이크 거부: 그대로 안내
+      azureOff();                                              // Azure 문제: 10분간 기존 방식 사용
+      if (!e.early) throw new Error("retry");                  // 이미 말했는데 채점 실패 → 다시 눌러 달라고 안내
+    }
+  }
+  const { alts } = await captureSpeech({ timeoutMs, onInterim });
+  return relaxedJudge(target, alts, keys);
+}
+function azJudge(target, keys, az) {
+  const w = weakest(az);
+  const short = target.split(/\s+/).filter(Boolean).length <= 2;
+  const keyMiss = keys.filter((k) => normalize(k).split(" ").some((x) =>
+    az.words.some((y) => normalize(y.word) === x && y.error === "Omission")));
+  const pass = az.pron >= AZ_PASS && az.comp >= (short ? 50 : 70) && !keyMiss.length;
+  const score = az.pron >= 85 ? 3 : az.pron >= AZ_PASS ? 2 : az.pron >= 35 ? 1 : 0;
+  return { pass, score, transcript: az.transcript, wrong: w.weak, missing: [...new Set([...w.missing, ...keyMiss])], az, tip: w.tip };
+}
+// 채점 결과 문구
+function judgeMsg(r, okTail = "정확해요! 👍") {
+  if (r.az) {
+    const head = `발음 ${r.az.pron}점`;
+    if (r.pass) return `${head} — ${okTail}`;
+    const bad = r.missing.length ? `빠진 말: "${r.missing.slice(0, 3).join(", ")}"` : r.tip || (r.wrong.length ? `"${r.wrong.slice(0, 3).join(", ")}" 부분을 또렷하게!` : "조금 더 또박또박!");
+    return `${head} (통과 ${AZ_PASS}점) · ${bad}`;
+  }
+  if (r.pass) return `"${r.transcript}" — ${okTail}`;
+  const bad = r.missing?.length ? r.missing : (r.wrong || []).slice(0, 3);
+  return r.transcript ? `"${r.transcript}" 라고 들렸어요. ${bad.length ? `"${bad.join(", ")}" 부분을 또렷하게!` : "빠진 말 없이 다시!"}` : "잘 안 들렸어요. 조금 더 크게!";
+}
+const judgeTranscript = (r) => (r.az ? `${r.transcript} [발음 ${r.az.pron}]` : r.transcript);
+function karaFinal(r) {
+  if (!r.az) return karaUpdate(r.transcript, true);
+  const el = document.getElementById("kara"); if (!el) return;
+  const words = r.az.words.filter((w) => w.error !== "Insertion");
+  const spans = [...el.querySelectorAll(".kw")];
+  spans.forEach((s, i) => {
+    const key = normalize(s.textContent);
+    const w = words.length === spans.length ? words[i] : words.find((x) => normalize(x.word) === key);
+    const good = w && w.error !== "Omission" && w.acc >= AZ_PASS;
+    s.classList.remove("sung");
+    s.classList.toggle("good", !!good);
+    s.classList.toggle("miss", !good);
+  });
+}
 // 말하는 중에 마이크 버튼을 다시 누르면 '다 말했어요'
 // 단, 너무 빨리 누르면(시작 1.5초 안, 또는 아직 아무 말도 안 들렸을 때 3초 안) 무시하고 끝까지 말하도록 안내
 function stopSpeaking(force) {
@@ -555,7 +611,7 @@ function stopSpeaking(force) {
 }
 
 // ═════════════ 따라 말하기: 정확도 판정 + 억양·강세 그래프 ═════════════
-const selfMode = () => !canRecognize; // 받아쓰기 기능 자체가 없는 브라우저만 스스로 체크 (아이폰 사파리는 항상 판정)
+const selfMode = () => !canRecognize && !azureReady(); // 받아쓰기 기능 자체가 없는 브라우저만 스스로 체크 (아이폰 사파리는 항상 판정)
 const MIC_HELP = "받아쓰기가 꺼져 있어요. 아이폰 설정 → 일반 → 키보드 → '받아쓰기 활성화'를 켜고, 마이크 허용을 눌러 주세요. 그다음 🎤를 다시 눌러요";
 const isMicOff = (e) => /not-allowed|service-not-allowed|unsupported/.test(e?.message || "");
 
@@ -602,15 +658,17 @@ function makeSpeaker(w) {
     heard.textContent = "듣고 있어요… 말해 보세요!";
     document.querySelector(".wordcard")?.classList.add("speaking");
     karaReset();
-    let res;
+    let r;
     try {
-      res = await captureSpeech({
+      r = await judgeSpeech({
+        target, keys: sp.kind === "w" ? [] : sentenceParts(w).keys,
         timeoutMs: sp.kind === "w" ? 6000 : 9000,
         onInterim: (t) => karaUpdate(t),
       });
     } catch (e) {
       document.getElementById("kara")?.classList.remove("listening"); karaUpdate("");
       if (isMicOff(e)) heard.textContent = MIC_HELP;
+      else if (e.message === "retry") heard.textContent = "채점이 잠깐 안 됐어요. 🎤를 눌러 한 번만 더 말해 줘요!";
       else heard.textContent = "잘 안 들렸어요. 🎤 버튼을 누르고 다시 말해 볼까요?";
       return false;
     } finally {
@@ -619,20 +677,12 @@ function makeSpeaker(w) {
       if (m) { m.classList.remove("on"); m.textContent = label; }
       document.querySelector(".wordcard")?.classList.remove("speaking");
     }
-    const alts = res.alts;
     document.getElementById("kara")?.classList.remove("listening");
-    // 정확도 판정
-    let ok, transcript;
-    const r = relaxedJudge(target, alts, sp.kind === "w" ? [] : sentenceParts(w).keys);
-    ok = r.pass; transcript = r.transcript;
-    karaUpdate(transcript, true);
-    record(w, { mode: sp.kind === "w" ? "speak" : "chunk_speak", phase: "practice", correct: ok, score: ok ? 3 : 1, transcript });
-    if (ok) { fx("ok"); heard.textContent = `"${transcript}" — 정확해요! 👍`; sp.fails = 0; }
-    else {
-      sp.fails++;
-      const tip = sp.kind === "w" ? "다시 또박또박!" : r.wrong.length ? `"${r.wrong.slice(0, 3).join(", ")}" 부분을 또렷하게!` : "빠진 말 없이 다시!";
-      heard.textContent = transcript ? `"${transcript}" 라고 들렸어요. ${tip}` : "잘 안 들렸어요. 조금 더 크게!";
-    }
+    const ok = r.pass;
+    karaFinal(r);
+    record(w, { mode: sp.kind === "w" ? "speak" : "chunk_speak", phase: "practice", correct: ok, score: r.score, transcript: judgeTranscript(r) });
+    heard.textContent = judgeMsg(r);
+    if (ok) { fx("ok"); sp.fails = 0; } else sp.fails++;
     return ok;
   };
   return sp;
@@ -758,7 +808,7 @@ function testPhase(d) {
   const order = S.shuffle(isReviewDay(d) ? S.shuffle(ws).slice(0, 6) : ws)
     .filter((w) => orderTokens(w).length >= 3).map((w) => ({ type: "test", id: w.id, mode: "order", part: 3 }));
   // 4부: 문장 말하기 (마이크·받아쓰기가 될 때만) — 학습 Day 3문장, 복습 Day 5문장
-  const talk = canRecognize
+  const talk = (canRecognize || azureReady())
     ? S.shuffle(ws).slice(0, isReviewDay(d) ? 5 : 3).map((w) => ({ type: "test", id: w.id, mode: "chunk_speak", part: 4 })) : [];
   st.L.test = { day: d, results: [], total: choice.length + spell.length + order.length + talk.length };
   const steps = [{ type: "testintro", day: d, n1: choice.length, n2: spell.length, n3: order.length, n4: talk.length }, ...choice,
@@ -1055,23 +1105,19 @@ function quizSentence(step, w) {
     document.querySelector(".wordcard")?.classList.add("speaking");
     karaReset();
     try {
-      const { alts } = await captureSpeech({ timeoutMs: 9000, onInterim: (t) => karaUpdate(t) });
-      const r = relaxedJudge(target, alts, keys);
+      const r = await judgeSpeech({ target, keys, timeoutMs: 9000, onInterim: (t) => karaUpdate(t) });
       document.getElementById("kara")?.classList.remove("listening");
-      karaUpdate(r.transcript, true);
+      karaFinal(r);
       tries++;
       stars.textContent = "⭐".repeat(r.score) + "☆".repeat(3 - r.score);
+      heard.textContent = judgeMsg(r, "정확해요!");
       if (r.pass) {
         answered = true;
-        heard.textContent = `"${r.transcript}" — 정확해요!`;
-        answer(step, w, true, false, { score: 3, transcript: r.transcript, quiet: true });
-      } else {
-        const bad = r.missing.length ? r.missing : r.wrong.slice(0, 3);
-        heard.textContent = r.transcript ? `"${r.transcript}" 라고 들렸어요. ${bad.length ? `"${bad.join(", ")}" 부분을 또렷하게!` : "빠진 말 없이 다시!"}` : "잘 안 들렸어요. 조금 더 크게!";
-        if (tries >= 5) giveUp();
-      }
+        answer(step, w, true, false, { score: r.score, transcript: judgeTranscript(r), quiet: true });
+      } else if (tries >= 5) giveUp();
     } catch (e) {
       if (isMicOff(e)) heard.textContent = MIC_HELP;
+      else if (e.message === "retry") heard.textContent = "채점이 잠깐 안 됐어요. 🎤를 눌러 한 번만 더 읽어 줘요!";
       else {
         heard.textContent = "잘 안 들렸어요. 버튼을 누르고 다시 읽어 보세요";
         tries++; if (tries >= 5) giveUp();
@@ -1127,14 +1173,14 @@ function quizSpeak(step, w) {
     const mic = document.getElementById("mic"), stars = document.getElementById("stars"), heard = document.getElementById("heard");
     mic.classList.add("on"); heard.textContent = "듣고 있어요…";
     try {
-      const r = relaxedJudge(en, (await captureSpeech({ timeoutMs: 6000 })).alts);
+      const r = await judgeSpeech({ target: en, timeoutMs: 6000 });
       tries++;
       stars.textContent = "⭐".repeat(r.score) + "☆".repeat(3 - r.score);
-      heard.textContent = `"${r.transcript}" 라고 들렸어요`;
+      heard.textContent = r.az ? `발음 ${r.az.pron}점` : `"${r.transcript}" 라고 들렸어요`;
       if (r.pass || tries >= 2) {   // 정확할 때만 정답. 두 번 틀리면 정답을 보여 주고 '틀림'으로 기록
         answered = true;
         document.getElementById("ans").classList.remove("hidden");
-        answer(step, w, r.pass, false, { score: r.score, transcript: r.transcript });
+        answer(step, w, r.pass, false, { score: r.score, transcript: judgeTranscript(r) });
       } else heard.textContent += " · 한 번 더!";
     } catch (e) {
       heard.textContent = isMicOff(e) ? MIC_HELP : "잘 안 들렸어요. 다시 눌러 주세요";

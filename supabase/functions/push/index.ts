@@ -199,6 +199,19 @@ Deno.serve(async (req) => {
     const url = new URL(req.url);
     if (req.method === "GET") {
       if (url.searchParams.has("vapid")) return json({ publicKey: (await vapidKeys()).publicKey });
+      if (url.searchParams.has("speech")) { // Azure 발음 평가용 10분짜리 토큰 (로그인한 가족만)
+        const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+        const { data, error } = await db.auth.getUser(jwt);
+        if (error || !data.user) return json({ error: "로그인이 필요해요" }, 401);
+        const key = Deno.env.get("AZURE_SPEECH_KEY"), region = Deno.env.get("AZURE_SPEECH_REGION") || "koreacentral";
+        if (!key) return json({ error: "AZURE_SPEECH_KEY 가 설정되지 않았어요" }, 501);
+        if (/^https?:/i.test(key.trim())) return json({ error: "AZURE_SPEECH_KEY 에 키 대신 주소가 들어가 있어요" }, 501);
+        const r = await fetch(`https://${region}.api.cognitive.microsoft.com/sts/v1.0/issueToken`, {
+          method: "POST", headers: { "Ocp-Apim-Subscription-Key": key, "Content-Length": "0" },
+        });
+        if (!r.ok) return json({ error: `Azure 토큰 발급 실패 (${r.status})` }, 502);
+        return json({ token: await r.text(), region });
+      }
       return json({ ok: true });
     }
     const body = await req.json().catch(() => ({}));
