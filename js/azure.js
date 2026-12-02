@@ -6,7 +6,7 @@ import { CONFIG } from "./config.js";
 import { DB } from "./db.js";
 
 const SDK_URL = "https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.52.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js";
-export const AZ_PASS = 60;          // 통과 기준: 발음 종합 점수 (0~100). 아이 목소리를 고려해 너그럽게 시작
+export const AZ_PASS = 70;          // 통과 기준: 발음 종합 점수 (0~100)
 let sdkP = null, tok = null, offUntil = 0;
 
 export const azureReady = () => DB.mode === "cloud" && !DB.sandbox && !!DB.user && Date.now() > offUntil && navigator.onLine;
