@@ -191,13 +191,21 @@ export function fx(kind) {
       // 빠-바-바-밤! 빠바밤~ (통과 팡파르)
       fanfare: [[523, 0, 0.14], [523, 0.15, 0.14], [523, 0.3, 0.14], [659, 0.45, 0.4], [587, 0.9, 0.14], [659, 1.05, 0.14],
                 [784, 1.2, 0.7], [1047, 1.2, 0.7], [1319, 1.5, 0.6]],
+      // 버튼 누를 때 "똑" (아주 짧고 작게)
+      tap: [[1200, 0, 0.05]],
+      // 연타할 때 "뿅-" (낮게 내려가는 소리로 천천히 하라는 신호)
+      slow: [[520, 0, 0.12], [390, 0.1, 0.18]],
+      // 90점 이상: 반짝반짝 올라가는 소리 + 화음
+      excellent: [[784, 0, 0.12], [988, 0.08, 0.12], [1175, 0.16, 0.12], [1568, 0.26, 0.5], [2093, 0.38, 0.6],
+                  [1047, 0.38, 0.6], [1319, 0.38, 0.6]],
     }[kind];
+    const vol = { tap: 0.05, slow: 0.1, excellent: 0.14 }[kind] ?? (kind === "fanfare" ? 0.16 : 0.18);
     seq.forEach(([f, at, len]) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = kind === "fanfare" ? "triangle" : "sine"; o.frequency.value = f;
+      o.type = kind === "fanfare" || kind === "excellent" || kind === "tap" ? "triangle" : "sine"; o.frequency.value = f;
       const t = ctx.currentTime + at;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(kind === "fanfare" ? 0.16 : 0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(vol, t + (kind === "tap" ? 0.005 : 0.02));
       g.gain.exponentialRampToValueAtTime(0.0001, t + len);
       o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + 0.02);
     });

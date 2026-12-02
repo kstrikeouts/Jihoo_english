@@ -564,6 +564,23 @@ function azJudge(target, keys, az) {
   const score = az.pron >= 85 ? 3 : az.pron >= AZ_PASS ? 2 : az.pron >= 35 ? 1 : 0;
   return { pass, score, transcript: az.transcript, wrong: w.weak, missing: [...new Set([...w.missing, ...keyMiss])], az, tip: w.tip };
 }
+// 🌟 90점 이상: Excellent!!! 효과 (95점 이상은 PERFECT!)
+function cheerIfGreat(r) {
+  const pron = r?.az?.pron;
+  if (!r?.pass || pron == null || pron < 90) return false;
+  fx("excellent");
+  const big = pron >= 95 ? "PERFECT!" : "Excellent!!!";
+  document.querySelector(".excel")?.remove();
+  const el = document.createElement("div");
+  el.className = "excel";
+  el.innerHTML = `<div class="excel-word">${big}</div><div class="excel-score">발음 ${pron}점 🌟</div>`
+    + Array.from({ length: 14 }, (_, i) => `<i style="--a:${i * (360 / 14)}deg;--d:${70 + (i % 3) * 30}px">${["⭐", "✨", "🌟"][i % 3]}</i>`).join("");
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1700);
+  if (st.L?.session) { st.L.session.xp += 2; }   // 보너스 XP
+  return true;
+}
+
 // 채점 결과 문구
 function judgeMsg(r, okTail = "정확해요! 👍") {
   if (r.az) {
@@ -682,7 +699,7 @@ function makeSpeaker(w) {
     karaFinal(r);
     record(w, { mode: sp.kind === "w" ? "speak" : "chunk_speak", phase: "practice", correct: ok, score: r.score, transcript: judgeTranscript(r) });
     heard.textContent = judgeMsg(r);
-    if (ok) { fx("ok"); sp.fails = 0; } else sp.fails++;
+    if (ok) { if (!cheerIfGreat(r)) fx("ok"); sp.fails = 0; } else sp.fails++;
     return ok;
   };
   return sp;
@@ -1112,6 +1129,7 @@ function quizSentence(step, w) {
       stars.textContent = "⭐".repeat(r.score) + "☆".repeat(3 - r.score);
       heard.textContent = judgeMsg(r, "정확해요!");
       if (r.pass) {
+        cheerIfGreat(r);
         answered = true;
         answer(step, w, true, false, { score: r.score, transcript: judgeTranscript(r), quiet: true });
       } else if (tries >= 5) giveUp();
@@ -1177,6 +1195,7 @@ function quizSpeak(step, w) {
       tries++;
       stars.textContent = "⭐".repeat(r.score) + "☆".repeat(3 - r.score);
       heard.textContent = r.az ? `발음 ${r.az.pron}점` : `"${r.transcript}" 라고 들렸어요`;
+      cheerIfGreat(r);
       if (r.pass || tries >= 2) {   // 정확할 때만 정답. 두 번 틀리면 정답을 보여 주고 '틀림'으로 기록
         answered = true;
         document.getElementById("ans").classList.remove("hidden");
@@ -1445,3 +1464,49 @@ async function renderRewards() {
 }
 
 boot();
+
+// ═════════════ 👆 버튼 클릭음 + 연타 방지 ═════════════
+// - 모든 버튼에 작은 "똑" 소리
+// - 같은 버튼을 0.7초 안에 또 누르면 무시 + 버튼이 살짝 흔들림
+// - 2초 안에 3번 넘게 연타하면 🐢 "천천히~" 말풍선 (스펠링 알파벳·문장 조각처럼 빨리 눌러야 하는 버튼은 제외)
+(() => {
+  const FAST_OK = ".tile, .slot, .otok, #undo";   // 빨리 눌러도 되는 버튼
+  let lastKey = "", lastAt = 0, mash = [], turtleAt = 0;
+  // 같은 버튼 판별: id, 아니면 data-* 값과 글자 (재생 중 표시처럼 바뀌는 class 는 쓰지 않음)
+  const keyOf = (b) => b.id || `${Object.entries(b.dataset).map(([k, v]) => k + "=" + v).join("&")}|${b.textContent.trim().slice(0, 20)}`;
+  const turtle = () => {
+    if (Date.now() - turtleAt < 8000) return;
+    turtleAt = Date.now();
+    fx("slow");
+    document.querySelector(".turtle")?.remove();
+    const t = document.createElement("div");
+    t.className = "turtle";
+    t.innerHTML = `<span>🐢</span><b>천천히~ 한 번만 눌러도 돼요!</b>`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2200);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button, .opt");
+    if (!b || b.disabled) return;
+    if (b.id === "mic") return;                         // 마이크는 따로 연타 방지가 있음 (녹음 중 소리 안 냄)
+    const now = Date.now();
+    if (b.matches(FAST_OK)) { fx("tap"); return; }
+    const key = keyOf(b);
+    if (key === lastKey && now - lastAt < 700) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      b.classList.remove("wiggle"); void b.offsetWidth; b.classList.add("wiggle");
+      mash = mash.filter((t) => now - t < 2000); mash.push(now);
+      if (mash.length >= 2) turtle();
+      return;
+    }
+    lastKey = key; lastAt = now;
+    fx("tap");
+  }, true);
+  // 마이크: 결과 직후 쉬는 시간에 누르면 거북이 안내
+  document.addEventListener("click", (e) => {
+    const m = e.target.closest("#mic");
+    if (!m || !m.classList.contains("cool")) return;
+    mash = mash.filter((t) => Date.now() - t < 2000); mash.push(Date.now());
+    if (mash.length >= 2) turtle();
+  }, true);
+})();
