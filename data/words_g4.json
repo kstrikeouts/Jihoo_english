@@ -15,7 +15,9 @@
    "emoji": "🌅",
    "example": "I get up at seven.",
    "example_ko": "나는 7시에 일어나.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**get up** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**짧은 e** → '에' · g**e**t · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0002",
@@ -27,7 +29,9 @@
    "emoji": "🥞",
    "example": "I eat breakfast with my family.",
    "example_ko": "나는 가족과 아침을 먹어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ea** → '에' (여기선 짧게) · br**ea**kfast · br**ea**d, h**ea**vy"
   },
   {
    "id": "g4-0003",
@@ -39,7 +43,9 @@
    "emoji": "🧼",
    "example": "Wash your hands.",
    "example_ko": "손을 씻어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **sh** — 입술을 내밀고 바람만 '쉬-'",
+   "tip_phonics": "**sh** → '쉬' · wa**sh** · bru**sh**, **sh**oes"
   },
   {
    "id": "g4-0004",
@@ -51,7 +57,9 @@
    "emoji": "🪥",
    "example": "I brush my teeth.",
    "example_ko": "나는 이를 닦아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**br** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**sh** → '쉬' · bru**sh** · wa**sh**, **sh**oes"
   },
   {
    "id": "g4-0005",
@@ -63,7 +71,9 @@
    "emoji": "🐓",
    "example": "I go to bed early.",
    "example_ko": "나는 일찍 자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ear** → '어r' (혀를 말아요) · **ear**ly · l**ear**n, **ear**th"
   },
   {
    "id": "g4-0006",
@@ -75,7 +85,9 @@
    "emoji": "😰",
    "example": "Hurry up! You're late.",
    "example_ko": "서둘러! 너 늦었어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **l** — 혀끝을 윗니 뒤에 붙였다 떼요",
+   "tip_phonics": "**a_e** → '에이' (끝 e는 소리 없이, a를 길게) · l**a**t**e** · s**a**f**e**, n**a**m**e**"
   },
   {
    "id": "g4-0007",
@@ -87,7 +99,9 @@
    "emoji": "🚸",
    "example": "I go to school at eight.",
    "example_ko": "나는 8시에 학교에 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**to** — 약하고 짧게 · **school**에 힘을 줘요",
+   "tip_phonics": "**oo** → '우-' 길게 · sch**oo**l · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0008",
@@ -99,7 +113,9 @@
    "emoji": "⌚",
    "example": "What time is it?",
    "example_ko": "몇 시야?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **m** — 입술을 닫고 '음'으로 끝내요",
+   "tip_phonics": "**i_e** → '아이' (끝 e는 소리 없이, i를 길게) · t**i**m**e** · b**i**k**e**, wr**i**t**e**"
   },
   {
    "id": "g4-0009",
@@ -111,7 +127,9 @@
    "emoji": "🕰️",
    "example": "Look at the clock.",
    "example_ko": "시계를 봐.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**cl** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ck** → '크' 한 소리 · clo**ck** · so**ck**s, si**ck**"
   },
   {
    "id": "g4-0010",
@@ -123,7 +141,9 @@
    "emoji": "⏳",
    "example": "I play games for an hour.",
    "example_ko": "나는 한 시간 동안 게임을 해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**h** — 소리 안 나는 조용한 글자예요",
+   "tip_phonics": "**ou** → '아우' · h**ou**r · cl**ou**dy, h**ou**se"
   },
   {
    "id": "g4-0011",
@@ -135,7 +155,9 @@
    "emoji": "🌄",
    "example": "Good morning!",
    "example_ko": "좋은 아침!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**or** → '오r' (혀를 살짝 말아요) · m**or**ning · st**or**e, do**or**"
   },
   {
    "id": "g4-0012",
@@ -147,7 +169,9 @@
    "emoji": "🌃",
    "example": "Good night, Mom.",
    "example_ko": "안녕히 주무세요, 엄마.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**igh** → '아이' · n**igh**t · l**igh**t, h**igh**"
   },
   {
    "id": "g4-0013",
@@ -159,7 +183,9 @@
    "emoji": "🍱",
    "example": "Lunch is ready!",
    "example_ko": "점심 준비됐어!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **l** — 혀끝을 윗니 뒤에 붙였다 떼요",
+   "tip_phonics": "**ch** → '취' · lun**ch** · **ch**air, ri**ch**"
   },
   {
    "id": "g4-0014",
@@ -171,7 +197,9 @@
    "emoji": "🌙",
    "example": "I go to bed at nine.",
    "example_ko": "나는 9시에 자러 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**to** — 약하고 짧게 · **bed**에 힘을 줘요",
+   "tip_phonics": "**짧은 e** → '에' · b**e**d · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0015",
@@ -183,7 +211,9 @@
    "emoji": "🌕",
    "example": "I have piano class on Monday.",
    "example_ko": "나는 월요일에 피아노 수업이 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · mond**ay** · tod**ay**, frid**ay**"
   },
   {
    "id": "g4-0016",
@@ -195,7 +225,9 @@
    "emoji": "🔥",
    "example": "See you on Tuesday.",
    "example_ko": "화요일에 보자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · tuesd**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0017",
@@ -207,7 +239,9 @@
    "emoji": "💧",
    "example": "Today is Wednesday.",
    "example_ko": "오늘은 수요일이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · wednesd**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0018",
@@ -219,7 +253,9 @@
    "emoji": "🌳",
    "example": "I swim on Thursday.",
    "example_ko": "나는 목요일에 수영을 해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**ay** → '에이' · thursd**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0019",
@@ -231,7 +267,9 @@
    "emoji": "🗓️",
    "example": "There are seven days in a week.",
    "example_ko": "일주일은 7일이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ee** → '이-' 길게 · w**ee**k · ch**ee**se, str**ee**t"
   },
   {
    "id": "g4-0020",
@@ -243,7 +281,9 @@
    "emoji": "📆",
    "example": "What day is it today?",
    "example_ko": "오늘 무슨 요일이야?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○● 2박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · tod**ay** · mond**ay**, frid**ay**"
   },
   {
    "id": "g4-0021",
@@ -255,7 +295,9 @@
    "emoji": "⏭️",
    "example": "See you tomorrow.",
    "example_ko": "내일 봐.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○●○ 3박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0022",
@@ -267,7 +309,9 @@
    "emoji": "🪙",
    "example": "I love Friday.",
    "example_ko": "나는 금요일이 정말 좋아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ay** → '에이' · frid**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0023",
@@ -279,7 +323,9 @@
    "emoji": "🪨",
    "example": "Let's play on Saturday.",
    "example_ko": "토요일에 놀자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0024",
@@ -291,7 +337,9 @@
    "emoji": "☀️",
    "example": "I go to church on Sunday.",
    "example_ko": "나는 일요일에 교회에 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · sund**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0025",
@@ -303,7 +351,9 @@
    "emoji": "🎡",
    "example": "What do you do on the weekend?",
    "example_ko": "너는 주말에 뭐 해?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ee** → '이-' 길게 · w**ee**kend · ch**ee**se, str**ee**t"
   },
   {
    "id": "g4-0026",
@@ -315,7 +365,9 @@
    "emoji": "⏮️",
    "example": "I was sick yesterday.",
    "example_ko": "나는 어제 아팠어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0027",
@@ -327,7 +379,9 @@
    "emoji": "🔁",
    "example": "I read books every day.",
    "example_ko": "나는 매일 책을 읽어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **every**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0028",
@@ -339,7 +393,9 @@
    "emoji": "🎒",
    "example": "Let's play soccer after school.",
    "example_ko": "방과 후에 축구 하자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **school**에 힘을 줘요",
+   "tip_phonics": "**oo** → '우-' 길게 · sch**oo**l · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0029",
@@ -351,7 +407,9 @@
    "emoji": "🌦️",
    "example": "How's the weather today?",
    "example_ko": "오늘 날씨 어때?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 '드' 소리를 울려요",
+   "tip_phonics": "**ea** → '에' (여기선 짧게) · w**ea**ther · br**ea**d, h**ea**vy"
   },
   {
    "id": "g4-0030",
@@ -363,7 +421,9 @@
    "emoji": "☁️",
    "example": "It's cloudy today.",
    "example_ko": "오늘은 흐려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ou** → '아우' · cl**ou**dy · h**ou**r, h**ou**se"
   },
   {
    "id": "g4-0031",
@@ -375,7 +435,9 @@
    "emoji": "🌬️",
    "example": "It's windy outside.",
    "example_ko": "밖에 바람이 불어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · wind**y** · hobb**y**, happ**y**"
   },
   {
    "id": "g4-0032",
@@ -387,7 +449,9 @@
    "emoji": "❄️",
    "example": "It's snowy. Let's make a snowman.",
    "example_ko": "눈이 와. 눈사람 만들자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ow** → '오우' · sn**ow**y · wind**ow**, sl**ow**"
   },
   {
    "id": "g4-0033",
@@ -399,7 +463,9 @@
    "emoji": "🥵",
    "example": "It's hot in summer.",
    "example_ko": "여름에는 더워.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**짧은 o** → '아' · h**o**t · d**o**ll, **o**n"
   },
   {
    "id": "g4-0034",
@@ -411,7 +477,9 @@
    "emoji": "🥶",
    "example": "It's cold. Wear your coat.",
    "example_ko": "추워. 코트 입어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **d** — 살짝 닿기만 하고 짧게 끝내요",
+   "tip_phonics": "**old** → '오울' · c**old** · h**old**"
   },
   {
    "id": "g4-0035",
@@ -423,7 +491,9 @@
    "emoji": "🧥",
    "example": "Put on your jacket.",
    "example_ko": "재킷을 입어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**put on** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0036",
@@ -435,7 +505,9 @@
    "emoji": "🌸",
    "example": "Flowers come out in spring.",
    "example_ko": "봄에는 꽃이 피어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**spr** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ng** → 코로 '응' · spri**ng** · lo**ng**, so**ng**"
   },
   {
    "id": "g4-0037",
@@ -447,7 +519,9 @@
    "emoji": "🏖️",
    "example": "I go to the beach in summer.",
    "example_ko": "나는 여름에 바닷가에 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · summ**er** · wint**er**, wat**er**"
   },
   {
    "id": "g4-0038",
@@ -459,7 +533,9 @@
    "emoji": "🍁",
    "example": "Leaves turn red in fall.",
    "example_ko": "가을에는 나뭇잎이 빨개져.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**all** → '올' · f**all** · t**all**, sm**all**"
   },
   {
    "id": "g4-0039",
@@ -471,7 +547,9 @@
    "emoji": "⛄",
    "example": "It snows in winter.",
    "example_ko": "겨울에는 눈이 와.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · wint**er** · summ**er**, wat**er**"
   },
   {
    "id": "g4-0040",
@@ -483,7 +561,9 @@
    "emoji": "🍂",
    "example": "What's your favorite season?",
    "example_ko": "네가 제일 좋아하는 계절은 뭐야?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ea** → '이-' 길게 · s**ea**son · m**ea**t, cl**ea**n"
   },
   {
    "id": "g4-0041",
@@ -495,7 +575,9 @@
    "emoji": "🌤️",
    "example": "It's warm in spring.",
    "example_ko": "봄에는 따뜻해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **m** — 입술을 닫고 '음'으로 끝내요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0042",
@@ -507,7 +589,9 @@
    "emoji": "👞",
    "example": "Take off your shoes, please.",
    "example_ko": "신발을 벗어 주세요.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**take off** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**a_e** → '에이' (끝 e는 소리 없이, a를 길게) · t**a**k**e** · l**a**t**e**, s**a**f**e**"
   },
   {
    "id": "g4-0043",
@@ -519,7 +603,9 @@
    "emoji": "👕",
    "example": "I like your shirt.",
    "example_ko": "네 셔츠 마음에 들어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ir** → '어r' (혀를 말아요) · sh**ir**t · sk**ir**t, t**ir**ed"
   },
   {
    "id": "g4-0044",
@@ -531,7 +617,9 @@
    "emoji": "👖",
    "example": "My pants are too long.",
    "example_ko": "내 바지는 너무 길어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**짧은 a** → '애' · p**a**nts · h**a**t, b**a**nk"
   },
   {
    "id": "g4-0045",
@@ -543,7 +631,9 @@
    "emoji": "👗",
    "example": "She has a pink skirt.",
    "example_ko": "그녀는 분홍색 치마가 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**sk** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ir** → '어r' (혀를 말아요) · sk**ir**t · sh**ir**t, t**ir**ed"
   },
   {
    "id": "g4-0046",
@@ -555,7 +645,9 @@
    "emoji": "👟",
    "example": "These are my new shoes.",
    "example_ko": "이건 내 새 신발이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 벌처럼 '즈-' 울리며 끝내요",
+   "tip_phonics": "**sh** → '쉬' · **sh**oes · wa**sh**, bru**sh**"
   },
   {
    "id": "g4-0047",
@@ -567,7 +659,9 @@
    "emoji": "👒",
    "example": "Wear a hat. It's sunny.",
    "example_ko": "모자 써. 햇볕이 강해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**짧은 a** → '애' · h**a**t · p**a**nts, b**a**nk"
   },
   {
    "id": "g4-0048",
@@ -579,7 +673,9 @@
    "emoji": "🧦",
    "example": "Where are my socks?",
    "example_ko": "내 양말 어디 있어?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**ck** → '크' 한 소리 · so**ck**s · clo**ck**, si**ck**"
   },
   {
    "id": "g4-0049",
@@ -591,7 +687,9 @@
    "emoji": "👚",
    "example": "I like your clothes.",
    "example_ko": "네 옷 마음에 들어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 '드' 소리를 울려요",
+   "tip_phonics": "**th** → 혀를 이 사이에 두고 울리는 소리 (th) · clo**th**es · **th**an, **th**is"
   },
   {
    "id": "g4-0050",
@@ -603,7 +701,9 @@
    "emoji": "🛒",
    "example": "I want to buy a ball.",
    "example_ko": "나는 공을 사고 싶어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": null
   },
   {
    "id": "g4-0051",
@@ -615,7 +715,9 @@
    "emoji": "🏷️",
    "example": "They sell toys here.",
    "example_ko": "여기서 장난감을 팔아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **l** — 혀끝을 윗니 뒤에 붙인 채 끝내요",
+   "tip_phonics": "**짧은 e** → '에' · s**e**ll · d**e**sk, l**e**g"
   },
   {
    "id": "g4-0052",
@@ -627,7 +729,9 @@
    "emoji": "💰",
    "example": "I don't have money.",
    "example_ko": "나는 돈이 없어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ey** → '이' · mon**ey** · monk**ey**, k**ey**"
   },
   {
    "id": "g4-0053",
@@ -639,7 +743,9 @@
    "emoji": "🏪",
    "example": "Let's go to the store.",
    "example_ko": "가게에 가자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**st** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**or** → '오r' (혀를 살짝 말아요) · st**or**e · do**or**, sh**or**t"
   },
   {
    "id": "g4-0054",
@@ -651,7 +757,9 @@
    "emoji": "🪆",
    "example": "This doll is cute.",
    "example_ko": "이 인형은 귀여워.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **l** — 혀끝을 윗니 뒤에 붙인 채 끝내요",
+   "tip_phonics": "**짧은 o** → '아' · d**o**ll · h**o**t, **o**n"
   },
   {
    "id": "g4-0055",
@@ -663,7 +771,9 @@
    "emoji": "💵",
    "example": "How much is it?",
    "example_ko": "이거 얼마예요?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **much**에 힘을 줘요",
+   "tip_phonics": "**ch** → '취' · mu**ch** · lun**ch**, **ch**air"
   },
   {
    "id": "g4-0056",
@@ -675,7 +785,9 @@
    "emoji": "🪞",
    "example": "Can I try on this hat?",
    "example_ko": "이 모자 써 봐도 돼요?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **try**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0057",
@@ -687,7 +799,9 @@
    "emoji": "🧀",
    "example": "I like cheese pizza.",
    "example_ko": "나는 치즈 피자를 좋아해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 벌처럼 '즈-' 울리며 끝내요",
+   "tip_phonics": "**ee** → '이-' 길게 · ch**ee**se · w**ee**k, str**ee**t"
   },
   {
    "id": "g4-0058",
@@ -699,7 +813,9 @@
    "emoji": "🍞",
    "example": "I want some bread.",
    "example_ko": "나는 빵을 좀 먹고 싶어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**br** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ea** → '에' (여기선 짧게) · br**ea**d · h**ea**vy, r**ea**dy"
   },
   {
    "id": "g4-0059",
@@ -711,7 +827,9 @@
    "emoji": "🥣",
    "example": "The soup is hot.",
    "example_ko": "국이 뜨거워.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **p** — 입술을 닫고 짧게 멈춰요",
+   "tip_phonics": "**ou** → '우-' · s**ou**p · gr**ou**p"
   },
   {
    "id": "g4-0060",
@@ -723,7 +841,9 @@
    "emoji": "🥩",
    "example": "I don't eat meat.",
    "example_ko": "나는 고기를 안 먹어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ea** → '이-' 길게 · m**ea**t · s**ea**son, cl**ea**n"
   },
   {
    "id": "g4-0061",
@@ -735,7 +855,9 @@
    "emoji": "🍗",
    "example": "Let's eat chicken!",
    "example_ko": "치킨 먹자!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ch** → '취' · **ch**icken · lun**ch**, **ch**air"
   },
   {
    "id": "g4-0062",
@@ -747,7 +869,9 @@
    "emoji": "🥦",
    "example": "Eat your vegetables.",
    "example_ko": "채소를 먹으렴.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0063",
@@ -759,7 +883,9 @@
    "emoji": "🍇",
    "example": "What fruit do you like?",
    "example_ko": "너는 무슨 과일을 좋아해?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ui** → '우-' · fr**ui**t · j**ui**ce"
   },
   {
    "id": "g4-0064",
@@ -771,7 +897,9 @@
    "emoji": "😋",
    "example": "This pizza is delicious.",
    "example_ko": "이 피자 정말 맛있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○●○ 3박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0065",
@@ -783,7 +911,9 @@
    "emoji": "🧃",
    "example": "Orange juice, please.",
    "example_ko": "오렌지 주스 주세요.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **c** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**ui** → '우-' · j**ui**ce · fr**ui**t"
   },
   {
    "id": "g4-0066",
@@ -795,7 +925,9 @@
    "emoji": "😌",
    "example": "I'm full. Thank you.",
    "example_ko": "배불러요. 고맙습니다.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0067",
@@ -807,7 +939,9 @@
    "emoji": "🥤",
    "example": "I'm thirsty.",
    "example_ko": "나 목말라.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**ir** → '어r' (혀를 말아요) · th**ir**sty · sh**ir**t, sk**ir**t"
   },
   {
    "id": "g4-0068",
@@ -819,7 +953,9 @@
    "emoji": "🚰",
    "example": "Drink some water.",
    "example_ko": "물을 좀 마셔.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · wat**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0069",
@@ -831,7 +967,9 @@
    "emoji": "🧋",
    "example": "I drink milk every morning.",
    "example_ko": "나는 매일 아침 우유를 마셔.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**dr** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**짧은 i** → '이' 짧게 · dr**i**nk · **i**n, sw**i**m"
   },
   {
    "id": "g4-0070",
@@ -843,7 +981,9 @@
    "emoji": "🌆",
    "example": "We have dinner at six.",
    "example_ko": "우리는 6시에 저녁을 먹어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **dinner**에 힘을 줘요",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · dinn**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0071",
@@ -855,7 +995,9 @@
    "emoji": "⛲",
    "example": "Let's go to the park.",
    "example_ko": "공원에 가자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · p**ar**k · m**ar**ket, **ar**t"
   },
   {
    "id": "g4-0072",
@@ -867,7 +1009,9 @@
    "emoji": "📚",
    "example": "I read books in the library.",
    "example_ko": "나는 도서관에서 책을 읽어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0073",
@@ -879,7 +1023,9 @@
    "emoji": "🏥",
    "example": "The hospital is big.",
    "example_ko": "그 병원은 커.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0074",
@@ -891,7 +1037,9 @@
    "emoji": "🦓",
    "example": "We saw lions at the zoo.",
    "example_ko": "우리는 동물원에서 사자를 봤어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**oo** → '우-' 길게 · z**oo** · t**oo**th, c**oo**l"
   },
   {
    "id": "g4-0075",
@@ -903,7 +1051,9 @@
    "emoji": "🧺",
    "example": "Let's go to the market.",
    "example_ko": "시장에 가자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · m**ar**ket · p**ar**k, **ar**t"
   },
   {
    "id": "g4-0076",
@@ -915,7 +1065,9 @@
    "emoji": "👫",
    "example": "The bank is next to the park.",
    "example_ko": "은행은 공원 옆에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**to** — 약하고 짧게 · **next**에 힘을 줘요",
+   "tip_phonics": "**짧은 e** → '에' · n**e**xt · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0077",
@@ -927,7 +1079,9 @@
    "emoji": "↔️",
    "example": "The zoo is across from the market.",
    "example_ko": "동물원은 시장 맞은편에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **across**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0078",
@@ -939,7 +1093,9 @@
    "emoji": "🏦",
    "example": "Where is the bank?",
    "example_ko": "은행이 어디에 있어?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**짧은 a** → '애' · b**a**nk · p**a**nts, h**a**t"
   },
   {
    "id": "g4-0079",
@@ -951,7 +1107,9 @@
    "emoji": "🚻",
    "example": "Where is the restroom?",
    "example_ko": "화장실이 어디에 있어요?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**oo** → '우-' 길게 · restr**oo**m · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0080",
@@ -963,7 +1121,9 @@
    "emoji": "🍴",
    "example": "Let's eat at the restaurant.",
    "example_ko": "식당에서 먹자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0081",
@@ -975,7 +1135,9 @@
    "emoji": "🏘️",
    "example": "I love my town.",
    "example_ko": "나는 우리 동네가 좋아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **n** — 혀끝을 윗니 뒤에 대고 '은'으로 끝내요",
+   "tip_phonics": "**ow** → '아우' · t**ow**n · n**ow**, fl**ow**er"
   },
   {
    "id": "g4-0082",
@@ -987,7 +1149,9 @@
    "emoji": "🛣️",
    "example": "Look both ways on the street.",
    "example_ko": "길에서는 양쪽을 살펴.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**str** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ee** → '이-' 길게 · str**ee**t · w**ee**k, ch**ee**se"
   },
   {
    "id": "g4-0083",
@@ -999,7 +1163,9 @@
    "emoji": "↩️",
    "example": "Turn left at the bank.",
    "example_ko": "은행에서 왼쪽으로 돌아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **turn**에 힘을 줘요",
+   "tip_phonics": "**ur** → '어r' (혀를 말아요) · t**ur**n · n**ur**se, fut**ur**e"
   },
   {
    "id": "g4-0084",
@@ -1011,7 +1177,9 @@
    "emoji": "↪️",
    "example": "Turn right at the park.",
    "example_ko": "공원에서 오른쪽으로 돌아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **right**에 힘을 줘요",
+   "tip_phonics": "**igh** → '아이' · r**igh**t · n**igh**t, l**igh**t"
   },
   {
    "id": "g4-0085",
@@ -1023,7 +1191,9 @@
    "emoji": "➗",
    "example": "I like math.",
    "example_ko": "나는 수학을 좋아해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**th** → 혀를 이 사이에 두고 바람 (th) · ma**th** · mon**th**, **th**ink"
   },
   {
    "id": "g4-0086",
@@ -1035,7 +1205,9 @@
    "emoji": "🔬",
    "example": "Science is fun.",
    "example_ko": "과학은 재미있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**c** → '스' (c 뒤에 e·i·y가 오면) · s**c**ience · **c**ity, dan**c**e"
   },
   {
    "id": "g4-0087",
@@ -1047,7 +1219,9 @@
    "emoji": "🎵",
    "example": "We sing songs in music class.",
    "example_ko": "우리는 음악 시간에 노래를 불러.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0088",
@@ -1059,7 +1233,9 @@
    "emoji": "🎨",
    "example": "I draw pictures in art class.",
    "example_ko": "나는 미술 시간에 그림을 그려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · **ar**t · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0089",
@@ -1071,7 +1247,9 @@
    "emoji": "🔤",
    "example": "I study English every day.",
    "example_ko": "나는 매일 영어를 공부해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**sh** → '쉬' · engli**sh** · wa**sh**, bru**sh**"
   },
   {
    "id": "g4-0090",
@@ -1083,7 +1261,9 @@
    "emoji": "📖",
    "example": "Open your textbook.",
    "example_ko": "교과서를 펴.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**oo** → '우' 짧게 · textb**oo**k · c**oo**k, c**oo**kie"
   },
   {
    "id": "g4-0091",
@@ -1095,7 +1275,9 @@
    "emoji": "🏅",
    "example": "I'm good at math.",
    "example_ko": "나는 수학을 잘해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**good at** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**oo** → '우' 짧게 · g**oo**d · c**oo**k, c**oo**kie"
   },
   {
    "id": "g4-0092",
@@ -1107,7 +1289,9 @@
    "emoji": "🏫",
    "example": "This is my classroom.",
    "example_ko": "여기가 우리 교실이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**oo** → '우-' 길게 · classr**oo**m · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0093",
@@ -1119,7 +1303,9 @@
    "emoji": "🗄️",
    "example": "My desk is clean.",
    "example_ko": "내 책상은 깨끗해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**짧은 e** → '에' · d**e**sk · s**e**ll, l**e**g"
   },
   {
    "id": "g4-0094",
@@ -1131,7 +1317,9 @@
    "emoji": "🛝",
    "example": "We play on the playground.",
    "example_ko": "우리는 운동장에서 놀아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · pl**ay**ground · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0095",
@@ -1143,7 +1331,9 @@
    "emoji": "🪑",
    "example": "Sit on the chair.",
    "example_ko": "의자에 앉아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ch** → '취' · **ch**air · lun**ch**, ri**ch**"
   },
   {
    "id": "g4-0096",
@@ -1155,7 +1345,9 @@
    "emoji": "🧑‍🏫",
    "example": "My teacher is kind.",
    "example_ko": "우리 선생님은 친절해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ea** → '이-' 길게 · t**ea**cher · s**ea**son, m**ea**t"
   },
   {
    "id": "g4-0097",
@@ -1167,7 +1359,9 @@
    "emoji": "🧑‍🎓",
    "example": "I'm a student.",
    "example_ko": "나는 학생이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0098",
@@ -1179,7 +1373,9 @@
    "emoji": "🙋",
    "example": "Come in, please.",
    "example_ko": "들어오세요.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**come in** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0099",
@@ -1191,7 +1387,9 @@
    "emoji": "🏡",
    "example": "My house is small.",
    "example_ko": "우리 집은 작아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**ou** → '아우' · h**ou**se · h**ou**r, cl**ou**dy"
   },
   {
    "id": "g4-0100",
@@ -1203,7 +1401,9 @@
    "emoji": "🛏️",
    "example": "This is my bedroom.",
    "example_ko": "여기가 내 침실이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**oo** → '우-' 길게 · bedr**oo**m · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0101",
@@ -1215,7 +1415,9 @@
    "emoji": "🍳",
    "example": "Mom is in the kitchen.",
    "example_ko": "엄마는 부엌에 계셔.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**tch** → '취' · ki**tch**en · ca**tch**, wa**tch**"
   },
   {
    "id": "g4-0102",
@@ -1227,7 +1429,9 @@
    "emoji": "🛁",
    "example": "I wash my face in the bathroom.",
    "example_ko": "나는 욕실에서 세수해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**oo** → '우-' 길게 · bathr**oo**m · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0103",
@@ -1239,7 +1443,9 @@
    "emoji": "🛋️",
    "example": "Dad is in the living room.",
    "example_ko": "아빠는 거실에 계셔.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **living**에 힘을 줘요",
+   "tip_phonics": "**ng** → 코로 '응' · livi**ng** · spri**ng**, lo**ng**"
   },
   {
    "id": "g4-0104",
@@ -1251,7 +1457,9 @@
    "emoji": "🪟",
    "example": "Open the window, please.",
    "example_ko": "창문 좀 열어 줘.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ow** → '오우' · wind**ow** · sn**ow**y, sl**ow**"
   },
   {
    "id": "g4-0105",
@@ -1263,7 +1471,9 @@
    "emoji": "🚪",
    "example": "Close the door, please.",
    "example_ko": "문 좀 닫아 줘.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**or** → '오r' (혀를 살짝 말아요) · do**or** · st**or**e, sh**or**t"
   },
   {
    "id": "g4-0106",
@@ -1275,7 +1485,9 @@
    "emoji": "📥",
    "example": "The cat is in the box.",
    "example_ko": "고양이는 상자 안에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **n** — 혀끝을 윗니 뒤에 대고 '은'으로 끝내요",
+   "tip_phonics": "**짧은 i** → '이' 짧게 · **i**n · dr**i**nk, sw**i**m"
   },
   {
    "id": "g4-0107",
@@ -1287,7 +1499,9 @@
    "emoji": "🔝",
    "example": "The book is on the desk.",
    "example_ko": "책은 책상 위에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **n** — 혀끝을 윗니 뒤에 대고 '은'으로 끝내요",
+   "tip_phonics": "**짧은 o** → '아' · **o**n · h**o**t, d**o**ll"
   },
   {
    "id": "g4-0108",
@@ -1299,7 +1513,9 @@
    "emoji": "⬇️",
    "example": "The ball is under the bed.",
    "example_ko": "공은 침대 아래에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · und**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0109",
@@ -1311,7 +1527,9 @@
    "emoji": "🫣",
    "example": "The dog is behind the door.",
    "example_ko": "개는 문 뒤에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○● 2박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0110",
@@ -1323,7 +1541,9 @@
    "emoji": "🧍",
    "example": "I'm in front of the school.",
    "example_ko": "나는 학교 앞에 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**front of** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0111",
@@ -1335,7 +1555,9 @@
    "emoji": "📦",
    "example": "What's in the box?",
    "example_ko": "상자 안에 뭐가 있어?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**짧은 o** → '아' · b**o**x · h**o**t, d**o**ll"
   },
   {
    "id": "g4-0112",
@@ -1347,7 +1569,9 @@
    "emoji": "📍",
    "example": "Where is my bag?",
    "example_ko": "내 가방 어디 있어?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**wh** → 'w' · **wh**ere · **wh**en, **wh**y"
   },
   {
    "id": "g4-0113",
@@ -1359,7 +1583,9 @@
    "emoji": "🚌",
    "example": "I take the bus to school.",
    "example_ko": "나는 버스를 타고 학교에 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**짧은 u** → '어' · b**u**s · r**u**n, j**u**mp"
   },
   {
    "id": "g4-0114",
@@ -1371,7 +1597,9 @@
    "emoji": "🚗",
    "example": "My dad has a red car.",
    "example_ko": "우리 아빠는 빨간 차가 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · c**ar** · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0115",
@@ -1383,7 +1611,9 @@
    "emoji": "🚲",
    "example": "I ride my bike in the park.",
    "example_ko": "나는 공원에서 자전거를 타.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**i_e** → '아이' (끝 e는 소리 없이, i를 길게) · b**i**k**e** · t**i**m**e**, wr**i**t**e**"
   },
   {
    "id": "g4-0116",
@@ -1395,7 +1625,9 @@
    "emoji": "🚆",
    "example": "The train is fast.",
    "example_ko": "기차는 빨라.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**tr** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ai** → '에이' · tr**ai**n · afr**ai**d, w**ai**t"
   },
   {
    "id": "g4-0117",
@@ -1407,7 +1639,9 @@
    "emoji": "✈️",
    "example": "I see an airplane in the sky.",
    "example_ko": "하늘에 비행기가 보여.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**a_e** → '에이' (끝 e는 소리 없이, a를 길게) · airpl**a**n**e** · l**a**t**e**, s**a**f**e**"
   },
   {
    "id": "g4-0118",
@@ -1419,7 +1653,9 @@
    "emoji": "🚇",
    "example": "We go downtown by subway.",
    "example_ko": "우리는 지하철로 시내에 가.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ay** → '에이' · subw**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0119",
@@ -1431,7 +1667,9 @@
    "emoji": "🚏",
    "example": "Let's get on the bus.",
    "example_ko": "버스에 타자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**get on** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**짧은 e** → '에' · g**e**t · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0120",
@@ -1443,7 +1681,9 @@
    "emoji": "🩺",
    "example": "My aunt is a doctor.",
    "example_ko": "우리 이모는 의사야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0121",
@@ -1455,7 +1695,9 @@
    "emoji": "👩‍⚕️",
    "example": "The nurse is kind.",
    "example_ko": "그 간호사는 친절해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
+   "tip_phonics": "**ur** → '어r' (혀를 말아요) · n**ur**se · fut**ur**e, nat**ur**e"
   },
   {
    "id": "g4-0122",
@@ -1467,7 +1709,9 @@
    "emoji": "🧑‍🍳",
    "example": "My dad is a good cook.",
    "example_ko": "우리 아빠는 요리를 잘해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **k** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**oo** → '우' 짧게 · c**oo**k · w**oo**d, l**oo**k"
   },
   {
    "id": "g4-0123",
@@ -1479,7 +1723,9 @@
    "emoji": "🧑‍🌾",
    "example": "The farmer grows apples.",
    "example_ko": "그 농부는 사과를 길러.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · f**ar**mer · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0124",
@@ -1491,7 +1737,9 @@
    "emoji": "🧑‍🎤",
    "example": "She is a famous singer.",
    "example_ko": "그녀는 유명한 가수야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · sing**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0125",
@@ -1503,7 +1751,9 @@
    "emoji": "🧑‍✈️",
    "example": "The pilot flies a plane.",
    "example_ko": "조종사는 비행기를 조종해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0126",
@@ -1515,7 +1765,9 @@
    "emoji": "🌠",
    "example": "I want to be a baseball player.",
    "example_ko": "나는 야구 선수가 되고 싶어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**to** — 약하고 짧게 · **want**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0127",
@@ -1527,7 +1779,9 @@
    "emoji": "🏃",
    "example": "I can run fast.",
    "example_ko": "나는 빨리 달릴 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **r** — 혀를 입천장에 닿지 않게 뒤로 말아요",
+   "tip_phonics": "**짧은 u** → '어' · r**u**n · b**u**s, j**u**mp"
   },
   {
    "id": "g4-0128",
@@ -1539,7 +1793,9 @@
    "emoji": "🚶",
    "example": "Let's walk to the park.",
    "example_ko": "공원까지 걸어가자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**l** — 소리 안 나는 조용한 글자예요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0129",
@@ -1551,7 +1807,9 @@
    "emoji": "🦘",
    "example": "I can jump high.",
    "example_ko": "나는 높이 뛸 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **p** — 입술을 닫고 짧게 멈춰요",
+   "tip_phonics": "**짧은 u** → '어' · j**u**mp · b**u**s, r**u**n"
   },
   {
    "id": "g4-0130",
@@ -1563,7 +1821,9 @@
    "emoji": "🧗",
    "example": "I can climb a tree.",
    "example_ko": "나는 나무에 오를 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **b** — 소리 안 나는 조용한 글자예요",
+   "tip_phonics": "**mb** → 'm' (끝 b는 조용한 글자) · cli**mb**"
   },
   {
    "id": "g4-0131",
@@ -1575,7 +1835,9 @@
    "emoji": "🏊",
    "example": "Fish can swim.",
    "example_ko": "물고기는 헤엄칠 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**sw** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**짧은 i** → '이' 짧게 · sw**i**m · dr**i**nk, **i**n"
   },
   {
    "id": "g4-0132",
@@ -1587,7 +1849,9 @@
    "emoji": "🥎",
    "example": "Catch the ball!",
    "example_ko": "공 잡아!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **tch** — 입술을 내밀고 짧게 끝내요",
+   "tip_phonics": "**tch** → '취' · ca**tch** · wa**tch**, ki**tch**en"
   },
   {
    "id": "g4-0133",
@@ -1599,7 +1863,9 @@
    "emoji": "🪁",
    "example": "Birds fly in the sky.",
    "example_ko": "새들이 하늘을 날아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0134",
@@ -1611,7 +1877,9 @@
    "emoji": "⚽",
    "example": "Let's play soccer.",
    "example_ko": "축구 하자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · socc**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0135",
@@ -1623,7 +1891,9 @@
    "emoji": "⚾",
    "example": "I play baseball on the weekend.",
    "example_ko": "나는 주말에 야구를 해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●● 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**all** → '올' · baseb**all** · f**all**, t**all**"
   },
   {
    "id": "g4-0136",
@@ -1635,7 +1905,9 @@
    "emoji": "🏀",
    "example": "He is good at basketball.",
    "example_ko": "그는 농구를 잘해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0137",
@@ -1647,7 +1919,9 @@
    "emoji": "🏸",
    "example": "Let's play badminton.",
    "example_ko": "배드민턴 치자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0138",
@@ -1659,7 +1933,9 @@
    "emoji": "🧩",
    "example": "What's your hobby?",
    "example_ko": "네 취미는 뭐야?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · hobb**y** · wind**y**, happ**y**"
   },
   {
    "id": "g4-0139",
@@ -1671,7 +1947,9 @@
    "emoji": "💡",
    "example": "How about playing baseball?",
    "example_ko": "야구 하는 게 어때?",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **about**에 힘을 줘요",
+   "tip_phonics": "**ou** → '아우' · ab**ou**t · h**ou**r, cl**ou**dy"
   },
   {
    "id": "g4-0140",
@@ -1683,7 +1961,9 @@
    "emoji": "🎣",
    "example": "Let's go fishing this Sunday.",
    "example_ko": "이번 일요일에 낚시하러 가자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **fishing**에 힘을 줘요",
+   "tip_phonics": "**sh** → '쉬' · fi**sh**ing · wa**sh**, bru**sh**"
   },
   {
    "id": "g4-0141",
@@ -1695,7 +1975,9 @@
    "emoji": "😊",
    "example": "I'm happy today.",
    "example_ko": "나는 오늘 행복해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · happ**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0142",
@@ -1707,7 +1989,9 @@
    "emoji": "😩",
    "example": "I'm tired. I want to sleep.",
    "example_ko": "피곤해. 자고 싶어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ir** → '어r' (혀를 말아요) · t**ir**ed · sh**ir**t, sk**ir**t"
   },
   {
    "id": "g4-0143",
@@ -1719,7 +2003,9 @@
    "emoji": "😢",
    "example": "Don't be sad.",
    "example_ko": "슬퍼하지 마.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **d** — 살짝 닿기만 하고 짧게 끝내요",
+   "tip_phonics": "**짧은 a** → '애' · s**a**d · p**a**nts, h**a**t"
   },
   {
    "id": "g4-0144",
@@ -1731,7 +2017,9 @@
    "emoji": "😄",
    "example": "I'm glad to see you.",
    "example_ko": "만나서 기뻐.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**gl** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**짧은 a** → '애' · gl**a**d · p**a**nts, h**a**t"
   },
   {
    "id": "g4-0145",
@@ -1743,7 +2031,9 @@
    "emoji": "🙈",
    "example": "Don't be shy.",
    "example_ko": "부끄러워하지 마.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**sh** → '쉬' · **sh**y · wa**sh**, bru**sh**"
   },
   {
    "id": "g4-0146",
@@ -1755,7 +2045,9 @@
    "emoji": "😟",
    "example": "Don't be worried.",
    "example_ko": "걱정하지 마.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0147",
@@ -1767,7 +2059,9 @@
    "emoji": "😁",
    "example": "I feel good today.",
    "example_ko": "나는 오늘 기분이 좋아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **feel**에 힘을 줘요",
+   "tip_phonics": "**ee** → '이-' 길게 · f**ee**l · w**ee**k, ch**ee**se"
   },
   {
    "id": "g4-0148",
@@ -1779,7 +2073,9 @@
    "emoji": "🤒",
    "example": "I'm sick today.",
    "example_ko": "나는 오늘 아파.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **ck** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ck** → '크' 한 소리 · si**ck** · clo**ck**, so**ck**s"
   },
   {
    "id": "g4-0149",
@@ -1791,7 +2087,9 @@
    "emoji": "😴",
    "example": "I sleep at nine.",
    "example_ko": "나는 9시에 자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**sl** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ee** → '이-' 길게 · sl**ee**p · w**ee**k, ch**ee**se"
   },
   {
    "id": "g4-0150",
@@ -1803,7 +2101,9 @@
    "emoji": "🤸",
    "example": "I exercise every day.",
    "example_ko": "나는 매일 운동해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0151",
@@ -1815,7 +2115,9 @@
    "emoji": "🦺",
    "example": "Stay safe!",
    "example_ko": "안전하게 지내!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**a_e** → '에이' (끝 e는 소리 없이, a를 길게) · s**a**f**e** · l**a**t**e**, n**a**m**e**"
   },
   {
    "id": "g4-0152",
@@ -1827,7 +2129,9 @@
    "emoji": "🚨",
    "example": "Danger! Stop!",
    "example_ko": "위험해! 멈춰!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · dang**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0153",
@@ -1839,7 +2143,9 @@
    "emoji": "🤧",
    "example": "I have a cold.",
    "example_ko": "나 감기 걸렸어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**have a** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**old** → '오울' · c**old** · h**old**"
   },
   {
    "id": "g4-0154",
@@ -1851,7 +2157,9 @@
    "emoji": "🚧",
    "example": "Be careful! The floor is wet.",
    "example_ko": "조심해! 바닥이 젖었어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **careful**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0155",
@@ -1863,7 +2171,9 @@
    "emoji": "💪",
    "example": "Raise your arms.",
    "example_ko": "팔을 들어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **m** — 입술을 닫고 '음'으로 끝내요",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · **ar**m · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0156",
@@ -1875,7 +2185,9 @@
    "emoji": "🦵",
    "example": "A spider has eight legs.",
    "example_ko": "거미는 다리가 여덟 개야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **l** — 혀끝을 윗니 뒤에 붙였다 떼요",
+   "tip_phonics": "**짧은 e** → '에' · l**e**g · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0157",
@@ -1887,7 +2199,9 @@
    "emoji": "☝️",
    "example": "I have ten fingers.",
    "example_ko": "나는 손가락이 열 개야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · fing**er** · summ**er**, wint**er**"
   },
   {
    "id": "g4-0158",
@@ -1899,7 +2213,9 @@
    "emoji": "🦷",
    "example": "I have a loose tooth.",
    "example_ko": "이가 흔들려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**oo** → '우-' 길게 · t**oo**th · z**oo**, c**oo**l"
   },
   {
    "id": "g4-0159",
@@ -1911,7 +2227,9 @@
    "emoji": "👂",
    "example": "Rabbits have long ears.",
    "example_ko": "토끼는 귀가 길어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ear** → '이어r' · **ear**"
   },
   {
    "id": "g4-0160",
@@ -1923,7 +2241,9 @@
    "emoji": "👄",
    "example": "Open your mouth.",
    "example_ko": "입을 벌려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**ou** → '아우' · m**ou**th · h**ou**r, cl**ou**dy"
   },
   {
    "id": "g4-0161",
@@ -1935,7 +2255,9 @@
    "emoji": "👃",
    "example": "An elephant has a long nose.",
    "example_ko": "코끼리는 코가 길어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **s** — 벌처럼 '즈-' 울리며 끝내요",
+   "tip_phonics": "**o_e** → '오우' (끝 e는 소리 없이, o를 길게) · n**o**s**e** · h**o**p**e**, st**o**n**e**"
   },
   {
    "id": "g4-0162",
@@ -1947,7 +2269,9 @@
    "emoji": "1️⃣1️⃣",
    "example": "I'm eleven years old.",
    "example_ko": "나는 열한 살이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○●○ 3박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0163",
@@ -1959,7 +2283,9 @@
    "emoji": "1️⃣2️⃣",
    "example": "There are twelve months in a year.",
    "example_ko": "1년은 12달이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**v** — 윗니로 아랫입술을 물고 '브' 소리를 울려요",
+   "tip_phonics": "**짧은 e** → '에' · tw**e**lve · s**e**ll, d**e**sk"
   },
   {
    "id": "g4-0164",
@@ -1971,7 +2297,9 @@
    "emoji": "1️⃣3️⃣",
    "example": "I have thirteen pencils.",
    "example_ko": "나는 연필이 13자루 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**ee** → '이-' 길게 · thirt**ee**n · w**ee**k, ch**ee**se"
   },
   {
    "id": "g4-0165",
@@ -1983,7 +2311,9 @@
    "emoji": "1️⃣5️⃣",
    "example": "It's fifteen minutes to school.",
    "example_ko": "학교까지 15분 걸려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ee** → '이-' 길게 · fift**ee**n · w**ee**k, ch**ee**se"
   },
   {
    "id": "g4-0166",
@@ -1995,7 +2325,9 @@
    "emoji": "2️⃣0️⃣",
    "example": "I can count to twenty.",
    "example_ko": "나는 20까지 셀 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · twent**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0167",
@@ -2007,7 +2339,9 @@
    "emoji": "5️⃣0️⃣",
    "example": "This book has fifty pages.",
    "example_ko": "이 책은 50쪽이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**y** → '이' (끝의 y) · fift**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0168",
@@ -2019,7 +2353,9 @@
    "emoji": "💯",
    "example": "I got a hundred on the test!",
    "example_ko": "나 시험에서 100점 받았어!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0169",
@@ -2031,7 +2367,9 @@
    "emoji": "🦒",
    "example": "My brother is tall.",
    "example_ko": "우리 형은 키가 커.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **l** — 혀끝을 윗니 뒤에 붙인 채 끝내요",
+   "tip_phonics": "**all** → '올' · t**all** · f**all**, sm**all**"
   },
   {
    "id": "g4-0170",
@@ -2043,7 +2381,9 @@
    "emoji": "🐜",
    "example": "My hair is short.",
    "example_ko": "내 머리는 짧아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**or** → '오r' (혀를 살짝 말아요) · sh**or**t · st**or**e, do**or**"
   },
   {
    "id": "g4-0171",
@@ -2055,7 +2395,9 @@
    "emoji": "📏",
    "example": "A giraffe has a long neck.",
    "example_ko": "기린은 목이 길어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **l** — 혀끝을 윗니 뒤에 붙였다 떼요",
+   "tip_phonics": "**ng** → 코로 '응' · lo**ng** · spri**ng**, so**ng**"
   },
   {
    "id": "g4-0172",
@@ -2067,7 +2409,9 @@
    "emoji": "🏋️",
    "example": "This bag is heavy.",
    "example_ko": "이 가방은 무거워.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**v** — 윗니로 아랫입술을 물고 '브' 소리를 울려요",
+   "tip_phonics": "**ea** → '에' (여기선 짧게) · h**ea**vy · br**ea**d, r**ea**dy"
   },
   {
    "id": "g4-0173",
@@ -2079,7 +2423,9 @@
    "emoji": "🪶",
    "example": "A feather is light.",
    "example_ko": "깃털은 가벼워.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **l** — 혀끝을 윗니 뒤에 붙였다 떼요",
+   "tip_phonics": "**igh** → '아이' · l**igh**t · n**igh**t, h**igh**"
   },
   {
    "id": "g4-0174",
@@ -2091,7 +2437,9 @@
    "emoji": "🐆",
    "example": "A cheetah is very fast.",
    "example_ko": "치타는 아주 빨라.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**짧은 a** → '애' · f**a**st · p**a**nts, h**a**t"
   },
   {
    "id": "g4-0175",
@@ -2103,7 +2451,9 @@
    "emoji": "🐌",
    "example": "A snail is slow.",
    "example_ko": "달팽이는 느려.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**sl** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ow** → '오우' · sl**ow** · sn**ow**y, wind**ow**"
   },
   {
    "id": "g4-0176",
@@ -2115,7 +2465,9 @@
    "emoji": "✨",
    "example": "I have a new bag.",
    "example_ko": "나는 새 가방이 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ew** → '우-' · n**ew** · f**ew**"
   },
   {
    "id": "g4-0177",
@@ -2127,7 +2479,9 @@
    "emoji": "🏚️",
    "example": "This house is very old.",
    "example_ko": "이 집은 아주 오래됐어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **d** — 살짝 닿기만 하고 짧게 끝내요",
+   "tip_phonics": "**old** → '오울' · **old**"
   },
   {
    "id": "g4-0178",
@@ -2139,7 +2493,9 @@
    "emoji": "🧽",
    "example": "My room is clean.",
    "example_ko": "내 방은 깨끗해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**cl** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**ea** → '이-' 길게 · cl**ea**n · s**ea**son, m**ea**t"
   },
   {
    "id": "g4-0179",
@@ -2151,7 +2507,9 @@
    "emoji": "😎",
    "example": "Your bike is cool!",
    "example_ko": "네 자전거 멋지다!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **l** — 혀끝을 윗니 뒤에 붙인 채 끝내요",
+   "tip_phonics": "**oo** → '우-' 길게 · c**oo**l · z**oo**, t**oo**th"
   },
   {
    "id": "g4-0180",
@@ -2163,7 +2521,9 @@
    "emoji": "🐝",
    "example": "My dad is busy.",
    "example_ko": "우리 아빠는 바빠.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · bus**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0181",
@@ -2175,7 +2535,9 @@
    "emoji": "🧠",
    "example": "The test was hard.",
    "example_ko": "시험이 어려웠어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **d** — 살짝 닿기만 하고 짧게 끝내요",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · h**ar**d · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0182",
@@ -2187,7 +2549,9 @@
    "emoji": "🌺",
    "example": "What a pretty flower!",
    "example_ko": "정말 예쁜 꽃이다!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · prett**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0183",
@@ -2199,7 +2563,9 @@
    "emoji": "👶",
    "example": "The baby is sleeping.",
    "example_ko": "아기가 자고 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**y** → '이' (끝의 y) · bab**y** · wind**y**, hobb**y**"
   },
   {
    "id": "g4-0184",
@@ -2211,7 +2577,9 @@
    "emoji": "👴",
    "example": "My grandfather is seventy.",
    "example_ko": "우리 할아버지는 일흔 살이셔.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**th** → 혀를 이 사이에 두고 울리는 소리 (th) · grandfa**th**er · **th**an, **th**is"
   },
   {
    "id": "g4-0185",
@@ -2223,7 +2591,9 @@
    "emoji": "🧔",
    "example": "My uncle is funny.",
    "example_ko": "우리 삼촌은 재미있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0186",
@@ -2235,7 +2605,9 @@
    "emoji": "👩‍🦰",
    "example": "My aunt bought me a book.",
    "example_ko": "이모가 나에게 책을 사 주셨어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **t** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**au** → '오-' · **au**nt · bec**au**se, d**au**ghter"
   },
   {
    "id": "g4-0187",
@@ -2247,7 +2619,9 @@
    "emoji": "🧒",
    "example": "My cousin is nine years old.",
    "example_ko": "내 사촌은 아홉 살이야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0188",
@@ -2259,7 +2633,9 @@
    "emoji": "👨‍👩‍👦",
    "example": "I love my family.",
    "example_ko": "나는 우리 가족을 사랑해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0189",
@@ -2271,7 +2647,9 @@
    "emoji": "🤝",
    "example": "She is my best friend.",
    "example_ko": "그녀는 내 가장 친한 친구야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**f** — 윗니로 아랫입술을 살짝 물고 바람을 내요",
+   "tip_phonics": "**ie** → '에' (여기선 짧게) · fr**ie**nd"
   },
   {
    "id": "g4-0190",
@@ -2283,7 +2661,9 @@
    "emoji": "📕",
    "example": "I read a book before bed.",
    "example_ko": "나는 자기 전에 책을 읽어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "첫 **r** — 혀를 입천장에 닿지 않게 뒤로 말아요",
+   "tip_phonics": "**ea** → '이-' 길게 · r**ea**d · s**ea**son, m**ea**t"
   },
   {
    "id": "g4-0191",
@@ -2295,7 +2675,9 @@
    "emoji": "✍️",
    "example": "Write your name here.",
    "example_ko": "여기에 이름을 써.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**w** — 소리 안 나는 조용한 글자예요",
+   "tip_phonics": "**i_e** → '아이' (끝 e는 소리 없이, i를 길게) · wr**i**t**e** · t**i**m**e**, b**i**k**e**"
   },
   {
    "id": "g4-0192",
@@ -2307,7 +2689,9 @@
    "emoji": "🖍️",
    "example": "I like to draw animals.",
    "example_ko": "나는 동물 그리는 걸 좋아해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**dr** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
+   "tip_phonics": "**aw** → '오-' · dr**aw** · s**aw**, j**aw**"
   },
   {
    "id": "g4-0193",
@@ -2319,7 +2703,9 @@
    "emoji": "🧹",
    "example": "Let's clean up the room.",
    "example_ko": "방을 치우자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**clean up** — 끊지 말고 붙여서 한 번에 이어 말해요",
+   "tip_phonics": "**ea** → '이-' 길게 · cl**ea**n · s**ea**son, m**ea**t"
   },
   {
    "id": "g4-0194",
@@ -2331,7 +2717,9 @@
    "emoji": "📝",
    "example": "I do homework after dinner.",
    "example_ko": "나는 저녁 먹고 숙제를 해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **homework**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0195",
@@ -2343,7 +2731,9 @@
    "emoji": "📺",
    "example": "I watch TV on Sunday.",
    "example_ko": "나는 일요일에 TV를 봐.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **watch**에 힘을 줘요",
+   "tip_phonics": "**tch** → '취' · wa**tch** · ca**tch**, ki**tch**en"
   },
   {
    "id": "g4-0196",
@@ -2355,7 +2745,9 @@
    "emoji": "🎧",
    "example": "I listen to music.",
    "example_ko": "나는 음악을 들어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**to** — 약하고 짧게 · **listen**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0197",
@@ -2367,7 +2759,9 @@
    "emoji": "🎉",
    "example": "Come to my party!",
    "example_ko": "내 파티에 와!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ar** → '아r' (혀를 살짝 말아요) · p**ar**ty · p**ar**k, m**ar**ket"
   },
   {
    "id": "g4-0198",
@@ -2379,7 +2773,9 @@
    "emoji": "🎂",
    "example": "Happy birthday!",
    "example_ko": "생일 축하해!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
+   "tip_phonics": "**ay** → '에이' · birthd**ay** · mond**ay**, tod**ay**"
   },
   {
    "id": "g4-0199",
@@ -2391,7 +2787,9 @@
    "emoji": "🎁",
    "example": "This present is for you.",
    "example_ko": "이 선물은 너를 위한 거야.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": null
   },
   {
    "id": "g4-0200",
@@ -2403,7 +2801,9 @@
    "emoji": "💌",
    "example": "I want to invite you.",
    "example_ko": "나는 너를 초대하고 싶어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**v** — 윗니로 아랫입술을 물고 '브' 소리를 울려요",
+   "tip_phonics": "**i_e** → '아이' (끝 e는 소리 없이, i를 길게) · inv**i**t**e** · t**i**m**e**, b**i**k**e**"
   },
   {
    "id": "g4-0201",
@@ -2415,7 +2815,9 @@
    "emoji": "🤗",
    "example": "Let's play together.",
    "example_ko": "같이 놀자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "○●○ 3박자 — **둘째 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**th** → 혀를 이 사이에 두고 울리는 소리 (th) · toge**th**er · **th**an, **th**is"
   },
   {
    "id": "g4-0202",
@@ -2427,7 +2829,9 @@
    "emoji": "👍",
    "example": "Can you come? Of course!",
    "example_ko": "올 수 있어? 물론이지!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**of** — 약하고 짧게 · **course**에 힘을 줘요",
+   "tip_phonics": null
   },
   {
    "id": "g4-0203",
@@ -2439,7 +2843,9 @@
    "emoji": "🥳",
    "example": "Have fun at the party!",
    "example_ko": "파티에서 즐거운 시간 보내!",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끊지 말고 한 번에 이어서 · **fun**에 힘을 줘요",
+   "tip_phonics": "**짧은 u** → '어' · f**u**n · b**u**s, r**u**n"
   },
   {
    "id": "g4-0204",
@@ -2451,7 +2857,9 @@
    "emoji": "🐘",
    "example": "An elephant has a long nose.",
    "example_ko": "코끼리는 코가 길어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○○ 3박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ph** → 'f' (윗니로 아랫입술) · ele**ph**ant · **ph**oto, tele**ph**one"
   },
   {
    "id": "g4-0205",
@@ -2463,7 +2871,9 @@
    "emoji": "🐻",
    "example": "The bear is sleeping.",
    "example_ko": "곰이 자고 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ear** → '에어r' · b**ear** · w**ear**"
   },
   {
    "id": "g4-0206",
@@ -2475,7 +2885,9 @@
    "emoji": "🦆",
    "example": "The duck can swim.",
    "example_ko": "오리는 헤엄칠 수 있어.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "끝 **ck** — 받침처럼 짧게 멈춰요",
+   "tip_phonics": "**ck** → '크' 한 소리 · du**ck** · clo**ck**, so**ck**s"
   },
   {
    "id": "g4-0207",
@@ -2487,7 +2899,9 @@
    "emoji": "🐵",
    "example": "The monkey likes bananas.",
    "example_ko": "원숭이는 바나나를 좋아해.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ey** → '이' · monk**ey** · mon**ey**"
   },
   {
    "id": "g4-0208",
@@ -2499,7 +2913,9 @@
    "emoji": "🌊",
    "example": "The sea is blue.",
    "example_ko": "바다는 파래.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": null,
+   "tip_phonics": "**ea** → '이-' 길게 · s**ea** · m**ea**t, cl**ea**n"
   },
   {
    "id": "g4-0209",
@@ -2511,7 +2927,9 @@
    "emoji": "⛰️",
    "example": "Let's climb the mountain.",
    "example_ko": "산에 오르자.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "●○ 2박자 — **첫 박자**를 세게, 나머지는 힘 빼고 짧게",
+   "tip_phonics": "**ou** → '아우' · m**ou**ntain · h**ou**r, cl**ou**dy"
   },
   {
    "id": "g4-0210",
@@ -2523,7 +2941,9 @@
    "emoji": "🏞️",
    "example": "Fish live in the river.",
    "example_ko": "물고기는 강에 살아.",
-   "publishers": null
+   "publishers": null,
+   "tip_say": "**v** — 윗니로 아랫입술을 물고 '브' 소리를 울려요",
+   "tip_phonics": "**er** → '어r' (혀를 말아요) · riv**er** · summ**er**, wint**er**"
   }
  ]
 }

@@ -706,6 +706,16 @@ function makeSpeaker(w) {
 }
 
 // ── 1단계 카드: 듣고 외우기 (단어는 자동 재생, 문장은 한 번 이상 들어야 다음) ──
+// 🔤 파닉스 팁 + 💡 발음 팁 (data 의 tip_phonics / tip_say, tools/make_tips.py 로 생성)
+const tipMd = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+function tipsHTML(w) {
+  if (!w.tip_phonics && !w.tip_say) return "";
+  return `<div class="tips">
+    ${w.tip_phonics ? `<div class="tip"><span class="tip-k">🔤 파닉스</span><span class="tip-v">${tipMd(w.tip_phonics)}</span></div>` : ""}
+    ${w.tip_say ? `<div class="tip"><span class="tip-k">💡 발음</span><span class="tip-v">${tipMd(w.tip_say)}</span></div>` : ""}
+  </div>`;
+}
+
 function stepIntro(step, w) {
   if (!st.progress[w.id]) {
     const p = S.newProgress(DB.learner.id, w.id);
@@ -727,6 +737,7 @@ function stepIntro(step, w) {
       <div class="word ${en.length > 10 ? "long" : ""}">${esc(en)}</div>
       <div class="meaning">${esc(w.meaning)}</div>
       ${sndBtns("w", "단어 듣기")}
+      ${tipsHTML(w)}
       <div class="ex"><div class="ex-label">예문</div><div class="en">${esc(w.example)}</div><div class="ko">${esc(w.example_ko)}</div>
         ${sndBtns("x", "문장 듣기")}</div>
     </div>

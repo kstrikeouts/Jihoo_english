@@ -521,3 +521,12 @@ button.sync.test { background: #FFF1D6; color: #9A5B00; border-radius: 999px; pa
 @keyframes turtleWalk { from { transform: rotate(-8deg) } to { transform: rotate(8deg) } }
 .wiggle { animation: wiggle .35s ease; }
 @keyframes wiggle { 0%, 100% { transform: translateX(0) } 25% { transform: translateX(-5px) } 75% { transform: translateX(5px) } }
+
+/* 🔤 파닉스 · 💡 발음 팁 */
+.tips { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.tip { display: flex; gap: 10px; align-items: flex-start; background: #F6F3FF; border-radius: 14px; padding: 10px 12px; }
+.tip + .tip { background: #FFF6E6; }
+.tip-k { flex: none; font-size: 14px; font-weight: 700; color: #6A5BB8; padding-top: 2px; white-space: nowrap; }
+.tip + .tip .tip-k { color: #B36B00; }
+.tip-v { font-size: 17px; line-height: 1.5; color: #2B2540; word-break: keep-all; }
+.tip-v b { color: #E0531F; font-weight: 800; }
