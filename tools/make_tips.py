@@ -147,31 +147,39 @@ def key_word(entry):
     ws = [w for w in ws if phones(w)]
     return max(ws, key=len) if ws else None
 
-def phonics_tip(entry, pool):
+def phonics_candidates(entry, pool):
+    """파닉스 팁 후보들 [(패턴키, 팁)] — 대표 패턴이 먼저. 같은 Day 안에서 겹치지 않게 고르는 데 씀"""
     w = key_word(entry)
-    if not w: return None
-    pr = primary(w)
-    if pr:
-        name, rx, snd, ko = pr
+    if not w: return []
+    out, seen = [], set()
+    long_word = len(stress(w)) >= 3
+    for pat in PATTERNS:
+        name, rx, snd, ko = pat
+        if long_word and name not in LONG_OK: continue
+        if (name, snd) in seen or not matches(w, name, rx, snd): continue
+        seen.add((name, snd))
         ex = [x for x in pool if x != w and w not in x and x not in w and (primary(x) or (None,))[0:3] == (name, rx, snd)]
         ex = sorted(ex, key=lambda x: (len(x) > 6, pool.index(x)))[:2]
         label = name.replace("c→s", "c").replace("g→j", "g")
         tip = f"**{label}** → {ko} · {bold_pattern(w, name, rx)}"
         if ex: tip += " · " + ", ".join(bold_pattern(x, name, rx) for x in ex)
-        return tip
-    # 짧은 모음 (한 음절, 모음 하나)
+        out.append((f"{name}/{snd}", tip))
+    # 짧은 모음 (한 음절, 모음 하나 — 끝 e 는 빼고 셈)
     ph = phones(w)
     base = w[:-1] if w.endswith("e") and len(w) > 3 else w
     vs = [c for c in base if c in VOW]
     if ph and len(stress(w)) == 1 and len(vs) == 1:
         v = vs[0]; snd, ko = SHORT[v]
         if snd in ph:
-            rx = v
             ex = [x for x in pool if x != w and len(stress(x)) == 1 and [c for c in x if c in VOW] == [v] and not primary(x) and snd in (phones(x) or [])][:2]
-            tip = f"**짧은 {v}** → {ko} · {bold_pattern(w, v, rx)}"
-            if ex: tip += " · " + ", ".join(bold_pattern(x, v, rx) for x in ex)
-            return tip
-    return None
+            tip = f"**짧은 {v}** → {ko} · {bold_pattern(w, v, v)}"
+            if ex: tip += " · " + ", ".join(bold_pattern(x, v, v) for x in ex)
+            out.append((f"short-{v}", tip))
+    return out
+
+def phonics_tip(entry, pool):
+    c = phonics_candidates(entry, pool)
+    return c[0][1] if c else None
 
 CLUSTERS = ["str", "spr", "spl", "scr", "squ", "thr", "br", "bl", "cl", "cr", "dr", "fl", "fr", "gl", "gr", "pl", "pr",
             "sc", "sk", "sl", "sm", "sn", "sp", "st", "sw", "tr", "tw"]
@@ -249,9 +257,15 @@ def main():
     pool += [w for w in BASIC if w not in pool]
     stats = {"say": 0, "phonics": 0, "total": 0}
     for f, d in zip(FILES, data):
+        used = {}                                    # Day 별로 이미 쓴 파닉스 패턴
         for w in d["words"]:
             stats["total"] += 1
-            s, p = say_tip(w["word"]), phonics_tip(w["word"], pool)
+            s = say_tip(w["word"])
+            cands = phonics_candidates(w["word"], pool)
+            day_used = used.setdefault(w["day"], set())
+            pick = next((c for c in cands if c[0] not in day_used), cands[0] if cands else None)
+            p = pick[1] if pick else None
+            if pick: day_used.add(pick[0])
             w["tip_say"], w["tip_phonics"] = s, p
             stats["say"] += bool(s); stats["phonics"] += bool(p)
         if "--check" not in sys.argv:

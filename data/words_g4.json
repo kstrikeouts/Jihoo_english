@@ -59,7 +59,7 @@
    "example_ko": "나는 이를 닦아.",
    "publishers": null,
    "tip_say": "**br** — 사이에 '으'를 넣지 말고 붙여서 한 번에!",
-   "tip_phonics": "**sh** → '쉬' · bru**sh** · wa**sh**, **sh**oes"
+   "tip_phonics": "**짧은 u** → '어' · br**u**sh · b**u**s, r**u**n"
   },
   {
    "id": "g4-0005",
@@ -255,7 +255,7 @@
    "example_ko": "나는 목요일에 수영을 해.",
    "publishers": null,
    "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
-   "tip_phonics": "**ay** → '에이' · thursd**ay** · mond**ay**, tod**ay**"
+   "tip_phonics": "**ur** → '어r' (혀를 말아요) · th**ur**sday · n**ur**se, fut**ur**e"
   },
   {
    "id": "g4-0019",
@@ -1431,7 +1431,7 @@
    "example_ko": "나는 욕실에서 세수해.",
    "publishers": null,
    "tip_say": "**th** — 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요",
-   "tip_phonics": "**oo** → '우-' 길게 · bathr**oo**m · z**oo**, t**oo**th"
+   "tip_phonics": "**th** → 혀를 이 사이에 두고 바람 (th) · ba**th**room · ma**th**, mon**th**"
   },
   {
    "id": "g4-0103",
