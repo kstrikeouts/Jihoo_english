@@ -7,7 +7,7 @@
  "words": [
   {
    "id": "g6-0001",
-   "day": 61,
+   "day": 63,
    "word": "save",
    "type": "word",
    "meaning": "아끼다, 구하다",
@@ -21,7 +21,7 @@
   },
   {
    "id": "g6-0002",
-   "day": 61,
+   "day": 63,
    "word": "energy",
    "type": "word",
    "meaning": "에너지",
@@ -35,7 +35,7 @@
   },
   {
    "id": "g6-0003",
-   "day": 61,
+   "day": 63,
    "word": "plastic",
    "type": "word",
    "meaning": "플라스틱",
@@ -49,7 +49,7 @@
   },
   {
    "id": "g6-0004",
-   "day": 61,
+   "day": 63,
    "word": "air",
    "type": "word",
    "meaning": "공기",
@@ -63,7 +63,7 @@
   },
   {
    "id": "g6-0005",
-   "day": 61,
+   "day": 63,
    "word": "world",
    "type": "word",
    "meaning": "세계",
@@ -77,7 +77,7 @@
   },
   {
    "id": "g6-0006",
-   "day": 61,
+   "day": 63,
    "word": "use",
    "type": "word",
    "meaning": "사용하다",
@@ -87,11 +87,11 @@
    "example_ko": "종이 양면을 다 사용해.",
    "publishers": null,
    "tip_say": "끝 **s** — 바람만 '스-' 내고 끝내요",
-   "tip_phonics": "**u_e** → '우-' (끝 e는 조용히) · **u**s**e** · c**u**t**e**, t**u**b**e**"
+   "tip_phonics": "**u_e** → '우-' (끝 e는 조용히) · **u**s**e** · j**u**n**e**, c**u**t**e**"
   },
   {
    "id": "g6-0007",
-   "day": 61,
+   "day": 63,
    "word": "paper",
    "type": "word",
    "meaning": "종이",
@@ -105,7 +105,7 @@
   },
   {
    "id": "g6-0008",
-   "day": 62,
+   "day": 64,
    "word": "space",
    "type": "word",
    "meaning": "우주, 공간",
@@ -119,7 +119,7 @@
   },
   {
    "id": "g6-0009",
-   "day": 62,
+   "day": 64,
    "word": "star",
    "type": "word",
    "meaning": "별",
@@ -133,7 +133,7 @@
   },
   {
    "id": "g6-0010",
-   "day": 62,
+   "day": 64,
    "word": "moon",
    "type": "word",
    "meaning": "달 (하늘의 달)",
@@ -147,7 +147,7 @@
   },
   {
    "id": "g6-0011",
-   "day": 62,
+   "day": 64,
    "word": "robot",
    "type": "word",
    "meaning": "로봇",
@@ -161,7 +161,7 @@
   },
   {
    "id": "g6-0012",
-   "day": 62,
+   "day": 64,
    "word": "laser",
    "type": "word",
    "meaning": "레이저",
@@ -175,7 +175,7 @@
   },
   {
    "id": "g6-0013",
-   "day": 62,
+   "day": 64,
    "word": "model",
    "type": "word",
    "meaning": "모형, 모델",
@@ -189,7 +189,7 @@
   },
   {
    "id": "g6-0014",
-   "day": 62,
+   "day": 64,
    "word": "find out",
    "type": "idiom",
    "meaning": "알아내다",
@@ -203,7 +203,7 @@
   },
   {
    "id": "g6-0015",
-   "day": 63,
+   "day": 65,
    "word": "history",
    "type": "word",
    "meaning": "역사",
@@ -217,7 +217,7 @@
   },
   {
    "id": "g6-0016",
-   "day": 63,
+   "day": 65,
    "word": "hero",
    "type": "word",
    "meaning": "영웅",
@@ -231,7 +231,7 @@
   },
   {
    "id": "g6-0017",
-   "day": 63,
+   "day": 65,
    "word": "king",
    "type": "word",
    "meaning": "왕",
@@ -245,7 +245,7 @@
   },
   {
    "id": "g6-0018",
-   "day": 63,
+   "day": 65,
    "word": "queen",
    "type": "word",
    "meaning": "여왕",
@@ -259,7 +259,7 @@
   },
   {
    "id": "g6-0019",
-   "day": 63,
+   "day": 65,
    "word": "prince",
    "type": "word",
    "meaning": "왕자",
@@ -273,7 +273,7 @@
   },
   {
    "id": "g6-0020",
-   "day": 63,
+   "day": 65,
    "word": "war",
    "type": "word",
    "meaning": "전쟁",
@@ -287,7 +287,7 @@
   },
   {
    "id": "g6-0021",
-   "day": 63,
+   "day": 65,
    "word": "great",
    "type": "word",
    "meaning": "위대한, 훌륭한",
@@ -301,7 +301,7 @@
   },
   {
    "id": "g6-0022",
-   "day": 64,
+   "day": 66,
    "word": "should",
    "type": "word",
    "meaning": "~해야 한다 (조언)",
@@ -315,7 +315,7 @@
   },
   {
    "id": "g6-0023",
-   "day": 64,
+   "day": 66,
    "word": "must",
    "type": "word",
    "meaning": "~해야만 한다 (규칙)",
@@ -329,7 +329,7 @@
   },
   {
    "id": "g6-0024",
-   "day": 64,
+   "day": 66,
    "word": "helmet",
    "type": "word",
    "meaning": "헬멧",
@@ -343,7 +343,7 @@
   },
   {
    "id": "g6-0025",
-   "day": 64,
+   "day": 66,
    "word": "feel better",
    "type": "idiom",
    "meaning": "몸이 나아지다",
@@ -357,7 +357,7 @@
   },
   {
    "id": "g6-0026",
-   "day": 64,
+   "day": 66,
    "word": "problem",
    "type": "word",
    "meaning": "문제",
@@ -371,7 +371,7 @@
   },
   {
    "id": "g6-0027",
-   "day": 64,
+   "day": 66,
    "word": "break",
    "type": "word",
    "meaning": "깨다, 부러지다",
@@ -385,7 +385,7 @@
   },
   {
    "id": "g6-0028",
-   "day": 64,
+   "day": 66,
    "word": "fall down",
    "type": "idiom",
    "meaning": "넘어지다",
@@ -399,7 +399,7 @@
   },
   {
    "id": "g6-0029",
-   "day": 65,
+   "day": 67,
    "word": "line",
    "type": "word",
    "meaning": "줄, 선",
@@ -413,7 +413,7 @@
   },
   {
    "id": "g6-0030",
-   "day": 65,
+   "day": 67,
    "word": "stand",
    "type": "word",
    "meaning": "서다",
@@ -427,7 +427,7 @@
   },
   {
    "id": "g6-0031",
-   "day": 65,
+   "day": 67,
    "word": "sit",
    "type": "word",
    "meaning": "앉다",
@@ -441,7 +441,7 @@
   },
   {
    "id": "g6-0032",
-   "day": 65,
+   "day": 67,
    "word": "push",
    "type": "word",
    "meaning": "밀다",
@@ -455,7 +455,7 @@
   },
   {
    "id": "g6-0033",
-   "day": 65,
+   "day": 67,
    "word": "place",
    "type": "word",
    "meaning": "장소, 곳",
@@ -469,7 +469,7 @@
   },
   {
    "id": "g6-0034",
-   "day": 65,
+   "day": 67,
    "word": "please",
    "type": "word",
    "meaning": "부디, ~해 주세요",
@@ -483,7 +483,7 @@
   },
   {
    "id": "g6-0035",
-   "day": 65,
+   "day": 67,
    "word": "be on time",
    "type": "idiom",
    "meaning": "시간을 지키다",
@@ -497,7 +497,7 @@
   },
   {
    "id": "g6-0036",
-   "day": 66,
+   "day": 68,
    "word": "culture",
    "type": "word",
    "meaning": "문화",
@@ -511,7 +511,7 @@
   },
   {
    "id": "g6-0037",
-   "day": 66,
+   "day": 68,
    "word": "nation",
    "type": "word",
    "meaning": "국가, 나라",
@@ -525,7 +525,7 @@
   },
   {
    "id": "g6-0038",
-   "day": 66,
+   "day": 68,
    "word": "people",
    "type": "word",
    "meaning": "사람들",
@@ -539,7 +539,7 @@
   },
   {
    "id": "g6-0039",
-   "day": 66,
+   "day": 68,
    "word": "same",
    "type": "word",
    "meaning": "같은",
@@ -553,7 +553,7 @@
   },
   {
    "id": "g6-0040",
-   "day": 66,
+   "day": 68,
    "word": "speak",
    "type": "word",
    "meaning": "말하다 (언어를)",
@@ -567,7 +567,7 @@
   },
   {
    "id": "g6-0041",
-   "day": 66,
+   "day": 68,
    "word": "understand",
    "type": "word",
    "meaning": "이해하다",
@@ -581,7 +581,7 @@
   },
   {
    "id": "g6-0042",
-   "day": 66,
+   "day": 68,
    "word": "around the world",
    "type": "idiom",
    "meaning": "전 세계에",
@@ -595,7 +595,7 @@
   },
   {
    "id": "g6-0043",
-   "day": 67,
+   "day": 69,
    "word": "apartment",
    "type": "word",
    "meaning": "아파트",
@@ -609,7 +609,7 @@
   },
   {
    "id": "g6-0044",
-   "day": 67,
+   "day": 69,
    "word": "floor",
    "type": "word",
    "meaning": "바닥, 층",
@@ -623,7 +623,7 @@
   },
   {
    "id": "g6-0045",
-   "day": 67,
+   "day": 69,
    "word": "garden",
    "type": "word",
    "meaning": "정원",
@@ -637,7 +637,7 @@
   },
   {
    "id": "g6-0046",
-   "day": 67,
+   "day": 69,
    "word": "wall",
    "type": "word",
    "meaning": "벽",
@@ -651,7 +651,7 @@
   },
   {
    "id": "g6-0047",
-   "day": 67,
+   "day": 69,
    "word": "build",
    "type": "word",
    "meaning": "짓다, 만들다",
@@ -665,7 +665,7 @@
   },
   {
    "id": "g6-0048",
-   "day": 67,
+   "day": 69,
    "word": "address",
    "type": "word",
    "meaning": "주소",
@@ -679,7 +679,7 @@
   },
   {
    "id": "g6-0049",
-   "day": 67,
+   "day": 69,
    "word": "move",
    "type": "word",
    "meaning": "이사하다, 움직이다",
@@ -693,7 +693,7 @@
   },
   {
    "id": "g6-0050",
-   "day": 68,
+   "day": 70,
    "word": "jacket",
    "type": "word",
    "meaning": "재킷, 점퍼",
@@ -707,7 +707,7 @@
   },
   {
    "id": "g6-0051",
-   "day": 68,
+   "day": 70,
    "word": "coat",
    "type": "word",
    "meaning": "외투, 코트",
@@ -721,7 +721,7 @@
   },
   {
    "id": "g6-0052",
-   "day": 68,
+   "day": 70,
    "word": "dress",
    "type": "word",
    "meaning": "원피스, 드레스",
@@ -735,7 +735,7 @@
   },
   {
    "id": "g6-0053",
-   "day": 68,
+   "day": 70,
    "word": "cap",
    "type": "word",
    "meaning": "(챙 달린) 모자",
@@ -749,7 +749,7 @@
   },
   {
    "id": "g6-0054",
-   "day": 68,
+   "day": 70,
    "word": "belt",
    "type": "word",
    "meaning": "벨트, 허리띠",
@@ -763,7 +763,7 @@
   },
   {
    "id": "g6-0055",
-   "day": 68,
+   "day": 70,
    "word": "button",
    "type": "word",
    "meaning": "단추, 버튼",
@@ -777,7 +777,7 @@
   },
   {
    "id": "g6-0056",
-   "day": 68,
+   "day": 70,
    "word": "wear",
    "type": "word",
    "meaning": "입다, 쓰다 (입고 있다)",
@@ -791,7 +791,7 @@
   },
   {
    "id": "g6-0057",
-   "day": 69,
+   "day": 71,
    "word": "study",
    "type": "word",
    "meaning": "공부하다",
@@ -805,7 +805,7 @@
   },
   {
    "id": "g6-0058",
-   "day": 69,
+   "day": 71,
    "word": "class",
    "type": "word",
    "meaning": "수업, 반",
@@ -819,7 +819,7 @@
   },
   {
    "id": "g6-0059",
-   "day": 69,
+   "day": 71,
    "word": "begin",
    "type": "word",
    "meaning": "시작하다",
@@ -833,7 +833,7 @@
   },
   {
    "id": "g6-0060",
-   "day": 69,
+   "day": 71,
    "word": "finish",
    "type": "word",
    "meaning": "끝내다",
@@ -847,7 +847,7 @@
   },
   {
    "id": "g6-0061",
-   "day": 69,
+   "day": 71,
    "word": "word",
    "type": "word",
    "meaning": "단어, 말",
@@ -861,7 +861,7 @@
   },
   {
    "id": "g6-0062",
-   "day": 69,
+   "day": 71,
    "word": "page",
    "type": "word",
    "meaning": "쪽, 페이지",
@@ -875,7 +875,7 @@
   },
   {
    "id": "g6-0063",
-   "day": 69,
+   "day": 71,
    "word": "letter",
    "type": "word",
    "meaning": "편지, 글자",
@@ -889,7 +889,7 @@
   },
   {
    "id": "g6-0064",
-   "day": 70,
+   "day": 72,
    "word": "telephone",
    "type": "word",
    "meaning": "전화기",
@@ -903,7 +903,7 @@
   },
   {
    "id": "g6-0065",
-   "day": 70,
+   "day": 72,
    "word": "call",
    "type": "word",
    "meaning": "전화하다, 부르다",
@@ -917,7 +917,7 @@
   },
   {
    "id": "g6-0066",
-   "day": 70,
+   "day": 72,
    "word": "radio",
    "type": "word",
    "meaning": "라디오",
@@ -931,7 +931,7 @@
   },
   {
    "id": "g6-0067",
-   "day": 70,
+   "day": 72,
    "word": "television",
    "type": "word",
    "meaning": "텔레비전",
@@ -945,7 +945,7 @@
   },
   {
    "id": "g6-0068",
-   "day": 70,
+   "day": 72,
    "word": "newspaper",
    "type": "word",
    "meaning": "신문",
@@ -959,7 +959,7 @@
   },
   {
    "id": "g6-0069",
-   "day": 70,
+   "day": 72,
    "word": "mail",
    "type": "word",
    "meaning": "우편, 우편물",
@@ -973,7 +973,7 @@
   },
   {
    "id": "g6-0070",
-   "day": 70,
+   "day": 72,
    "word": "talk",
    "type": "word",
    "meaning": "이야기하다",
@@ -987,7 +987,7 @@
   },
   {
    "id": "g6-0071",
-   "day": 71,
+   "day": 73,
    "word": "bake",
    "type": "word",
    "meaning": "(빵을) 굽다",
@@ -1001,7 +1001,7 @@
   },
   {
    "id": "g6-0072",
-   "day": 71,
+   "day": 73,
    "word": "cut",
    "type": "word",
    "meaning": "자르다",
@@ -1015,7 +1015,7 @@
   },
   {
    "id": "g6-0073",
-   "day": 71,
+   "day": 73,
    "word": "fill",
    "type": "word",
    "meaning": "채우다",
@@ -1029,7 +1029,7 @@
   },
   {
    "id": "g6-0074",
-   "day": 71,
+   "day": 73,
    "word": "egg",
    "type": "word",
    "meaning": "달걀",
@@ -1043,7 +1043,7 @@
   },
   {
    "id": "g6-0075",
-   "day": 71,
+   "day": 73,
    "word": "potato",
    "type": "word",
    "meaning": "감자",
@@ -1057,7 +1057,7 @@
   },
   {
    "id": "g6-0076",
-   "day": 71,
+   "day": 73,
    "word": "tomato",
    "type": "word",
    "meaning": "토마토",
@@ -1071,7 +1071,7 @@
   },
   {
    "id": "g6-0077",
-   "day": 71,
+   "day": 73,
    "word": "ready",
    "type": "word",
    "meaning": "준비된",
@@ -1085,7 +1085,7 @@
   },
   {
    "id": "g6-0078",
-   "day": 72,
+   "day": 74,
    "word": "agree",
    "type": "word",
    "meaning": "동의하다",
@@ -1099,7 +1099,7 @@
   },
   {
    "id": "g6-0079",
-   "day": 72,
+   "day": 74,
    "word": "think",
    "type": "word",
    "meaning": "생각하다",
@@ -1113,7 +1113,7 @@
   },
   {
    "id": "g6-0080",
-   "day": 72,
+   "day": 74,
    "word": "believe",
    "type": "word",
    "meaning": "믿다",
@@ -1127,7 +1127,7 @@
   },
   {
    "id": "g6-0081",
-   "day": 72,
+   "day": 74,
    "word": "guess",
    "type": "word",
    "meaning": "추측하다, 맞혀 보다",
@@ -1141,7 +1141,7 @@
   },
   {
    "id": "g6-0082",
-   "day": 72,
+   "day": 74,
    "word": "true",
    "type": "word",
    "meaning": "사실인, 진짜의",
@@ -1155,7 +1155,7 @@
   },
   {
    "id": "g6-0083",
-   "day": 72,
+   "day": 74,
    "word": "wrong",
    "type": "word",
    "meaning": "틀린, 잘못된",
@@ -1169,7 +1169,7 @@
   },
   {
    "id": "g6-0084",
-   "day": 72,
+   "day": 74,
    "word": "hate",
    "type": "word",
    "meaning": "몹시 싫어하다",
@@ -1183,7 +1183,7 @@
   },
   {
    "id": "g6-0085",
-   "day": 73,
+   "day": 75,
    "word": "ball",
    "type": "word",
    "meaning": "공",
@@ -1197,7 +1197,7 @@
   },
   {
    "id": "g6-0086",
-   "day": 73,
+   "day": 75,
    "word": "kick",
    "type": "word",
    "meaning": "(발로) 차다",
@@ -1211,7 +1211,7 @@
   },
   {
    "id": "g6-0087",
-   "day": 73,
+   "day": 75,
    "word": "hit",
    "type": "word",
    "meaning": "치다, 때리다",
@@ -1225,7 +1225,7 @@
   },
   {
    "id": "g6-0088",
-   "day": 73,
+   "day": 75,
    "word": "goal",
    "type": "word",
    "meaning": "골, 목표",
@@ -1239,7 +1239,7 @@
   },
   {
    "id": "g6-0089",
-   "day": 73,
+   "day": 75,
    "word": "marathon",
    "type": "word",
    "meaning": "마라톤",
@@ -1253,7 +1253,7 @@
   },
   {
    "id": "g6-0090",
-   "day": 73,
+   "day": 75,
    "word": "track",
    "type": "word",
    "meaning": "트랙, 경주로",
@@ -1267,7 +1267,7 @@
   },
   {
    "id": "g6-0091",
-   "day": 73,
+   "day": 75,
    "word": "speed",
    "type": "word",
    "meaning": "속도",
@@ -1281,7 +1281,7 @@
   },
   {
    "id": "g6-0092",
-   "day": 74,
+   "day": 76,
    "word": "flower",
    "type": "word",
    "meaning": "꽃",
@@ -1295,7 +1295,7 @@
   },
   {
    "id": "g6-0093",
-   "day": 74,
+   "day": 76,
    "word": "grass",
    "type": "word",
    "meaning": "풀, 잔디",
@@ -1309,7 +1309,7 @@
   },
   {
    "id": "g6-0094",
-   "day": 74,
+   "day": 76,
    "word": "rock",
    "type": "word",
    "meaning": "바위",
@@ -1323,7 +1323,7 @@
   },
   {
    "id": "g6-0095",
-   "day": 74,
+   "day": 76,
    "word": "stone",
    "type": "word",
    "meaning": "돌",
@@ -1337,7 +1337,7 @@
   },
   {
    "id": "g6-0096",
-   "day": 74,
+   "day": 76,
    "word": "sand",
    "type": "word",
    "meaning": "모래",
@@ -1351,7 +1351,7 @@
   },
   {
    "id": "g6-0097",
-   "day": 74,
+   "day": 76,
    "word": "tree",
    "type": "word",
    "meaning": "나무",
@@ -1365,7 +1365,7 @@
   },
   {
    "id": "g6-0098",
-   "day": 74,
+   "day": 76,
    "word": "wood",
    "type": "word",
    "meaning": "목재, 나무 (재료)",
@@ -1379,7 +1379,7 @@
   },
   {
    "id": "g6-0099",
-   "day": 75,
+   "day": 77,
    "word": "company",
    "type": "word",
    "meaning": "회사",
@@ -1393,7 +1393,7 @@
   },
   {
    "id": "g6-0100",
-   "day": 75,
+   "day": 77,
    "word": "business",
    "type": "word",
    "meaning": "사업, 일",
@@ -1407,7 +1407,7 @@
   },
   {
    "id": "g6-0101",
-   "day": 75,
+   "day": 77,
    "word": "office",
    "type": "word",
    "meaning": "사무실",
@@ -1421,7 +1421,7 @@
   },
   {
    "id": "g6-0102",
-   "day": 75,
+   "day": 77,
    "word": "staff",
    "type": "word",
    "meaning": "직원",
@@ -1435,7 +1435,7 @@
   },
   {
    "id": "g6-0103",
-   "day": 75,
+   "day": 77,
    "word": "work",
    "type": "word",
    "meaning": "일하다, 일",
@@ -1449,7 +1449,7 @@
   },
   {
    "id": "g6-0104",
-   "day": 75,
+   "day": 77,
    "word": "service",
    "type": "word",
    "meaning": "서비스, 봉사",
@@ -1463,7 +1463,7 @@
   },
   {
    "id": "g6-0105",
-   "day": 75,
+   "day": 77,
    "word": "meeting",
    "type": "word",
    "meaning": "회의, 모임",
@@ -1477,7 +1477,7 @@
   },
   {
    "id": "g6-0106",
-   "day": 76,
+   "day": 78,
    "word": "story",
    "type": "word",
    "meaning": "이야기",
@@ -1491,7 +1491,7 @@
   },
   {
    "id": "g6-0107",
-   "day": 76,
+   "day": 78,
    "word": "image",
    "type": "word",
    "meaning": "이미지, 모습",
@@ -1505,7 +1505,7 @@
   },
   {
    "id": "g6-0108",
-   "day": 76,
+   "day": 78,
    "word": "lie",
    "type": "word",
    "meaning": "거짓말하다",
@@ -1519,7 +1519,7 @@
   },
   {
    "id": "g6-0109",
-   "day": 76,
+   "day": 78,
    "word": "tell",
    "type": "word",
    "meaning": "말해 주다",
@@ -1533,7 +1533,7 @@
   },
   {
    "id": "g6-0110",
-   "day": 76,
+   "day": 78,
    "word": "fool",
    "type": "word",
    "meaning": "바보",
@@ -1547,7 +1547,7 @@
   },
   {
    "id": "g6-0111",
-   "day": 76,
+   "day": 78,
    "word": "hunt",
    "type": "word",
    "meaning": "사냥하다",
@@ -1561,7 +1561,7 @@
   },
   {
    "id": "g6-0112",
-   "day": 76,
+   "day": 78,
    "word": "princess",
    "type": "word",
    "meaning": "공주",
@@ -1575,7 +1575,7 @@
   },
   {
    "id": "g6-0113",
-   "day": 77,
+   "day": 79,
    "word": "table",
    "type": "word",
    "meaning": "탁자, 식탁",
@@ -1589,7 +1589,7 @@
   },
   {
    "id": "g6-0114",
-   "day": 77,
+   "day": 79,
    "word": "bath",
    "type": "word",
    "meaning": "목욕",
@@ -1603,7 +1603,7 @@
   },
   {
    "id": "g6-0115",
-   "day": 77,
+   "day": 79,
    "word": "tape",
    "type": "word",
    "meaning": "테이프",
@@ -1617,7 +1617,7 @@
   },
   {
    "id": "g6-0116",
-   "day": 77,
+   "day": 79,
    "word": "glass",
    "type": "word",
    "meaning": "유리, 유리잔",
@@ -1631,7 +1631,7 @@
   },
   {
    "id": "g6-0117",
-   "day": 77,
+   "day": 79,
    "word": "file",
    "type": "word",
    "meaning": "파일, 서류철",
@@ -1645,7 +1645,7 @@
   },
   {
    "id": "g6-0118",
-   "day": 77,
+   "day": 79,
    "word": "bottom",
    "type": "word",
    "meaning": "바닥, 맨 아래",
@@ -1659,7 +1659,7 @@
   },
   {
    "id": "g6-0119",
-   "day": 77,
+   "day": 79,
    "word": "top",
    "type": "word",
    "meaning": "맨 위, 꼭대기",
@@ -1673,7 +1673,7 @@
   },
   {
    "id": "g6-0120",
-   "day": 78,
+   "day": 80,
    "word": "sound",
    "type": "word",
    "meaning": "소리, ~하게 들리다",
@@ -1687,7 +1687,7 @@
   },
   {
    "id": "g6-0121",
-   "day": 78,
+   "day": 80,
    "word": "voice",
    "type": "word",
    "meaning": "목소리",
@@ -1701,7 +1701,7 @@
   },
   {
    "id": "g6-0122",
-   "day": 78,
+   "day": 80,
    "word": "smell",
    "type": "word",
    "meaning": "냄새, 냄새가 나다",
@@ -1715,7 +1715,7 @@
   },
   {
    "id": "g6-0123",
-   "day": 78,
+   "day": 80,
    "word": "touch",
    "type": "word",
    "meaning": "만지다",
@@ -1729,7 +1729,7 @@
   },
   {
    "id": "g6-0124",
-   "day": 78,
+   "day": 80,
    "word": "see",
    "type": "word",
    "meaning": "보다, 보이다",
@@ -1743,7 +1743,7 @@
   },
   {
    "id": "g6-0125",
-   "day": 78,
+   "day": 80,
    "word": "look",
    "type": "word",
    "meaning": "보다, ~해 보이다",
@@ -1757,7 +1757,7 @@
   },
   {
    "id": "g6-0126",
-   "day": 78,
+   "day": 80,
    "word": "soft",
    "type": "word",
    "meaning": "부드러운",
@@ -1771,7 +1771,7 @@
   },
   {
    "id": "g6-0127",
-   "day": 79,
+   "day": 81,
    "word": "habit",
    "type": "word",
    "meaning": "습관",
@@ -1785,7 +1785,7 @@
   },
   {
    "id": "g6-0128",
-   "day": 79,
+   "day": 81,
    "word": "start",
    "type": "word",
    "meaning": "시작하다, 출발하다",
@@ -1799,7 +1799,7 @@
   },
   {
    "id": "g6-0129",
-   "day": 79,
+   "day": 81,
    "word": "stay",
    "type": "word",
    "meaning": "머무르다",
@@ -1813,7 +1813,7 @@
   },
   {
    "id": "g6-0130",
-   "day": 79,
+   "day": 81,
    "word": "return",
    "type": "word",
    "meaning": "돌아오다, 돌려주다",
@@ -1827,7 +1827,7 @@
   },
   {
    "id": "g6-0131",
-   "day": 79,
+   "day": 81,
    "word": "during",
    "type": "word",
    "meaning": "~ 동안",
@@ -1841,7 +1841,7 @@
   },
   {
    "id": "g6-0132",
-   "day": 79,
+   "day": 81,
    "word": "enough",
    "type": "word",
    "meaning": "충분한",
@@ -1855,7 +1855,7 @@
   },
   {
    "id": "g6-0133",
-   "day": 79,
+   "day": 81,
    "word": "afternoon",
    "type": "word",
    "meaning": "오후",
@@ -1869,7 +1869,7 @@
   },
   {
    "id": "g6-0134",
-   "day": 80,
+   "day": 82,
    "word": "bill",
    "type": "word",
    "meaning": "계산서, 지폐",
@@ -1883,7 +1883,7 @@
   },
   {
    "id": "g6-0135",
-   "day": 80,
+   "day": 82,
    "word": "check",
    "type": "word",
    "meaning": "확인하다",
@@ -1897,7 +1897,7 @@
   },
   {
    "id": "g6-0136",
-   "day": 80,
+   "day": 82,
    "word": "change",
    "type": "word",
    "meaning": "바꾸다, 거스름돈",
@@ -1911,7 +1911,7 @@
   },
   {
    "id": "g6-0137",
-   "day": 80,
+   "day": 82,
    "word": "number",
    "type": "word",
    "meaning": "수, 번호",
@@ -1925,7 +1925,7 @@
   },
   {
    "id": "g6-0138",
-   "day": 80,
+   "day": 82,
    "word": "give",
    "type": "word",
    "meaning": "주다",
@@ -1939,7 +1939,7 @@
   },
   {
    "id": "g6-0139",
-   "day": 80,
+   "day": 82,
    "word": "pick",
    "type": "word",
    "meaning": "고르다, 따다",
@@ -1953,7 +1953,7 @@
   },
   {
    "id": "g6-0140",
-   "day": 80,
+   "day": 82,
    "word": "show",
    "type": "word",
    "meaning": "보여 주다",
@@ -1967,7 +1967,7 @@
   },
   {
    "id": "g6-0141",
-   "day": 81,
+   "day": 83,
    "word": "life",
    "type": "word",
    "meaning": "삶, 생명",
@@ -1981,7 +1981,7 @@
   },
   {
    "id": "g6-0142",
-   "day": 81,
+   "day": 83,
    "word": "grow",
    "type": "word",
    "meaning": "자라다, 기르다",
@@ -1995,7 +1995,7 @@
   },
   {
    "id": "g6-0143",
-   "day": 81,
+   "day": 83,
    "word": "adult",
    "type": "word",
    "meaning": "어른",
@@ -2009,7 +2009,7 @@
   },
   {
    "id": "g6-0144",
-   "day": 81,
+   "day": 83,
    "word": "kid",
    "type": "word",
    "meaning": "아이",
@@ -2023,7 +2023,7 @@
   },
   {
    "id": "g6-0145",
-   "day": 81,
+   "day": 83,
    "word": "become",
    "type": "word",
    "meaning": "~이 되다",
@@ -2037,7 +2037,7 @@
   },
   {
    "id": "g6-0146",
-   "day": 81,
+   "day": 83,
    "word": "memory",
    "type": "word",
    "meaning": "기억, 추억",
@@ -2051,7 +2051,7 @@
   },
   {
    "id": "g6-0147",
-   "day": 81,
+   "day": 83,
    "word": "couple",
    "type": "word",
    "meaning": "커플, 부부",
@@ -2065,7 +2065,7 @@
   },
   {
    "id": "g6-0148",
-   "day": 82,
+   "day": 84,
    "word": "decide",
    "type": "word",
    "meaning": "결정하다",
@@ -2079,7 +2079,7 @@
   },
   {
    "id": "g6-0149",
-   "day": 82,
+   "day": 84,
    "word": "chance",
    "type": "word",
    "meaning": "기회",
@@ -2093,7 +2093,7 @@
   },
   {
    "id": "g6-0150",
-   "day": 82,
+   "day": 84,
    "word": "luck",
    "type": "word",
    "meaning": "운",
@@ -2107,7 +2107,7 @@
   },
   {
    "id": "g6-0151",
-   "day": 82,
+   "day": 84,
    "word": "try",
    "type": "word",
    "meaning": "노력하다, 시도하다",
@@ -2121,7 +2121,7 @@
   },
   {
    "id": "g6-0152",
-   "day": 82,
+   "day": 84,
    "word": "fail",
    "type": "word",
    "meaning": "실패하다",
@@ -2135,7 +2135,7 @@
   },
   {
    "id": "g6-0153",
-   "day": 82,
+   "day": 84,
    "word": "give up",
    "type": "idiom",
    "meaning": "포기하다",
@@ -2149,7 +2149,7 @@
   },
   {
    "id": "g6-0154",
-   "day": 82,
+   "day": 84,
    "word": "if",
    "type": "word",
    "meaning": "만약 ~라면",
@@ -2163,7 +2163,7 @@
   },
   {
    "id": "g6-0155",
-   "day": 83,
+   "day": 85,
    "word": "heat",
    "type": "word",
    "meaning": "열기, 더위",
@@ -2177,7 +2177,7 @@
   },
   {
    "id": "g6-0156",
-   "day": 83,
+   "day": 85,
    "word": "dry",
    "type": "word",
    "meaning": "건조한, 마른",
@@ -2191,7 +2191,7 @@
   },
   {
    "id": "g6-0157",
-   "day": 83,
+   "day": 85,
    "word": "wet",
    "type": "word",
    "meaning": "젖은",
@@ -2205,7 +2205,7 @@
   },
   {
    "id": "g6-0158",
-   "day": 83,
+   "day": 85,
    "word": "dark",
    "type": "word",
    "meaning": "어두운",
@@ -2219,7 +2219,7 @@
   },
   {
    "id": "g6-0159",
-   "day": 83,
+   "day": 85,
    "word": "bright",
    "type": "word",
    "meaning": "밝은",
@@ -2233,7 +2233,7 @@
   },
   {
    "id": "g6-0160",
-   "day": 83,
+   "day": 85,
    "word": "ice",
    "type": "word",
    "meaning": "얼음",
@@ -2247,7 +2247,7 @@
   },
   {
    "id": "g6-0161",
-   "day": 83,
+   "day": 85,
    "word": "deep",
    "type": "word",
    "meaning": "깊은",
@@ -2261,7 +2261,7 @@
   },
   {
    "id": "g6-0162",
-   "day": 84,
+   "day": 86,
    "word": "color",
    "type": "word",
    "meaning": "색깔",
@@ -2275,7 +2275,7 @@
   },
   {
    "id": "g6-0163",
-   "day": 84,
+   "day": 86,
    "word": "circle",
    "type": "word",
    "meaning": "원, 동그라미",
@@ -2289,7 +2289,7 @@
   },
   {
    "id": "g6-0164",
-   "day": 84,
+   "day": 86,
    "word": "gray",
    "type": "word",
    "meaning": "회색",
@@ -2303,7 +2303,7 @@
   },
   {
    "id": "g6-0165",
-   "day": 84,
+   "day": 86,
    "word": "brown",
    "type": "word",
    "meaning": "갈색",
@@ -2317,7 +2317,7 @@
   },
   {
    "id": "g6-0166",
-   "day": 84,
+   "day": 86,
    "word": "double",
    "type": "word",
    "meaning": "두 배의, 두 번",
@@ -2331,7 +2331,7 @@
   },
   {
    "id": "g6-0167",
-   "day": 84,
+   "day": 86,
    "word": "twice",
    "type": "word",
    "meaning": "두 번",
@@ -2345,7 +2345,7 @@
   },
   {
    "id": "g6-0168",
-   "day": 84,
+   "day": 86,
    "word": "fresh",
    "type": "word",
    "meaning": "신선한",
@@ -2359,7 +2359,7 @@
   },
   {
    "id": "g6-0169",
-   "day": 85,
+   "day": 87,
    "word": "ticket",
    "type": "word",
    "meaning": "표, 티켓",
@@ -2373,7 +2373,7 @@
   },
   {
    "id": "g6-0170",
-   "day": 85,
+   "day": 87,
    "word": "film",
    "type": "word",
    "meaning": "영화, 필름",
@@ -2387,7 +2387,7 @@
   },
   {
    "id": "g6-0171",
-   "day": 85,
+   "day": 87,
    "word": "act",
    "type": "word",
    "meaning": "연기하다, 행동하다",
@@ -2401,7 +2401,7 @@
   },
   {
    "id": "g6-0172",
-   "day": 85,
+   "day": 87,
    "word": "album",
    "type": "word",
    "meaning": "앨범",
@@ -2415,7 +2415,7 @@
   },
   {
    "id": "g6-0173",
-   "day": 85,
+   "day": 87,
    "word": "paint",
    "type": "word",
    "meaning": "(물감으로) 그리다, 칠하다",
@@ -2429,7 +2429,7 @@
   },
   {
    "id": "g6-0174",
-   "day": 85,
+   "day": 87,
    "word": "print",
    "type": "word",
    "meaning": "인쇄하다",
@@ -2443,7 +2443,7 @@
   },
   {
    "id": "g6-0175",
-   "day": 85,
+   "day": 87,
    "word": "picture",
    "type": "word",
    "meaning": "그림, 사진",
@@ -2457,7 +2457,7 @@
   },
   {
    "id": "g6-0176",
-   "day": 86,
+   "day": 88,
    "word": "blood",
    "type": "word",
    "meaning": "피",
@@ -2471,7 +2471,7 @@
   },
   {
    "id": "g6-0177",
-   "day": 86,
+   "day": 88,
    "word": "bone",
    "type": "word",
    "meaning": "뼈",
@@ -2485,7 +2485,7 @@
   },
   {
    "id": "g6-0178",
-   "day": 86,
+   "day": 88,
    "word": "body",
    "type": "word",
    "meaning": "몸",
@@ -2499,7 +2499,7 @@
   },
   {
    "id": "g6-0179",
-   "day": 86,
+   "day": 88,
    "word": "weight",
    "type": "word",
    "meaning": "무게, 몸무게",
@@ -2513,7 +2513,7 @@
   },
   {
    "id": "g6-0180",
-   "day": 86,
+   "day": 88,
    "word": "fat",
    "type": "word",
    "meaning": "뚱뚱한, 지방",
@@ -2527,7 +2527,7 @@
   },
   {
    "id": "g6-0181",
-   "day": 86,
+   "day": 88,
    "word": "hand",
    "type": "word",
    "meaning": "손",
@@ -2541,7 +2541,7 @@
   },
   {
    "id": "g6-0182",
-   "day": 86,
+   "day": 88,
    "word": "get well",
    "type": "idiom",
    "meaning": "병이 낫다",
@@ -2555,7 +2555,7 @@
   },
   {
    "id": "g6-0183",
-   "day": 87,
+   "day": 89,
    "word": "hold",
    "type": "word",
    "meaning": "잡다, 들고 있다",
@@ -2569,7 +2569,7 @@
   },
   {
    "id": "g6-0184",
-   "day": 87,
+   "day": 89,
    "word": "hang",
    "type": "word",
    "meaning": "걸다, 매달다",
@@ -2583,7 +2583,7 @@
   },
   {
    "id": "g6-0185",
-   "day": 87,
+   "day": 89,
    "word": "drop",
    "type": "word",
    "meaning": "떨어뜨리다",
@@ -2597,7 +2597,7 @@
   },
   {
    "id": "g6-0186",
-   "day": 87,
+   "day": 89,
    "word": "open",
    "type": "word",
    "meaning": "열다",
@@ -2611,7 +2611,7 @@
   },
   {
    "id": "g6-0187",
-   "day": 87,
+   "day": 89,
    "word": "close",
    "type": "word",
    "meaning": "닫다",
@@ -2625,7 +2625,7 @@
   },
   {
    "id": "g6-0188",
-   "day": 87,
+   "day": 89,
    "word": "enter",
    "type": "word",
    "meaning": "들어가다",
@@ -2639,7 +2639,7 @@
   },
   {
    "id": "g6-0189",
-   "day": 87,
+   "day": 89,
    "word": "pass",
    "type": "word",
    "meaning": "건네주다, 통과하다",
@@ -2653,7 +2653,7 @@
   },
   {
    "id": "g6-0190",
-   "day": 88,
+   "day": 90,
    "word": "smile",
    "type": "word",
    "meaning": "웃다, 미소",
@@ -2667,7 +2667,7 @@
   },
   {
    "id": "g6-0191",
-   "day": 88,
+   "day": 90,
    "word": "cry",
    "type": "word",
    "meaning": "울다",
@@ -2681,7 +2681,7 @@
   },
   {
    "id": "g6-0192",
-   "day": 88,
+   "day": 90,
    "word": "kiss",
    "type": "word",
    "meaning": "뽀뽀하다",
@@ -2695,7 +2695,7 @@
   },
   {
    "id": "g6-0193",
-   "day": 88,
+   "day": 90,
    "word": "thank",
    "type": "word",
    "meaning": "감사하다",
@@ -2709,7 +2709,7 @@
   },
   {
    "id": "g6-0194",
-   "day": 88,
+   "day": 90,
    "word": "marry",
    "type": "word",
    "meaning": "결혼하다",
@@ -2723,7 +2723,7 @@
   },
   {
    "id": "g6-0195",
-   "day": 88,
+   "day": 90,
    "word": "say hello to",
    "type": "idiom",
    "meaning": "~에게 안부를 전하다",
@@ -2737,7 +2737,7 @@
   },
   {
    "id": "g6-0196",
-   "day": 88,
+   "day": 90,
    "word": "miss",
    "type": "word",
    "meaning": "그리워하다, 놓치다",
@@ -2751,7 +2751,7 @@
   },
   {
    "id": "g6-0197",
-   "day": 89,
+   "day": 91,
    "word": "above",
    "type": "word",
    "meaning": "~ 위에 (떨어져서)",
@@ -2765,7 +2765,7 @@
   },
   {
    "id": "g6-0198",
-   "day": 89,
+   "day": 91,
    "word": "below",
    "type": "word",
    "meaning": "~ 아래에 (떨어져서)",
@@ -2779,7 +2779,7 @@
   },
   {
    "id": "g6-0199",
-   "day": 89,
+   "day": 91,
    "word": "beside",
    "type": "word",
    "meaning": "~ 옆에",
@@ -2793,7 +2793,7 @@
   },
   {
    "id": "g6-0200",
-   "day": 89,
+   "day": 91,
    "word": "along",
    "type": "word",
    "meaning": "~을 따라",
@@ -2807,7 +2807,7 @@
   },
   {
    "id": "g6-0201",
-   "day": 89,
+   "day": 91,
    "word": "near",
    "type": "word",
    "meaning": "가까이, 가까운",
@@ -2821,7 +2821,7 @@
   },
   {
    "id": "g6-0202",
-   "day": 89,
+   "day": 91,
    "word": "center",
    "type": "word",
    "meaning": "중심, 센터",
@@ -2835,7 +2835,7 @@
   },
   {
    "id": "g6-0203",
-   "day": 89,
+   "day": 91,
    "word": "middle",
    "type": "word",
    "meaning": "중간, 가운데",
@@ -2849,7 +2849,7 @@
   },
   {
    "id": "g6-0204",
-   "day": 90,
+   "day": 92,
    "word": "college",
    "type": "word",
    "meaning": "대학",
@@ -2863,7 +2863,7 @@
   },
   {
    "id": "g6-0205",
-   "day": 90,
+   "day": 92,
    "word": "goodbye",
    "type": "word",
    "meaning": "잘 가, 작별 인사",
@@ -2877,7 +2877,7 @@
   },
   {
    "id": "g6-0206",
-   "day": 90,
+   "day": 92,
    "word": "ask",
    "type": "word",
    "meaning": "묻다, 부탁하다",
@@ -2891,7 +2891,7 @@
   },
   {
    "id": "g6-0207",
-   "day": 90,
+   "day": 92,
    "word": "know",
    "type": "word",
    "meaning": "알다",
@@ -2905,7 +2905,7 @@
   },
   {
    "id": "g6-0208",
-   "day": 90,
+   "day": 92,
    "word": "alone",
    "type": "word",
    "meaning": "혼자",
@@ -2919,7 +2919,7 @@
   },
   {
    "id": "g6-0209",
-   "day": 90,
+   "day": 92,
    "word": "favorite",
    "type": "word",
    "meaning": "가장 좋아하는",
@@ -2933,7 +2933,7 @@
   },
   {
    "id": "g6-0210",
-   "day": 90,
+   "day": 92,
    "word": "end",
    "type": "word",
    "meaning": "끝, 끝나다",

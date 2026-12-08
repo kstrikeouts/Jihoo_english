@@ -117,7 +117,8 @@ export const uuid = () =>
         (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16));
 
 // ── 학습 일정: 학습 5일 → 복습 Day 1일 반복 ─────────────────
-// 단어장의 day(1~30, 7개씩) = 단원. 일정의 Day 번호는 복습 Day 를 포함해 1~36.
+// 단어장의 day(7개 안팎) = 단원. 일정의 Day 번호는 복습 Day 를 포함해 이어짐.
+// 학년이 바뀌면 복습 주기를 새로 시작 (남은 단원은 그 학년 마지막 복습 Day 로 묶음)
 //   Day 1~5 학습 → Day 6 복습(1~5 단어 반복 학습 + 테스트) → Day 7~11 학습 → Day 12 복습 …
 export const LEARN_PER_CYCLE = 5;
 export function buildSchedule(words, every = LEARN_PER_CYCLE) {
@@ -131,8 +132,12 @@ export function buildSchedule(words, every = LEARN_PER_CYCLE) {
       words: words.filter((w) => unitSet.has(w.day)) });
     pend = [];
   };
+  const gradeKey = (w) => String(w?.id || "").split("-")[0];
+  let pendGrade = null;
   for (const u of units) {
     const ws = words.filter((w) => w.day === u);
+    if (pend.length && gradeKey(ws[0]) !== pendGrade) addReview();
+    pendGrade = gradeKey(ws[0]);
     const item = { n: out.length + 1, kind: "learn", unit: u, theme: ws[0]?.theme || "", words: ws };
     out.push(item); pend.push(item);
     if (pend.length === every) addReview();

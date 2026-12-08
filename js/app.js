@@ -212,10 +212,17 @@ function statusbar() {
     <button class="sync${DB.sandbox ? " test" : ""}" id="sync" onclick="window.__switchDevice()">${syncText()}</button></div>`;
 }
 
-// 학년별 도장판: 한 학년 = 학습 30일 + 복습 6일 = 36칸
-const BLOCK = 36;
-const gradeOf = (d) => (sched(d)?.words[0]?.id || "g4").split("-")[0].replace("g", "") + "학년";
-function blockOf(d) { const b = Math.floor((Math.max(1, d) - 1) / BLOCK); return { from: b * BLOCK + 1, to: Math.min(lastDay(), (b + 1) * BLOCK) }; }
+// 학년별 도장판: 그 학년의 첫 Day ~ 마지막 Day (학년마다 Day 수가 다를 수 있음)
+const gradeKeyOf = (d) => (sched(d)?.words[0]?.id || "g4").split("-")[0];
+const gradeOf = (d) => gradeKeyOf(d).replace("g", "") + "학년";
+function blockOf(d) {
+  d = Math.min(Math.max(1, d), lastDay());
+  const g = gradeKeyOf(d);
+  let from = d, to = d;
+  while (from > 1 && gradeKeyOf(from - 1) === g) from--;
+  while (to < lastDay() && gradeKeyOf(to + 1) === g) to++;
+  return { from, to };
+}
 function stampBoard(highlight, around = highlight) {
   const { from, to } = blockOf(around || currentDay() || lastDay());
   return `<div class="stamps">${Array.from({ length: to - from + 1 }, (_, i) => {
