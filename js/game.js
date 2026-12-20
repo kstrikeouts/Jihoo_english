@@ -1,11 +1,8 @@
-// ⚾⚽ 단어 스타디움 — 배운 단어로 하는 20분 게임 복습
-// - 실제로 플레이한 시간(가만히 둔 시간 제외)이 20분이 되면 "오늘 연속 기록 지킴"
-// - Day 진도는 넘어가지 않음 (앱에서 처리)
-// - 경기 4종을 돌아가며: 홈런 더비(듣기) → 페널티킥(뜻) → 선수 카드 짝맞추기 → 스펠링 패스
+// 🎮 단어 스타디움 — 배운 단어로 하는 자가 테스트 + 타워 디펜스
+// [자가 테스트] 20문제 × (① 뜻 고르기 → ② 스펠링 → ③ 발음 통과) · 15개 이상 정답 → 쇼츠 10분
+// [타워 디펜스] 위에서 내려오는 단어를 맞혀서 요격, 틀리거나 기지에 닿으면 HP 감소
 import { say, stopAll, audioCtx } from "./audio.js";
 
-export const GOAL_SEC = 20 * 60;
-const IDLE_SEC = 30;            // 30초 넘게 아무것도 안 누르면 시간이 멈춤
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -97,279 +94,274 @@ function floatScore(host, text) {
   host.appendChild(el); setTimeout(() => el.remove(), 900);
 }
 
-// ═════════════ 게임 본체 ═════════════
-export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgress, onDone, onExit }) {
-  let active = saved.active || 0, done = !!saved.done, best = saved.best || 0;
-  let score = 0, combo = 0, maxCombo = 0, answered = 0, correct = 0, alive = true, lastTouch = Date.now();
-  let gameIdx = 0;
+// ═════════════ 공통 ═════════════
+function drawWords(pool, n, filter = () => true) {
+  const list = pool.filter(filter);
+  const weight = (w) => 1 + (w._wrong || 0) * 2 + ((w._box ?? 1) <= 2 ? 2 : 0);
+  const out = [];
+  while (out.length < n && list.length) {
+    const bag = list.map((w) => ({ w, k: Math.random() ** (1 / weight(w)) })).sort((a, b) => b.k - a.k);
+    for (const { w } of bag) { if (out.length >= n) break; if (!out.some((x) => x.word === w.word) || list.length < n) out.push(w); }
+    if (list.length >= n) break;
+  }
+  return shuffle(out).slice(0, n);
+}
+function choicesFor(w, pool, allWords, n, key) {
+  const src = pool.length >= n + 3 ? pool : allWords;
+  const seen = new Set([w[key]]);
+  const out = [];
+  for (const x of shuffle(src)) { if (out.length >= n) break; if (!seen.has(x[key])) { seen.add(x[key]); out.push(x); } }
+  return shuffle([w, ...out]);
+}
+function hudHTML(right = "") {
+  return `<div class="g-hud"><button class="g-x" id="gExit" aria-label="나가기">✕</button>
+    <div class="g-score"><b id="gScore">0</b><small id="gUnit">점</small></div><div class="g-combo" id="gCombo"></div>
+    <div class="g-time">${right}</div></div>`;
+}
 
-  // 많이 틀린 단어·아직 약한 단어가 더 자주
-  const weightOf = (w) => 1 + (w._wrong || 0) * 2 + ((w._box ?? 1) <= 2 ? 2 : 0);
-  const draw = (n, filter = () => true) => {
-    const list = pool.filter(filter), out = [];
-    const bag = list.map((w) => ({ w, k: Math.random() ** (1 / weightOf(w)) })).sort((a, b) => b.k - a.k);
-    for (const { w } of bag) { if (out.length >= n) break; if (!out.some((x) => x.word === w.word)) out.push(w); }
-    return out;
-  };
-  const distract = (w, n, key = "word") => {
-    const src = pool.length >= n + 2 ? pool : allWords;
-    return shuffle(src.filter((x) => x[key] !== w[key] && x.id !== w.id)).slice(0, n);
-  };
+// ═════════════ 📝 자가 테스트 ═════════════
+export const TEST_N = 20, TEST_PASS = 15;
+export function startSelfTest({ root, pool, allWords, pronounce, onAnswer, onFinish, onExit }) {
+  let alive = true, idx = 0, right = 0;
+  const words = drawWords(pool, TEST_N, (w) => w.word.replace(/[^A-Za-z]/g, "").length <= 14);
+  root.innerHTML = `<div class="g-wrap t-wrap">${hudHTML(`<div class="t-dots" id="tDots">${words.map(() => "<i></i>").join("")}</div>`)}
+    <div class="g-stage" id="gStage"></div></div>`;
+  const stage = root.querySelector("#gStage"), wrap = root.querySelector(".g-wrap"), $ = (id) => root.querySelector("#" + id);
+  $("gUnit").textContent = `/ ${TEST_N}`;
+  const exit = () => { if (!alive) return; alive = false; stopAll(); onExit?.({ idx, right }); };
+  $("gExit").onclick = exit;
+  const dots = () => { $("gScore").textContent = right; };
 
-  root.innerHTML = `<div class="g-wrap">
-    <div class="g-hud">
-      <button class="g-x" id="gExit" aria-label="나가기">✕</button>
-      <div class="g-score"><b id="gScore">0</b><small>점</small></div>
-      <div class="g-combo" id="gCombo"></div>
-      <div class="g-time"><div class="g-bar"><i id="gBar"></i></div><small id="gTime"></small></div>
-    </div>
-    <div class="g-crowd" aria-hidden="true">${["🙌", "🧢", "📣", "👏", "🎺", "🙌", "📣", "👏", "🧢", "🎉", "🙌", "👏"].map((e, i) => `<span style="--i:${i}">${e}</span>`).join("")}</div>
-    <div class="g-stage" id="gStage"></div>
-  </div>`;
-  const stage = root.querySelector("#gStage"), wrap = root.querySelector(".g-wrap");
-  const $ = (id) => root.querySelector("#" + id);
+  (async () => {
+    SFX.whistle();
+    stage.innerHTML = `<div class="g-intro"><div class="g-intro-ic">📝</div><h2>자가 테스트</h2>
+      <p>${TEST_N}문제 중 <b>${TEST_PASS}개 이상</b> 맞히면<br>🎬 야구 쇼츠 10분!</p>
+      <p class="t-rule">① 뜻 고르기 → ② 스펠링 → ③ 발음<br>①②를 한 번에 맞히면 정답 ⭕</p></div>`;
+    await wait(2600);
+    for (idx = 0; idx < words.length && alive; idx++) {
+      const w = words[idx];
+      const ok1 = await stepMeaning(w);
+      if (!alive) return;
+      const ok2 = await stepSpell(w);
+      if (!alive) return;
+      await stepSpeak(w);
+      if (!alive) return;
+      const ok = ok1 && ok2;
+      if (ok) right++;
+      onAnswer?.(w, "selftest", ok);
+      const dot = root.querySelectorAll("#tDots i")[idx]; dot.className = ok ? "o" : "x";
+      dots();
+      if (ok) { SFX.ding(right); bigText(stage, "정답 ⭕", "goal"); } else { SFX.boo(); bigText(stage, "아쉬워요 ❌", "strike"); }
+      await wait(1100);
+    }
+    if (!alive) return;
+    const pass = right >= TEST_PASS;
+    onFinish?.({ right, total: words.length, pass });
+    if (pass) { SFX.fanfare(); setTimeout(() => SFX.cheer(2.4), 400); confetti(wrap, 40); shout("통과! 지후 최고!"); }
+    else { SFX.whistle(); shout("잘했어요! 다시 도전!"); }
+    stage.innerHTML = `<div class="g-intro t-end"><div class="g-intro-ic">${pass ? "🏆" : "💪"}</div>
+      <h2>${right} / ${words.length}개 정답</h2>
+      <p>${pass ? "통과! 🎬 야구 쇼츠 10분이 열렸어요!" : `${TEST_PASS}개 이상이면 쇼츠가 열려요. 다시 도전!`}</p>
+      <div class="row"><button class="btn" id="tAgain">${pass ? "한 번 더" : "다시 도전 💪"}</button><button class="btn ghost" id="tHome">홈으로</button></div></div>`;
+    $("tAgain").onclick = () => { alive = false; startSelfTest({ root, pool, allWords, pronounce, onAnswer, onFinish, onExit }); };
+    $("tHome").onclick = exit;
+  })();
 
-  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  // ① 영어 → 뜻 4지선다
+  function stepMeaning(w) {
+    const opts = choicesFor(w, pool, allWords, 3, "meaning");
+    stage.innerHTML = `<div class="t-step"><p class="t-tag">${idx + 1}번 · ① 뜻 고르기</p>
+      <div class="t-word">${esc(shown(w))}</div><button class="t-snd" id="tSnd">🔊</button>
+      <div class="t-opts">${opts.map((o, k) => `<button class="t-opt" data-k="${k}"><span>${k + 1}</span>${esc(o.meaning)}</button>`).join("")}</div></div>`;
+    $("tSnd").onclick = () => say(w, "w").catch(() => {});
+    say(w, "w").catch(() => {});
+    return new Promise((res) => stage.querySelectorAll(".t-opt").forEach((b) => (b.onclick = async () => {
+      stage.querySelectorAll(".t-opt").forEach((x) => (x.disabled = true));
+      const ok = opts[+b.dataset.k].id === w.id;
+      b.classList.add(ok ? "good" : "bad");
+      stage.querySelector(`[data-k="${opts.findIndex((o) => o.id === w.id)}"]`).classList.add("good");
+      ok ? SFX.ding(2) : SFX.boo();
+      await wait(ok ? 700 : 1500); res(ok);
+    })));
+  }
+
+  // ② 뜻 보고 알파벳 골라 스펠링 (틀릴 때마다 다음 글자 힌트)
+  function stepSpell(w) {
+    const full = w.word;
+    const letters = [...full].map((c, i) => ({ c, i })).filter((x) => /[A-Za-z]/.test(x.c));
+    const target = letters.map((x) => x.c.toLowerCase());
+    const abc = "abcdefghijklmnopqrstuvwxyz".split("").filter((c) => !target.includes(c));
+    const extra = shuffle(abc).slice(0, target.length > 8 ? 2 : 3);
+    const balls = shuffle([...target, ...extra]);
+    stage.innerHTML = `<div class="t-step"><p class="t-tag">${idx + 1}번 · ② 스펠링</p>
+      <div class="t-mean"><span>${w.emoji || ""}</span>${esc(w.meaning)}</div>
+      <div class="t-slots">${[...full].map((c, i) => /[A-Za-z]/.test(c) ? `<span class="t-slot" data-i="${i}"></span>` : c === " " ? `<span class="t-gap"></span>` : `<span class="t-fix">${esc(c)}</span>`).join("")}</div>
+      <p class="t-help" id="tHelp">알파벳을 순서대로 눌러요</p>
+      <div class="t-keys">${balls.map((l, k) => `<button class="t-key" data-k="${k}">${l}</button>`).join("")}</div></div>`;
+    let pos = 0, miss = 0;
+    const help = $("tHelp");
+    const fill = (hint) => {
+      const slot = stage.querySelector(`[data-i="${letters[pos].i}"]`);
+      slot.textContent = letters[pos].c; slot.classList.add(hint ? "hint" : "fill");
+      const key = [...stage.querySelectorAll(".t-key:not(.used)")].find((k) => k.textContent === target[pos]);
+      key?.classList.add("used"); if (key) key.disabled = true;
+      pos++;
+    };
+    return new Promise((res) => stage.querySelectorAll(".t-key").forEach((b) => (b.onclick = async () => {
+      if (b.disabled || pos >= target.length) return;
+      if (b.textContent === target[pos]) { SFX.pop(pos); fill(false); }
+      else {
+        miss++; SFX.save(); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+        fill(true); help.textContent = `💡 힌트! "${letters[pos - 1].c}" (틀린 횟수 ${miss})`;
+      }
+      if (pos >= target.length) {
+        stage.querySelectorAll(".t-key").forEach((x) => (x.disabled = true));
+        say(w, "w").catch(() => {});
+        help.textContent = miss ? `완성! (힌트 ${miss}개)` : "완벽해요! 힌트 없이 성공 ✨";
+        if (!miss) SFX.ding(3);
+        await wait(1200); res(miss === 0);
+      }
+    })));
+  }
+
+  // ③ 발음: 통과할 때까지 (앱의 채점 사용)
+  async function stepSpeak(w) {
+    stage.innerHTML = `<div class="t-step"><p class="t-tag">${idx + 1}번 · ③ 발음</p><div id="tSpeak"></div></div>`;
+    await pronounce($("tSpeak"), w, () => alive);
+  }
+  return { exit };
+}
+
+// ═════════════ 🛡️ 타워 디펜스 ═════════════
+export function startDefense({ root, pool, allWords, best = 0, onAnswer, onExit }) {
+  let alive = true, hp = 100, score = 0, combo = 0, level = 1, killed = 0, raf = 0, last = 0, spawnT = 0;
+  const enemies = [];
+  let target = null, nextId = 1, paused = false;
+  root.innerHTML = `<div class="g-wrap td-wrap">${hudHTML(`<div class="td-hp"><i id="tdHp"></i></div><small id="tdLv">레벨 1</small>`)}
+    <div class="td-field" id="tdField"><div class="td-stars"></div></div>
+    <div class="td-base" id="tdBase"><span class="td-tower">🏰</span><span class="td-cannon">⚡</span></div>
+    <div class="td-opts" id="tdOpts"></div></div>`;
+  const $ = (id) => root.querySelector("#" + id), field = $("tdField"), wrap = root.querySelector(".g-wrap");
   const hud = () => {
     $("gScore").textContent = score;
-    const pct = Math.min(100, (active / GOAL_SEC) * 100);
-    $("gBar").style.width = pct + "%";
-    $("gBar").classList.toggle("full", done);
-    $("gTime").textContent = done ? "🏅 오늘 기록 지킴!" : `${fmt(active)} / 20:00`;
+    $("tdHp").style.width = hp + "%"; $("tdHp").className = hp > 50 ? "" : hp > 25 ? "mid" : "low";
+    $("tdLv").textContent = `레벨 ${level}`;
     $("gCombo").innerHTML = combo >= 2 ? `<span class="pulse">🔥 ${combo} 콤보</span>` : "";
   };
   hud();
-
-  // 플레이 시간: 1초마다, 최근 30초 안에 눌렀고 화면이 보일 때만 증가
-  const touch = () => { lastTouch = Date.now(); };
-  root.addEventListener("pointerdown", touch, true);
-  const timer = setInterval(() => {
-    if (!alive || document.hidden || Date.now() - lastTouch > IDLE_SEC * 1000) return;
-    active++;
-    if (active % 5 === 0) onProgress?.(active);
-    if (!done && active >= GOAL_SEC) { done = true; onProgress?.(active); onDone?.(); celebrateDone(); }
-    hud();
-  }, 1000);
-
-  const exit = () => {
-    if (!alive) return;
-    alive = false; clearInterval(timer); stopAll();
-    best = Math.max(best, score);
-    onProgress?.(active);
-    onExit?.({ score, best, maxCombo, answered, correct, active, done });
-  };
+  const exit = () => { if (!alive) return; alive = false; cancelAnimationFrame(raf); stopAll(); onExit?.({ score, best: Math.max(best, score), killed }); };
   $("gExit").onclick = exit;
+  const onVis = () => { paused = document.hidden; last = 0; };
+  document.addEventListener("visibilitychange", onVis);
 
-  const result = (w, mode, ok, host) => {
-    answered++; if (ok) correct++;
-    onAnswer?.(w, mode, ok);
+  const MONSTERS = ["👾", "👻", "🛸", "🦖", "🐙", "👹", "🤖", "🐲"];
+  function spawn() {
+    const w = drawWords(pool, 1)[0]; if (!w) return;
+    const reverse = level >= 2 && Math.random() < 0.3;   // 레벨 2부터: 뜻이 내려오면 영어 고르기
+    const el = document.createElement("div");
+    el.className = "td-enemy" + (reverse ? " rev" : "");
+    el.innerHTML = `<span class="m">${MONSTERS[Math.floor(Math.random() * MONSTERS.length)]}</span><b>${esc(reverse ? w.meaning : shown(w))}</b>`;
+    const x = 8 + Math.random() * 64;
+    el.style.left = x + "%";
+    field.appendChild(el);
+    const speed = 5.2 + level * 0.9 + Math.random() * 1.5;   // %/초
+    enemies.push({ id: nextId++, w, el, y: -8, x, speed, reverse });
+  }
+  function pickTarget() {
+    const t = enemies.reduce((a, e) => (!a || e.y > a.y ? e : a), null);
+    if (t === target) return;
+    target?.el.classList.remove("lock");
+    target = t;
+    const box = $("tdOpts");
+    if (!t) { box.innerHTML = `<p class="td-wait">적이 온다! 준비~</p>`; return; }
+    t.el.classList.add("lock");
+    const key = t.reverse ? "word" : "meaning";
+    const opts = choicesFor(t.w, pool, allWords, 3, key);
+    box.innerHTML = opts.map((o) => `<button class="td-opt ${t.reverse ? "en" : ""}" data-id="${o.id}">${esc(t.reverse ? shown(o) : o.meaning)}</button>`).join("");
+    if (!t.reverse) say(t.w, "w").catch(() => {});
+    box.querySelectorAll(".td-opt").forEach((b) => (b.onclick = () => fire(t, b)));
+  }
+  function boom(x, y, big) {
+    const b = document.createElement("div"); b.className = "td-boom" + (big ? " big" : "");
+    b.style.left = x + "%"; b.style.top = y + "%"; b.textContent = big ? "💥" : "✨";
+    field.appendChild(b); setTimeout(() => b.remove(), 600);
+  }
+  function fire(t, btn) {
+    if (!alive || !enemies.includes(t)) return;
+    const ok = btn.dataset.id === t.w.id || (t.reverse ? false : false);
+    onAnswer?.(t.w, t.reverse ? "td_word" : "td_meaning", ok);
     if (ok) {
-      combo++; maxCombo = Math.max(maxCombo, combo);
-      const pts = 10 * (1 + Math.floor(combo / 3));
-      score += pts; SFX.ding(combo); floatScore(host, `+${pts}`);
-      if (combo > 0 && combo % 5 === 0) { bigText(wrap, `${combo} 연속! 🔥`, "combo"); SFX.cheer(1.2); setTimeout(() => shout(pickOne(["불타오른다!", "아무도 못 막아요!", "대단해요!"])), 900); }
-    } else { combo = 0; }
-    hud();
-  };
-
-  function celebrateDone() {
-    SFX.fanfare(); setTimeout(() => SFX.cheer(2.4), 400); confetti(wrap, 40); setTimeout(() => shout("챔피언! 지후 최고!"), 700);
+      combo++; killed++;
+      const pts = 10 * (1 + Math.floor(combo / 3)) + level * 2;
+      score += pts;
+      // 레이저
+      const r = field.getBoundingClientRect(), er = t.el.getBoundingClientRect();
+      const laser = document.createElement("div"); laser.className = "td-laser";
+      const x1 = r.width / 2, y1 = r.height, x2 = er.left - r.left + er.width / 2, y2 = er.top - r.top + er.height / 2;
+      const len = Math.hypot(x2 - x1, y2 - y1), ang = Math.atan2(y2 - y1, x2 - x1);
+      laser.style.cssText = `left:${x1}px;top:${y1}px;width:${len}px;transform:rotate(${ang}rad)`;
+      field.appendChild(laser); setTimeout(() => laser.remove(), 220);
+      SFX.crack(); setTimeout(() => SFX.kick(), 80);
+      boom(t.x + 8, t.y, true); floatScore(wrap, `+${pts}`);
+      kill(t);
+      if (combo % 5 === 0) { bigText(wrap, `${combo} 연속! 🔥`, "combo"); SFX.cheer(1.2); shout(pickOne(["불타오른다!", "아무도 못 막아요!", "대단해요!"])); }
+      if (killed % 8 === 0) { level++; bigText(wrap, `레벨 ${level}!`, "goal"); SFX.horn(); shout(`레벨 ${level}!`); }
+    } else {
+      combo = 0; hp = Math.max(0, hp - 10);
+      btn.classList.add("bad"); btn.disabled = true; SFX.boo();
+      wrap.classList.remove("hit"); void wrap.offsetWidth; wrap.classList.add("hit");
+      const good = $("tdOpts").querySelector(`[data-id="${t.w.id}"]`); good?.classList.add("hint");
+    }
+    hud(); if (hp <= 0) over();
+  }
+  function kill(t) {
+    t.el.remove(); enemies.splice(enemies.indexOf(t), 1);
+    if (target === t) target = null;
+    pickTarget();
+  }
+  function over() {
+    if (!alive) return;
+    alive = false; cancelAnimationFrame(raf);
+    document.removeEventListener("visibilitychange", onVis);
+    const nb = score > best; best = Math.max(best, score);
+    SFX.boo(); setTimeout(() => (nb ? SFX.fanfare() : SFX.whistle()), 500);
+    shout(nb ? "신기록! 최고야!" : "게임 오버! 다시 도전!");
+    if (nb) confetti(wrap, 30);
     const el = document.createElement("div"); el.className = "g-trophy";
-    el.innerHTML = `<div class="tro">🏆</div><b>20분 완주!</b><p>오늘 연속 기록을 지켰어요 🔥<br>Day 진도는 내일 이어서 해요</p>
-      <div class="row"><button class="btn" id="gKeep">계속 하기 ⚾</button><button class="btn ghost" id="gHome">홈으로</button></div>`;
+    el.innerHTML = `<div class="tro">${nb ? "🏆" : "💥"}</div><b>${nb ? "신기록!" : "게임 오버"}</b>
+      <p>${score}점 · 물리친 단어 ${killed}개 · 레벨 ${level}<br>최고 기록 ${best}점</p>
+      <div class="row"><button class="btn" id="tdAgain">다시 하기 🛡️</button><button class="btn ghost" id="tdHome">홈으로</button></div>`;
     wrap.appendChild(el);
-    el.querySelector("#gKeep").onclick = () => el.remove();
-    el.querySelector("#gHome").onclick = () => { el.remove(); exit(); };
+    el.querySelector("#tdAgain").onclick = () => startDefense({ root, pool, allWords, best, onAnswer, onExit });
+    el.querySelector("#tdHome").onclick = () => onExit?.({ score, best, killed });
   }
-
-  // 경기 소개 배너
-  const GAMES = [
-    { key: "homerun", icon: "⚾", name: "홈런 더비", tip: "소리를 듣고 맞는 단어를 쳐요!", run: homeRun },
-    { key: "penalty", icon: "⚽", name: "페널티킥", tip: "단어 뜻이 있는 골대 구석으로 슛!", run: penalty },
-    { key: "cards", icon: "🃏", name: "선수 카드 짝맞추기", tip: "영어 카드와 뜻 카드를 짝지어요", run: cards },
-    { key: "spell", icon: "🥅", name: "스펠링 패스", tip: "알파벳 공을 순서대로 패스해서 골!", run: spellPass },
-  ];
-  async function intro(g, n) {
-    SFX.whistle();
-    stage.innerHTML = `<div class="g-intro"><div class="g-intro-ic">${g.icon}</div>
-      <small>${n}경기</small><h2>${g.name}</h2><p>${g.tip}</p></div>`;
-    await wait(1700);
-  }
-
-  (async function loop() {
-    let n = 1;
-    while (alive) {
-      const g = GAMES[gameIdx % GAMES.length]; gameIdx++;
-      await intro(g, n++);
-      if (!alive) break;
-      try { await g.run(); } catch (e) { console.warn("game", e); }
-      if (!alive) break;
-      SFX.cheer(1.4);
-      stage.innerHTML = `<div class="g-intro"><div class="g-intro-ic">🏁</div><h2>경기 끝!</h2><p>현재 ${score}점 · 최고 콤보 ${maxCombo}</p></div>`;
-      await wait(1500);
-    }
-  })();
-
-  // ── ⚾ 홈런 더비: 소리 듣고 단어 고르기 (6구) ──
-  async function homeRun() {
-    const qs = draw(6);
-    for (let i = 0; i < qs.length && alive; i++) {
-      const w = qs[i];
-      const opts = shuffle([w, ...distract(w, 2)]);
-      stage.innerHTML = `<div class="hr">
-        <div class="hr-sky"><div class="hr-board">⚾ ${i + 1} / ${qs.length}</div></div>
-        <div class="hr-field">
-          <div class="hr-mound">🧢</div>
-          <div class="hr-ball" id="ball">⚾</div>
-          <div class="hr-plate"></div>
-          <div class="hr-bat" id="bat"></div>
-        </div>
-        <button class="hr-replay" id="rep">🔊 다시 듣기</button>
-        <div class="hr-opts">${opts.map((o, k) => `<button class="hr-opt" data-k="${k}">${esc(shown(o))}</button>`).join("")}</div>
-      </div>`;
-      const ball = $("ball"), bat = $("bat");
-      $("rep").onclick = () => say(w, "w").catch(() => {});
-      await wait(350); if (!alive) return;
-      ball.classList.add("pitch"); SFX.whoosh();
-      say(w, "w").catch(() => {});
-      const pick = await new Promise((res) => stage.querySelectorAll(".hr-opt").forEach((b) => (b.onclick = () => res(+b.dataset.k))));
-      if (!alive) return;
-      stage.querySelectorAll(".hr-opt").forEach((b) => (b.disabled = true));
-      const ok = opts[pick].id === w.id;
-      const btn = stage.querySelector(`[data-k="${pick}"]`);
-      btn.classList.add(ok ? "good" : "bad");
-      if (!ok) stage.querySelector(`[data-k="${opts.findIndex((o) => o.id === w.id)}"]`).classList.add("good");
-      bat.classList.add("swing");
-      if (ok) {
-        SFX.crack(); ball.classList.remove("pitch"); ball.classList.add("homer");
-        setTimeout(() => SFX.cheer(1.6), 120);
-        bigText(stage, "홈런!", "hr"); confetti(stage, 18);
-        setTimeout(() => shout(pickOne(["홈런!", "넘어갔어요! 홈런!", "와! 대박 홈런!", "담장 넘어갑니다!"])), 500);
-      } else {
-        SFX.boo(); ball.classList.add("miss"); bigText(stage, "스트라이크!", "strike"); setTimeout(() => shout("스트라이크!"), 300);
+  function tick(ts) {
+    if (!alive) return;
+    raf = requestAnimationFrame(tick);
+    if (paused) return;
+    const dt = last ? Math.min(0.1, (ts - last) / 1000) : 0; last = ts;
+    spawnT -= dt;
+    const maxOn = Math.min(4, 1 + Math.floor(level / 2));
+    if (spawnT <= 0 && enemies.length < maxOn) { spawn(); spawnT = Math.max(1.6, 4.2 - level * 0.35); pickTarget(); }
+    for (const e of [...enemies]) {
+      e.y += e.speed * dt;
+      e.el.style.top = e.y + "%";
+      if (e.y >= 88) {   // 기지 도착
+        onAnswer?.(e.w, e.reverse ? "td_word" : "td_meaning", false);
+        hp = Math.max(0, hp - 20); combo = 0;
+        boom(e.x + 8, 90, true); SFX.save(); SFX.boo();
+        wrap.classList.remove("hit"); void wrap.offsetWidth; wrap.classList.add("hit");
+        kill(e); hud();
+        if (hp <= 0) return over();
       }
-      result(w, "listen_pick", ok, stage);
-      await wait(ok ? 1500 : 1900);
     }
   }
-
-  // ── ⚽ 페널티킥: 영어 보고 뜻이 적힌 구석으로 (6킥, 10초 제한) ──
-  async function penalty() {
-    const qs = draw(6);
-    const spots = ["tl", "tr", "bl", "br"];
-    for (let i = 0; i < qs.length && alive; i++) {
-      const w = qs[i];
-      const opts = shuffle([w, ...distract(w, 3, "meaning")]);
-      stage.innerHTML = `<div class="pk">
-        <div class="pk-word"><small>⚽ ${i + 1} / ${qs.length}</small><b>${esc(shown(w))}</b></div>
-        <div class="pk-goal">
-          <div class="pk-net"></div>
-          ${opts.map((o, k) => `<button class="pk-spot ${spots[k]}" data-k="${k}">${esc(o.meaning)}</button>`).join("")}
-          <div class="pk-keeper" id="keeper">🧤</div>
-        </div>
-        <div class="pk-timer"><i id="pkT"></i></div>
-        <div class="pk-ball" id="pball">⚽</div>
-      </div>`;
-      const ballEl = $("pball"), keeper = $("keeper"), bar = $("pkT");
-      requestAnimationFrame(() => { bar.style.transition = "width 10s linear"; bar.style.width = "0%"; });
-      const pick = await new Promise((res) => {
-        const to = setTimeout(() => res(-1), 10000);
-        stage.querySelectorAll(".pk-spot").forEach((b) => (b.onclick = () => { clearTimeout(to); res(+b.dataset.k); }));
-      });
-      if (!alive) return;
-      stage.querySelectorAll(".pk-spot").forEach((b) => (b.disabled = true));
-      bar.style.transition = "none";
-      const right = opts.findIndex((o) => o.id === w.id);
-      const ok = pick === right;
-      const shot = pick < 0 ? right : pick;
-      SFX.kick();
-      ballEl.className = `pk-ball shot-${spots[shot]}`;
-      // 골키퍼: 맞히면 반대쪽으로, 틀리면 그 구석을 막음
-      const opp = { tl: "br", tr: "bl", bl: "tr", br: "tl" };
-      keeper.className = `pk-keeper dive-${ok ? opp[spots[shot]] : spots[shot]}`;
-      await wait(420);
-      if (ok) { SFX.horn(); SFX.cheer(1.8); bigText(stage, "골인! ⚽", "goal"); confetti(stage, 22); stage.querySelector(".pk-net").classList.add("shake"); setTimeout(() => shout(pickOne(["고오오올!", "골! 골! 골!", "멋진 슛!", "골인!"])), 350); }
-      else { SFX.save(); setTimeout(() => SFX.boo(), 150); bigText(stage, pick < 0 ? "시간 초과!" : "선방!", "strike"); setTimeout(() => shout("아깝다! 막혔어요!"), 300); }
-      stage.querySelector(`[data-k="${right}"]`).classList.add("good");
-      if (!ok && pick >= 0) stage.querySelector(`[data-k="${pick}"]`).classList.add("bad");
-      result(w, "meaning_pick", ok, stage);
-      await wait(ok ? 1500 : 2000);
-    }
-  }
-
-  // ── 🃏 선수 카드 짝맞추기: 6쌍 ──
-  async function cards() {
-    const ws = draw(6, (w) => w.meaning.length <= 12);
-    if (ws.length < 3) return;
-    const deck = shuffle(ws.flatMap((w, i) => [{ i, w, face: shown(w), en: true }, { i, w, face: w.meaning, en: false }]));
-    stage.innerHTML = `<div class="cd"><p class="cd-tip">영어 카드 ⚾ + 뜻 카드 ⚽ 짝을 찾아요</p>
-      <div class="cd-grid">${deck.map((c, k) => `<button class="cd-card" data-k="${k}">
-        <span class="cd-back ${c.en ? "bb" : "sc"}">${c.en ? "⚾" : "⚽"}</span>
-        <span class="cd-front ${c.en ? "en" : "ko"}">${esc(c.face)}</span></button>`).join("")}</div></div>`;
-    const els = [...stage.querySelectorAll(".cd-card")];
-    // 처음 1.2초 살짝 보여 주기
-    els.forEach((e) => e.classList.add("open")); SFX.flip(); await wait(1300); els.forEach((e) => e.classList.remove("open")); SFX.flip();
-    let matched = 0, first = null, lock = false;
-    const missed = new Set();
-    await new Promise((resolve) => {
-      els.forEach((el, k) => (el.onclick = async () => {
-        if (!alive) return resolve();
-        if (lock || el.classList.contains("open") || el.classList.contains("done")) return;
-        el.classList.add("open"); SFX.flip();
-        const c = deck[k];
-        if (c.en) say(c.w, "w").catch(() => {});
-        if (first === null) { first = k; return; }
-        const a = deck[first], fa = els[first]; first = null;
-        if (a.i === c.i && a.en !== c.en) {
-          fa.classList.add("done"); el.classList.add("done"); matched++;
-          result(c.w, "meaning_pick", !missed.has(c.i), stage);
-          if (matched === ws.length) { await wait(400); SFX.cheer(1.6); bigText(stage, "완벽해요!", "goal"); confetti(stage, 24); shout("완벽해요!"); await wait(1400); resolve(); }
-        } else {
-          lock = true; missed.add(a.i); missed.add(c.i); combo = 0; hud();
-          fa.classList.add("no"); el.classList.add("no"); SFX.boo();
-          await wait(800); fa.classList.remove("open", "no"); el.classList.remove("open", "no"); lock = false;
-        }
-      }));
-    });
-  }
-
-  // ── 🥅 스펠링 패스: 알파벳 공을 순서대로 (4문제) ──
-  async function spellPass() {
-    const qs = draw(4, (w) => /^[A-Za-z]+$/.test(w.word) && w.word.length >= 3 && w.word.length <= 9);
-    for (let i = 0; i < qs.length && alive; i++) {
-      const w = qs[i], target = w.word.toLowerCase();
-      const abc = "abcdefghijklmnopqrstuvwxyz".split("").filter((c) => !target.includes(c));
-      const letters = shuffle([...target, abc[Math.floor(Math.random() * abc.length)]]);
-      stage.innerHTML = `<div class="sp">
-        <div class="sp-q"><small>🥅 ${i + 1} / ${qs.length}</small><span class="sp-emo">${w.emoji}</span><b>${esc(w.meaning)}</b>
-          <button class="sp-rep" id="srep">🔊</button></div>
-        <div class="sp-slots">${[...target].map((_, k) => `<span class="sp-slot" data-s="${k}"></span>`).join("")}<span class="sp-goal">🥅</span></div>
-        <div class="sp-balls">${letters.map((l, k) => `<button class="sp-ball" data-k="${k}" style="--d:${k * 0.05}s">${l}</button>`).join("")}</div>
-      </div>`;
-      $("srep").onclick = () => say(w, "w").catch(() => {});
-      let pos = 0, mistakes = 0;
-      await new Promise((resolve) => {
-        stage.querySelectorAll(".sp-ball").forEach((b) => (b.onclick = async () => {
-          if (!alive) return resolve();
-          if (b.disabled) return;
-          if (b.textContent === target[pos]) {
-            b.disabled = true; b.classList.add("used");
-            const slot = stage.querySelector(`[data-s="${pos}"]`); slot.textContent = target[pos]; slot.classList.add("fill");
-            SFX.pop(pos); pos++;
-            if (pos === target.length) {
-              SFX.kick(); stage.querySelector(".sp-goal").classList.add("score");
-              await wait(250); SFX.horn(); SFX.cheer(1.5); bigText(stage, "골인! ⚽", "goal"); confetti(stage, 16);
-              say(w, "w").catch(() => {});
-              result(w, "spell", mistakes === 0, stage);
-              await wait(1500); resolve();
-            }
-          } else {
-            mistakes++; combo = 0; hud(); SFX.save(); b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
-          }
-        }));
-      });
-    }
-  }
-
+  (async () => {
+    SFX.whistle();
+    $("tdOpts").innerHTML = `<p class="td-wait">🛡️ 단어 몬스터가 내려와요!<br>맞는 답을 눌러 레이저로 요격!</p>`;
+    shout("기지를 지켜라!");
+    await wait(2200); if (!alive) return;
+    raf = requestAnimationFrame(tick);
+  })();
   return { exit };
 }

@@ -15,7 +15,6 @@ export const CONFIG = {
   SHORTS_CHANNELS: [
     { name: "MLB", id: "UCoLrcjPV5PbUrUyXq5mjc_A" },
   ],
-  SHORTS_MIN: 15,          // 하루 쇼츠 시간(분)
-  SHORTS_GAME_SCORE: 1000, // 게임으로 열려면 20분 완주 + 이 점수 이상
+  SHORTS_MIN: 10,          // 자가 테스트 통과 시 하루 쇼츠 시간(분)
   WORD_FILES: ["data/words_g4.json", "data/words_g5.json", "data/words_g6.json"], // 4학년 Day 1~36 → 5학년 37~72 → 6학년 73~108
 };
