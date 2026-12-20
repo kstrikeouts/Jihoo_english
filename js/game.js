@@ -70,9 +70,8 @@ function shout(text) {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = 1.08; u.pitch = 1.35; u.volume = 1;
-    const v = speechSynthesis.getVoices().find((x) => /en[-_]US/i.test(x.lang) && /Aaron|Fred|Daniel|Alex|Guy|Male/i.test(x.name))
-      || speechSynthesis.getVoices().find((x) => /en[-_]US/i.test(x.lang));
+    u.lang = "ko-KR"; u.rate = 1.1; u.pitch = 1.3; u.volume = 1;
+    const v = speechSynthesis.getVoices().find((x) => /ko[-_]KR/i.test(x.lang));
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   } catch {}
@@ -168,13 +167,13 @@ export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgre
       combo++; maxCombo = Math.max(maxCombo, combo);
       const pts = 10 * (1 + Math.floor(combo / 3));
       score += pts; SFX.ding(combo); floatScore(host, `+${pts}`);
-      if (combo > 0 && combo % 5 === 0) { bigText(wrap, `${combo} COMBO! 🔥`, "combo"); SFX.cheer(1.2); setTimeout(() => shout(pickOne(["On fire!", "Unstoppable!", "Amazing!"])), 900); }
+      if (combo > 0 && combo % 5 === 0) { bigText(wrap, `${combo} 연속! 🔥`, "combo"); SFX.cheer(1.2); setTimeout(() => shout(pickOne(["불타오른다!", "아무도 못 막아요!", "대단해요!"])), 900); }
     } else { combo = 0; }
     hud();
   };
 
   function celebrateDone() {
-    SFX.fanfare(); setTimeout(() => SFX.cheer(2.4), 400); confetti(wrap, 40); setTimeout(() => shout("Champion! Great job, Jihu!"), 700);
+    SFX.fanfare(); setTimeout(() => SFX.cheer(2.4), 400); confetti(wrap, 40); setTimeout(() => shout("챔피언! 지후 최고!"), 700);
     const el = document.createElement("div"); el.className = "g-trophy";
     el.innerHTML = `<div class="tro">🏆</div><b>20분 완주!</b><p>오늘 연속 기록을 지켰어요 🔥<br>Day 진도는 내일 이어서 해요</p>
       <div class="row"><button class="btn" id="gKeep">계속 하기 ⚾</button><button class="btn ghost" id="gHome">홈으로</button></div>`;
@@ -244,10 +243,10 @@ export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgre
       if (ok) {
         SFX.crack(); ball.classList.remove("pitch"); ball.classList.add("homer");
         setTimeout(() => SFX.cheer(1.6), 120);
-        bigText(stage, "HOME RUN!", "hr"); confetti(stage, 18);
-        setTimeout(() => shout(pickOne(["Home run!", "It's outta here!", "What a hit!", "Going, going, gone!"])), 500);
+        bigText(stage, "홈런!", "hr"); confetti(stage, 18);
+        setTimeout(() => shout(pickOne(["홈런!", "넘어갔어요! 홈런!", "와! 대박 홈런!", "담장 넘어갑니다!"])), 500);
       } else {
-        SFX.boo(); ball.classList.add("miss"); bigText(stage, "STRIKE!", "strike"); setTimeout(() => shout("Strike!"), 300);
+        SFX.boo(); ball.classList.add("miss"); bigText(stage, "스트라이크!", "strike"); setTimeout(() => shout("스트라이크!"), 300);
       }
       result(w, "listen_pick", ok, stage);
       await wait(ok ? 1500 : 1900);
@@ -289,8 +288,8 @@ export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgre
       const opp = { tl: "br", tr: "bl", bl: "tr", br: "tl" };
       keeper.className = `pk-keeper dive-${ok ? opp[spots[shot]] : spots[shot]}`;
       await wait(420);
-      if (ok) { SFX.horn(); SFX.cheer(1.8); bigText(stage, "GOOOAL! ⚽", "goal"); confetti(stage, 22); stage.querySelector(".pk-net").classList.add("shake"); setTimeout(() => shout(pickOne(["Goooal!", "What a shot!", "Top corner!", "Goal!"])), 350); }
-      else { SFX.save(); setTimeout(() => SFX.boo(), 150); bigText(stage, pick < 0 ? "시간 초과!" : "선방!", "strike"); setTimeout(() => shout("Saved!"), 300); }
+      if (ok) { SFX.horn(); SFX.cheer(1.8); bigText(stage, "골인! ⚽", "goal"); confetti(stage, 22); stage.querySelector(".pk-net").classList.add("shake"); setTimeout(() => shout(pickOne(["고오오올!", "골! 골! 골!", "멋진 슛!", "골인!"])), 350); }
+      else { SFX.save(); setTimeout(() => SFX.boo(), 150); bigText(stage, pick < 0 ? "시간 초과!" : "선방!", "strike"); setTimeout(() => shout("아깝다! 막혔어요!"), 300); }
       stage.querySelector(`[data-k="${right}"]`).classList.add("good");
       if (!ok && pick >= 0) stage.querySelector(`[data-k="${pick}"]`).classList.add("bad");
       result(w, "meaning_pick", ok, stage);
@@ -324,7 +323,7 @@ export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgre
         if (a.i === c.i && a.en !== c.en) {
           fa.classList.add("done"); el.classList.add("done"); matched++;
           result(c.w, "meaning_pick", !missed.has(c.i), stage);
-          if (matched === ws.length) { await wait(400); SFX.cheer(1.6); bigText(stage, "PERFECT MATCH!", "goal"); confetti(stage, 24); shout("Perfect match!"); await wait(1400); resolve(); }
+          if (matched === ws.length) { await wait(400); SFX.cheer(1.6); bigText(stage, "완벽해요!", "goal"); confetti(stage, 24); shout("완벽해요!"); await wait(1400); resolve(); }
         } else {
           lock = true; missed.add(a.i); missed.add(c.i); combo = 0; hud();
           fa.classList.add("no"); el.classList.add("no"); SFX.boo();
@@ -359,7 +358,7 @@ export function startGame({ root, pool, allWords, saved = {}, onAnswer, onProgre
             SFX.pop(pos); pos++;
             if (pos === target.length) {
               SFX.kick(); stage.querySelector(".sp-goal").classList.add("score");
-              await wait(250); SFX.horn(); SFX.cheer(1.5); bigText(stage, "GOAL! ⚽", "goal"); confetti(stage, 16);
+              await wait(250); SFX.horn(); SFX.cheer(1.5); bigText(stage, "골인! ⚽", "goal"); confetti(stage, 16);
               say(w, "w").catch(() => {});
               result(w, "spell", mistakes === 0, stage);
               await wait(1500); resolve();
