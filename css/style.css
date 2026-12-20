@@ -681,3 +681,15 @@ button.sync.test { background: #FFF1D6; color: #9A5B00; border-radius: 999px; pa
 .stadium-card .meter { height: 8px; background: rgba(0,0,0,.25); border-radius: 99px; overflow: hidden; }
 .stadium-card .meter i { display: block; height: 100%; background: #FFD54A; }
 body:has(.app.game) .mode-pill { display: none !important; }
+
+/* 🎬 보상 쇼츠 */
+.shorts-card { background: linear-gradient(135deg, #C62828, #FF7043); color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.shorts-card.locked { background: linear-gradient(135deg, #546E7A, #78909C); }
+.shorts-card b { font-size: 21px; } .shorts-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.shorts-card .btn { background: #fff; color: #C62828; box-shadow: 0 5px 0 #8E0000; }
+.shorts-ov { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; flex-direction: column; color: #fff; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+.shorts-top { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+.shorts-top b { flex: 1; font-size: 18px; } .shorts-top span { font: 700 20px "Fredoka", sans-serif; color: #FFD54A; }
+.shorts-frame { flex: 1; display: flex; justify-content: center; }
+.shorts-frame iframe { border: 0; height: 100%; width: 100%; max-width: calc((100dvh - 120px) * 9 / 16); }
+.shorts-hint { text-align: center; font-size: 13px; opacity: .6; margin: 6px 0; }

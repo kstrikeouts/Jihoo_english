@@ -320,6 +320,7 @@ function renderHome() {
     <h1>${esc(callName())}, 안녕! 👋</h1>
     <p class="muted">레벨 ${lv} · 다음 레벨까지 ⭐ ${lv * 200 - totalXP()}</p>
     ${main}
+    ${shortsCardHTML(!!doneRec)}
     ${stadiumCardHTML(!!doneRec)}
     ${pushCardHTML()}
     ${(() => { const b = blockOf(d || lastDay()); const n = passedDays().filter((r) => r.day >= b.from && r.day <= b.to).length;
@@ -328,9 +329,59 @@ function renderHome() {
   document.getElementById("startL")?.addEventListener("click", () => startToday());
   bindPushCard();
   document.getElementById("toStadium")?.addEventListener("click", openStadium);
+  document.getElementById("toShorts")?.addEventListener("click", openShorts);
   document.getElementById("reLearn")?.addEventListener("click", () => startToday({ relearn: true }));
   document.getElementById("revOnly")?.addEventListener("click", () => startToday({ reviewOnly: true }));
   document.getElementById("toListen")?.addEventListener("click", () => { st.listen.list = "today"; go("listen"); });
+}
+
+// ═════════════════════════ 🎬 보상 쇼츠 (야구) ═════════════════════════
+// 오늘 Day 통과, 또는 게임 20분 완주 + 높은 점수 → 등록된 야구 채널 쇼츠만 하루 N분
+const shortsKey = () => `je.${DB.learner.id}.shorts.${today()}`;
+function shortsUnlock(passed) {
+  const g = gameState();
+  if (passed) return "Day 통과";
+  if (g.done && (g.best || 0) >= (CONFIG.SHORTS_GAME_SCORE || 1000)) return "게임 MVP";
+  return "";
+}
+function shortsCardHTML(passed) {
+  const chans = CONFIG.SHORTS_CHANNELS || [];
+  if (!chans.length) return "";
+  const why = shortsUnlock(passed), total = (CONFIG.SHORTS_MIN || 15) * 60, used = LSget(shortsKey(), 0);
+  const left = Math.max(0, total - used);
+  if (!why) {
+    const g = gameState();
+    return `<section class="card shorts-card locked"><b>🔒 야구 쇼츠 ${CONFIG.SHORTS_MIN || 15}분</b>
+      <p>오늘 Day를 통과하거나, 게임 20분 완주 + ${CONFIG.SHORTS_GAME_SCORE || 1000}점 이상이면 열려요!${g.best ? ` (오늘 최고 ${g.best}점)` : ""}</p></section>`;
+  }
+  if (!left) return `<section class="card shorts-card"><b>🎬 오늘 쇼츠 다 봤어요</b><p>내일 또 열려요 ⚾</p></section>`;
+  return `<section class="card shorts-card"><b>🎬 보상! 야구 쇼츠 ${Math.ceil(left / 60)}분</b><p>${why} 보상이에요 🎉</p>
+    <button class="btn" id="toShorts">쇼츠 보기 ▶</button></section>`;
+}
+function openShorts() {
+  const chans = CONFIG.SHORTS_CHANNELS || [];
+  const total = (CONFIG.SHORTS_MIN || 15) * 60;
+  let used = LSget(shortsKey(), 0);
+  if (used >= total) return go("home");
+  stopAll();
+  const ch = chans[Math.floor(Math.random() * chans.length)];
+  const list = "UUSH" + ch.id.slice(2);
+  const ov = document.createElement("div"); ov.className = "shorts-ov";
+  ov.innerHTML = `<div class="shorts-top"><b>⚾ ${esc(ch.name)} 쇼츠</b><span id="shLeft"></span><button class="g-x" id="shClose">✕</button></div>
+    <div class="shorts-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${list}&playsinline=1&rel=0&modestbranding=1"
+      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+    <p class="shorts-hint">위아래 화살표나 영상 끝나면 다음 쇼츠로 넘어가요</p>`;
+  document.body.appendChild(ov);
+  const left = ov.querySelector("#shLeft");
+  const show = () => { const r = Math.max(0, total - used); left.textContent = `⏱ ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`; };
+  show();
+  const close = (msg) => { clearInterval(t); ov.remove(); LSset(shortsKey(), used); if (msg) toast(msg); go("home"); };
+  const t = setInterval(() => {
+    if (document.hidden) return;
+    used++; if (used % 5 === 0) LSset(shortsKey(), used); show();
+    if (used >= total) close("⏰ 오늘 쇼츠 시간 끝! 내일 또 봐요");
+  }, 1000);
+  ov.querySelector("#shClose").onclick = () => close();
 }
 
 // ═════════════════════════ ⚾⚽ 단어 스타디움 (게임 복습) ═════════════════════════
