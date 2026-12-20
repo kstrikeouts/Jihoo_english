@@ -9,6 +9,7 @@ import { ask } from "./ui.js";
 import { celebrate } from "./celebrate.js";
 import { pushState, enablePush } from "./push.js";
 import { azureReady, azureOff, assess, weakest, warmAzure, AZ_PASS } from "./azure.js";
+import { startGame, GOAL_SEC } from "./game.js";
 
 const $app = document.getElementById("app");
 const $tabs = document.getElementById("tabs");
@@ -319,15 +320,81 @@ function renderHome() {
     <h1>${esc(callName())}, 안녕! 👋</h1>
     <p class="muted">레벨 ${lv} · 다음 레벨까지 ⭐ ${lv * 200 - totalXP()}</p>
     ${main}
+    ${stadiumCardHTML(!!doneRec)}
     ${pushCardHTML()}
     ${(() => { const b = blockOf(d || lastDay()); const n = passedDays().filter((r) => r.day >= b.from && r.day <= b.to).length;
       return `<h2>${gradeOf(b.from)} 도장판 <small class="muted" style="font-size:18px">${n}/${b.to - b.from + 1} · 전체 ${passed}/${lastDay()} Day</small></h2>`; })()}
     <div class="card">${stampBoard(d)}<p class="stamp-note">5일 배우고, 6일째는 🌟 복습 Day</p></div>`;
   document.getElementById("startL")?.addEventListener("click", () => startToday());
   bindPushCard();
+  document.getElementById("toStadium")?.addEventListener("click", openStadium);
   document.getElementById("reLearn")?.addEventListener("click", () => startToday({ relearn: true }));
   document.getElementById("revOnly")?.addEventListener("click", () => startToday({ reviewOnly: true }));
   document.getElementById("toListen")?.addEventListener("click", () => { st.listen.list = "today"; go("listen"); });
+}
+
+// ═════════════════════════ ⚾⚽ 단어 스타디움 (게임 복습) ═════════════════════════
+// 배운 단어로 20분(실제 플레이 시간) 게임 → 그날 연속 기록 인정. Day 진도는 그대로.
+const gameKey = () => `je.${DB.learner.id}.game.${today()}`;
+const gameState = () => LSget(gameKey(), { active: 0, done: false, best: 0, sid: null });
+const gamePool = () => st.words.filter((w) => st.progress[w.id])
+  .map((w) => ({ ...w, _box: st.progress[w.id].box, _wrong: st.progress[w.id].wrong_count || 0 }));
+function stadiumCardHTML(passed) {
+  const pool = gamePool();
+  if (pool.length < 6) return "";
+  const g = gameState();
+  const pct = Math.min(100, Math.round((g.active / GOAL_SEC) * 100));
+  const min = Math.floor(g.active / 60);
+  const title = g.done ? "🏅 오늘 게임으로 연속 기록 지킴!" : passed ? "⚾⚽ 단어 스타디움 (보너스)" : "⚾⚽ 단어 스타디움";
+  const desc = g.done ? "더 하고 싶으면 계속 즐겨도 돼요. Day 진도는 그대로예요."
+    : passed ? "오늘 공부 끝! 배운 단어로 홈런 · 골 게임 한 판?"
+    : `오늘 공부가 힘든 날엔 배운 단어 ${pool.length}개로 게임 20분! 다 채우면 🔥 연속 기록이 이어져요 (Day는 그대로)`;
+  return `<section class="card stadium-card"><b>${title}</b><p>${desc}</p>
+    ${g.done || passed ? "" : `<div class="meter"><i style="width:${pct}%"></i></div><p style="font-size:14px">오늘 플레이 ${min}분 / 20분</p>`}
+    <button class="btn" id="toStadium">${g.active ? "경기 이어서 ▶" : "경기 시작 ▶"}</button></section>`;
+}
+function openStadium() {
+  const pool = gamePool();
+  if (pool.length < 6) return toast("단어를 조금 더 배우면 열려요!");
+  stopAll(); st.player.stop?.();
+  $tabs.classList.add("hidden");
+  $app.className = "app focus game";
+  $app.innerHTML = `<div id="gameRoot"></div>`;
+  const g = gameState();
+  let sess = st.sessions.find((s) => s.id === g.sid) || null;
+  if (!sess) { sess = newSession("boss"); g.sid = sess.id; LSset(gameKey(), g); }
+  let answered = 0;
+  const persist = (patch) => { Object.assign(g, patch); LSset(gameKey(), g); };
+  startGame({
+    root: document.getElementById("gameRoot"), pool, allWords: st.words,
+    saved: g,
+    onAnswer: (w, mode, ok) => {
+      answered++;
+      const p = st.progress[w.id];
+      DB.logAnswer({
+        client_id: S.uuid(), session_id: sess.id, learner_id: DB.learner.id, word_id: w.id, mode, phase: "review",
+        is_correct: !!ok, hint_used: false, speak_score: null, transcript: null,
+        box_before: p?.box ?? null, box_after: p?.box ?? null, answered_at: S.nowISO(),
+      });
+      sess.correct += ok ? 1 : 0; sess.ended_at = S.nowISO();
+      if (answered % 5 === 0) saveSess(sess);
+    },
+    onProgress: (active) => { persist({ active }); sess.ended_at = S.nowISO(); },
+    onDone: () => {
+      // 20분 달성 → 이 세션을 '그날 공부함'으로 인정 (연속 기록)
+      persist({ done: true });
+      sess.reviewed_words = Math.max(1, sess.correct); sess.xp += 50; sess.ended_at = S.nowISO();
+      saveSess(sess);
+    },
+    onExit: (r) => {
+      persist({ best: Math.max(g.best || 0, r.score) });
+      sess.xp += Math.floor(r.score / 10); sess.ended_at = S.nowISO();
+      saveSess(sess);
+      $app.className = "app"; $tabs.classList.remove("hidden");
+      toast(r.done ? `🏅 ${r.score}점! 오늘 연속 기록 지켰어요` : `⚾ ${r.score}점! 오늘 ${Math.floor(r.active / 60)}분 플레이`);
+      go("home");
+    },
+  });
 }
 
 // ═════════════════════════ 학습 엔진 ═════════════════════════
