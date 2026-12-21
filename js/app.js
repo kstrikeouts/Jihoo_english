@@ -9,7 +9,6 @@ import { ask } from "./ui.js";
 import { celebrate } from "./celebrate.js";
 import { pushState, enablePush } from "./push.js";
 import { azureReady, azureOff, assess, weakest, warmAzure, AZ_PASS } from "./azure.js";
-import { startSelfTest, startDefense, TEST_N, TEST_PASS } from "./game.js";
 
 const $app = document.getElementById("app");
 const $tabs = document.getElementById("tabs");
@@ -320,169 +319,15 @@ function renderHome() {
     <h1>${esc(callName())}, 안녕! 👋</h1>
     <p class="muted">레벨 ${lv} · 다음 레벨까지 ⭐ ${lv * 200 - totalXP()}</p>
     ${main}
-    ${stadiumCardHTML()}
-    ${shortsCardHTML()}
     ${pushCardHTML()}
     ${(() => { const b = blockOf(d || lastDay()); const n = passedDays().filter((r) => r.day >= b.from && r.day <= b.to).length;
       return `<h2>${gradeOf(b.from)} 도장판 <small class="muted" style="font-size:18px">${n}/${b.to - b.from + 1} · 전체 ${passed}/${lastDay()} Day</small></h2>`; })()}
     <div class="card">${stampBoard(d)}<p class="stamp-note">5일 배우고, 6일째는 🌟 복습 Day</p></div>`;
   document.getElementById("startL")?.addEventListener("click", () => startToday());
   bindPushCard();
-  document.getElementById("toTest")?.addEventListener("click", openSelfTest);
-  document.getElementById("toDefense")?.addEventListener("click", openDefense);
-  document.getElementById("toShorts")?.addEventListener("click", openShorts);
   document.getElementById("reLearn")?.addEventListener("click", () => startToday({ relearn: true }));
   document.getElementById("revOnly")?.addEventListener("click", () => startToday({ reviewOnly: true }));
   document.getElementById("toListen")?.addEventListener("click", () => { st.listen.list = "today"; go("listen"); });
-}
-
-// ═════════════════════════ 🎬 보상 쇼츠 (야구) ═════════════════════════
-// 자가 테스트 20문제 중 15개 이상 → 그날 야구 쇼츠 N분 (하루 1회)
-const shortsKey = () => `je.${DB.learner.id}.shorts.${today()}`;
-const testKey = () => `je.${DB.learner.id}.selftest.${today()}`;
-const testState = () => LSget(testKey(), { tries: 0, best: 0, passed: false });
-function shortsCardHTML() {
-  const chans = CONFIG.SHORTS_CHANNELS || [];
-  if (!chans.length || gamePool().length < 8) return "";
-  const total = (CONFIG.SHORTS_MIN || 10) * 60, used = LSget(shortsKey(), 0), t = testState();
-  if (!t.passed) return `<section class="card shorts-card locked"><b>🔒 야구 쇼츠 ${CONFIG.SHORTS_MIN || 10}분</b>
-      <p>자가 테스트 ${TEST_N}문제 중 ${TEST_PASS}개 이상 맞히면 열려요!${t.tries ? ` (오늘 최고 ${t.best}개)` : ""}</p></section>`;
-  const left = Math.max(0, total - used);
-  if (!left) return `<section class="card shorts-card"><b>🎬 오늘 쇼츠 다 봤어요</b><p>내일 또 도전해요 ⚾</p></section>`;
-  return `<section class="card shorts-card"><b>🎬 보상! 야구 쇼츠 ${Math.ceil(left / 60)}분</b><p>자가 테스트 통과 보상이에요 🎉</p>
-    <button class="btn" id="toShorts">쇼츠 보기 ▶</button></section>`;
-}
-function openShorts() {
-  const chans = CONFIG.SHORTS_CHANNELS || [];
-  const total = (CONFIG.SHORTS_MIN || 10) * 60;
-  let used = LSget(shortsKey(), 0);
-  if (used >= total || !testState().passed) return go("home");
-  stopAll();
-  const ch = chans[Math.floor(Math.random() * chans.length)];
-  const list = "UUSH" + ch.id.slice(2);
-  const ov = document.createElement("div"); ov.className = "shorts-ov";
-  ov.innerHTML = `<div class="shorts-top"><b>⚾ ${esc(ch.name)} 쇼츠</b><span id="shLeft"></span><button class="g-x" id="shClose">✕</button></div>
-    <div class="shorts-frame"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${list}&playsinline=1&rel=0&modestbranding=1"
-      allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-    <p class="shorts-hint">영상이 끝나면 다음 쇼츠로 넘어가요</p>`;
-  document.body.appendChild(ov);
-  const left = ov.querySelector("#shLeft");
-  const show = () => { const r = Math.max(0, total - used); left.textContent = `⏱ ${Math.floor(r / 60)}:${String(r % 60).padStart(2, "0")}`; };
-  show();
-  const close = (msg) => { clearInterval(t); ov.remove(); LSset(shortsKey(), used); if (msg) toast(msg); go("home"); };
-  const t = setInterval(() => {
-    if (document.hidden) return;
-    used++; if (used % 5 === 0) LSset(shortsKey(), used); show();
-    if (used >= total) close("⏰ 오늘 쇼츠 시간 끝! 내일 또 봐요");
-  }, 1000);
-  ov.querySelector("#shClose").onclick = () => close();
-}
-
-// ═════════════════════════ 🎮 단어 스타디움: 자가 테스트 · 타워 디펜스 ═════════════════════════
-const gamePool = () => st.words.filter((w) => st.progress[w.id])
-  .map((w) => ({ ...w, _box: st.progress[w.id].box, _wrong: st.progress[w.id].wrong_count || 0 }));
-const tdKey = () => `je.${DB.learner.id}.tdbest`;
-function stadiumCardHTML() {
-  const pool = gamePool();
-  if (pool.length < 8) return "";
-  const t = testState(), tdBest = LSget(tdKey(), 0);
-  return `<section class="card stadium-card"><b>🎮 단어 스타디움</b>
-    <p>배운 단어 ${pool.length}개로 테스트하고 게임해요!</p>
-    <button class="btn" id="toTest">📝 자가 테스트 ${t.passed ? "✅" : `(쇼츠 도전)`}</button>
-    <button class="btn td" id="toDefense">🛡️ 타워 디펜스${tdBest ? ` · 최고 ${tdBest}점` : ""}</button></section>`;
-}
-function gameScreen() {
-  stopAll(); st.player.stop?.();
-  $tabs.classList.add("hidden");
-  $app.className = "app focus game";
-  $app.innerHTML = `<div id="gameRoot"></div>`;
-  return document.getElementById("gameRoot");
-}
-function leaveGame(msg) { $app.className = "app"; $tabs.classList.remove("hidden"); if (msg) toast(msg); go("home"); }
-function gameLogger(sess) {
-  let n = 0;
-  return (w, mode, ok) => {
-    n++;
-    const p = st.progress[w.id];
-    DB.logAnswer({
-      client_id: S.uuid(), session_id: sess.id, learner_id: DB.learner.id, word_id: w.id, mode, phase: "review",
-      is_correct: !!ok, hint_used: false, speak_score: null, transcript: null,
-      box_before: p?.box ?? null, box_after: p?.box ?? null, answered_at: S.nowISO(),
-    });
-    sess.correct += ok ? 1 : 0; sess.ended_at = S.nowISO();
-    if (n % 5 === 0) saveSess(sess);
-  };
-}
-function openSelfTest() {
-  const pool = gamePool();
-  if (pool.length < 8) return toast("단어를 조금 더 배우면 열려요!");
-  const root = gameScreen();
-  let sess = newSession("boss");
-  let log = gameLogger(sess);
-  startSelfTest({
-    root, pool, allWords: st.words, pronounce: pronounceUntilPass,
-    onAnswer: (w, mode, ok) => log(w, mode, ok),
-    onFinish: ({ right, pass }) => {
-      const t = testState();
-      LSset(testKey(), { tries: t.tries + 1, best: Math.max(t.best, right), passed: t.passed || pass });
-      // 20문제를 끝까지 풀면 그날 공부한 것으로 인정 (연속 기록 유지, Day 진도는 그대로)
-      sess.reviewed_words = TEST_N; sess.xp += right * 2 + (pass ? 30 : 0); sess.ended_at = S.nowISO();
-      saveSess(sess);
-      sess = newSession("boss"); log = gameLogger(sess);
-    },
-    onExit: () => { if (sess.correct) saveSess(sess); leaveGame(); },
-  });
-}
-function openDefense() {
-  const pool = gamePool();
-  if (pool.length < 8) return toast("단어를 조금 더 배우면 열려요!");
-  const root = gameScreen();
-  const sess = newSession("boss");
-  const log = gameLogger(sess);
-  startDefense({
-    root, pool, allWords: st.words, best: LSget(tdKey(), 0),
-    onAnswer: log,
-    onExit: ({ score, best }) => {
-      LSset(tdKey(), best);
-      sess.xp += Math.floor(score / 20); sess.ended_at = S.nowISO(); saveSess(sess);
-      leaveGame(`🛡️ ${score}점!`);
-    },
-  });
-}
-// 자가 테스트 ③: 발음 통과할 때까지 (실패 없음)
-function pronounceUntilPass(host, w, isAlive) {
-  const target = S.spoken(w);
-  host.innerHTML = `<div class="t-word">${esc(target)}</div><div class="t-mean small">${w.emoji || ""} ${esc(w.meaning)}</div>
-    <button class="t-snd" id="pSnd">🔊 듣기</button>
-    <button class="mic" id="mic">🎤</button><div class="stars" id="stars"></div>
-    <div class="heard" id="heard">🎤 누르고 또박또박 말해요 · 통과해야 다음 문제!</div><div id="pMore"></div>`;
-  host.querySelector("#pSnd").onclick = () => say(w, "w").catch(() => {});
-  say(w, "w").catch(() => {});
-  return new Promise((resolve) => {
-    if (selfMode()) {   // 받아쓰기가 아예 없는 기기: 스스로 체크
-      host.querySelector("#mic").outerHTML = `<button class="btn sky" id="pSelf">🗣️ 말했어요</button>`;
-      host.querySelector("#pSelf").onclick = () => resolve(true);
-      return;
-    }
-    let busy = false, done = false;
-    host.querySelector("#mic").onclick = async () => {
-      if (done || !isAlive()) return;
-      if (busy) { stopSpeaking(); return; }
-      if (micLocked()) return;
-      busy = true;
-      const mic = host.querySelector("#mic"), stars = host.querySelector("#stars"), heard = host.querySelector("#heard");
-      mic.classList.add("on"); heard.textContent = "듣고 있어요… 말해 보세요!";
-      try {
-        const r = await judgeSpeech({ target, keys: [], timeoutMs: 6000 });
-        stars.textContent = "⭐".repeat(r.score) + "☆".repeat(3 - r.score);
-        heard.textContent = judgeMsg(r, "통과! 👍");
-        if (r.pass) { done = true; cheerIfGreat(r); fx("ok"); setTimeout(() => resolve(true), 900); }
-        else fx("no");
-      } catch (e) {
-        heard.textContent = isMicOff(e) ? MIC_HELP : e.message === "retry" ? "채점이 잠깐 안 됐어요. 🎤를 한 번 더!" : "잘 안 들렸어요. 🎤 누르고 다시!";
-      } finally { busy = false; host.querySelector("#mic")?.classList.remove("on"); }
-    };
-  });
 }
 
 // ═════════════════════════ 학습 엔진 ═════════════════════════
