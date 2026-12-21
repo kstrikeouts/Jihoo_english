@@ -73,12 +73,18 @@ async function start() {
     if (await ask(`이 폰에 저장된 ${what}이 있어요. 지후 계정으로 옮길까요?`, "옮기기", "새로 시작")) await DB.migrateLocal();
     else DB.skipMigration();
   }
-  const [lists] = await Promise.all([
+  const [lists, sents] = await Promise.all([
     Promise.all(CONFIG.WORD_FILES.map((f) => fetch(f).then((r) => r.json()))),
+    fetch("data/sentences.json").then((r) => r.json()).catch(() => ({ weeks: [] })),
     loadAudioManifest(),
   ]);
   st.words = lists.flatMap((l) => l.words);
   st.byId = Object.fromEntries(st.words.map((w) => [w.id, w]));
+  // ✍️ 문장 Day: 문장을 '단어'와 같은 모양으로 (소리·문장 만들기·말하기 화면 재사용). st.words 에는 넣지 않음
+  st.sentWeeks = (sents.weeks || []).map((wk) => wk.sentences.map((x) => {
+    const o = { id: x.id, word: x.en, meaning: x.ko, example: x.en, example_ko: x.ko, emoji: x.emoji, type: "sentence", week: wk.n };
+    st.byId[o.id] = o; return o;
+  }));
   st.progress = await DB.loadProgress();
   st.sessions = await DB.loadSessions();
   st.days = await DB.loadDays();
@@ -157,15 +163,18 @@ const dayWords = (d) => sched(d)?.words || [];
 const lastDay = () => st.sched.length;
 const dayTheme = (d) => sched(d)?.theme || "";
 const isReviewDay = (d) => sched(d)?.kind === "review";
-const passedDays = () => Object.values(st.days).filter((r) => r.status === "passed");
-const passedToday = () => passedDays().find((r) => r.passed_at && S.kstDate(r.passed_at) === today());
+const SDAY = 200;                                   // ✍️ 문장 Day 기록은 day = 200 + 주차 (Day 번호와 겹치지 않게)
+const isSentDay = (d) => d > SDAY;
+const passedDays = () => Object.values(st.days).filter((r) => r.status === "passed" && !isSentDay(r.day));
+const passedToday = () => Object.values(st.days).find((r) => r.status === "passed" && r.passed_at && S.kstDate(r.passed_at) === today());
 function currentDay() {
   for (let d = 1; d <= lastDay(); d++) if (st.days[d]?.status !== "passed") return d;
   return null;
 }
 function dayRec(d) {
   return st.days[d] ? { ...st.days[d] } : {
-    learner_id: DB.learner.id, day: d, kind: sched(d)?.kind || "learn", word_ids: dayWords(d).map((w) => w.id), status: "learning",
+    learner_id: DB.learner.id, day: d, kind: isSentDay(d) ? "review" : sched(d)?.kind || "learn",
+    word_ids: (isSentDay(d) ? sentWords(d - SDAY) : dayWords(d)).map((w) => w.id), status: "learning",
     warmup_at: null,
     started_at: null, learned_at: null, passed_at: null, test_rounds: 0, first_correct: null, first_total: null,
     updated_at: S.nowISO(),
@@ -279,16 +288,20 @@ function renderHome() {
   const passed = passedDays().length;
   let main;
 
+  const sk = doneRec ? null : sentenceMission();
+  const nextSk = doneRec ? sentenceMission(true) : null;
   if (doneRec) {
     main = `<section class="card mission today-done">
-      <div class="td-medal">🏅</div>
-      <p class="td-title">오늘 Day ${doneRec.day} 통과!</p>
-      <p class="muted">${!d ? `${lastDay()}일 단어장을 모두 끝냈어요!` : isReviewDay(d)
+      <div class="td-medal">${isSentDay(doneRec.day) ? "✍️" : "🏅"}</div>
+      <p class="td-title">${isSentDay(doneRec.day) ? `오늘 문장 Day ${doneRec.day - SDAY} 통과!` : `오늘 Day ${doneRec.day} 통과!`}</p>
+      <p class="muted">${nextSk ? `내일은 ✍️ 문장 Day ${nextSk} · ${esc(sentTheme(nextSk))}` : !d ? `${lastDay()}일 단어장을 모두 끝냈어요!` : isReviewDay(d)
         ? `내일은 Day ${d} · 🌟 복습 Day! ${esc(dayTheme(d))}` : `내일은 Day ${d} · ${esc(dayTheme(d))} 단어를 만나요`}</p>
       <div class="stack" style="margin-top:16px">
         <button class="btn sky" id="toListen">🎧 오늘 단어 듣기</button>
         ${due ? `<button class="btn ghost" id="revOnly">🔁 복습 ${due}개 하기</button>` : ""}
       </div></section>`;
+  } else if (sk) {
+    main = sentCardHTML(sk);
   } else if (!d) {
     main = `<section class="card mission today-done"><div class="td-medal">👑</div>
       <p class="td-title">4·5·6학년 단어장 완주! 🎓</p><p class="muted">${lastDay()}일 동안 ${st.words.length}개를 모두 통과했어요</p>
@@ -322,12 +335,241 @@ function renderHome() {
     ${pushCardHTML()}
     ${(() => { const b = blockOf(d || lastDay()); const n = passedDays().filter((r) => r.day >= b.from && r.day <= b.to).length;
       return `<h2>${gradeOf(b.from)} 도장판 <small class="muted" style="font-size:18px">${n}/${b.to - b.from + 1} · 전체 ${passed}/${lastDay()} Day</small></h2>`; })()}
-    <div class="card">${stampBoard(d)}<p class="stamp-note">5일 배우고, 6일째는 🌟 복습 Day</p></div>`;
+    <div class="card">${stampBoard(d)}<p class="stamp-note">5일 배우고, 6일째는 🌟 복습 Day, 그다음 ✍️ 문장 Day</p>
+      ${st.sentWeeks.length ? `<p class="stamp-note">✍️ 문장 Day ${sentDone()}/${st.sentWeeks.length} 완료</p>` : ""}</div>`;
   document.getElementById("startL")?.addEventListener("click", () => startToday());
   bindPushCard();
   document.getElementById("reLearn")?.addEventListener("click", () => startToday({ relearn: true }));
   document.getElementById("revOnly")?.addEventListener("click", () => startToday({ reviewOnly: true }));
   document.getElementById("toListen")?.addEventListener("click", () => { st.listen.list = "today"; go("listen"); });
+}
+
+// ═════════════════════════ ✍️ 문장 Day (일주일에 한 번) ═════════════════════════
+// n번째 복습 Day를 통과하면 n주차 문장 Day가 열림. 문장 5개: 듣고 이해 → 따라 읽기 2번 → 단어 순서 맞추기 → 직접 쓰기 → 한글 보고 문장 만들기 테스트
+// 밀린 문장 Day는 단어 Day와 하루씩 번갈아 진행 (Day 번호는 그대로)
+const sentWords = (k) => st.sentWeeks?.[k - 1] || [];
+const reviewDayList = () => st.sched.filter((x) => x.kind === "review").map((x) => x.n);
+const sentReviewDay = (k) => reviewDayList()[k - 1];
+function sentTheme(k) {
+  const c = sched(sentReviewDay(k))?.covers || [];
+  return c.length ? `Day ${c[0]}~${c[c.length - 1]} 단어로 문장 만들기` : "문장 만들기";
+}
+const sentDone = () => st.sentWeeks.filter((_, i) => st.days[SDAY + i + 1]?.status === "passed").length;
+const sentDueList = () => st.sentWeeks.map((_, i) => i + 1)
+  .filter((k) => st.days[sentReviewDay(k)]?.status === "passed" && st.days[SDAY + k]?.status !== "passed");
+// 오늘(또는 다음) 할 문장 Day 주차. ignoreToday: 오늘 통과한 것까지 반영해 '내일' 미리 보기
+function sentenceMission(ignoreToday = false) {
+  const due = sentDueList();
+  if (!due.length) return null;
+  const k = due[0];
+  if (st.days[SDAY + k]?.started_at) return k;                    // 하던 문장 Day는 이어서
+  const d = currentDay();
+  if (!d) return k;
+  const cur = st.days[d];
+  if (cur?.started_at && cur.status !== "passed") return null;      // 하던 단어 Day 먼저 끝내기
+  const last = Object.values(st.days).filter((r) => r.status === "passed" && r.passed_at)
+    .sort((a, b) => (a.passed_at < b.passed_at ? 1 : -1))[0];
+  if (last && isSentDay(last.day)) return null;                     // 어제 문장 Day 했으면 오늘은 단어 Day
+  return k;
+}
+function sentCardHTML(k) {
+  const ss = sentWords(k), rec = dayRec(SDAY + k);
+  const learned = rec.status !== "learning";
+  const backlog = sentDueList().length;
+  return `<section class="card mission sent-day">
+    <div class="day-head"><span class="day-badge">✍️ 문장 Day ${k}</span><span class="day-theme">${esc(sentTheme(k))}</span></div>
+    <p class="muted" style="margin-top:6px">배운 단어로 만든 문장 ${ss.length}개를 외워요 · 약 15~20분</p>
+    <div class="chips7">${ss.map((x) => `<span>${x.emoji}</span>`).join("")}</div>
+    <ul class="steps">
+      <li class="${learned ? "done" : ""}"><span class="ic">✨</span>듣기 → 따라 읽기 2번 → 순서 맞추기 → 직접 쓰기<span class="num"></span></li>
+      <li><span class="ic">📝</span>한글 보고 문장 만들기 테스트<span class="num">${rec.test_rounds ? `도전 ${rec.test_rounds}번` : ""}</span></li>
+    </ul>
+    ${backlog > 1 ? `<p class="muted" style="font-size:15px;margin:6px 0 0">지난 문장 Day ${backlog}개 — 단어 Day와 하루씩 번갈아 해요</p>` : ""}
+    <button class="btn" id="startL">${learned ? "테스트 도전 ▶" : rec.started_at ? "이어서 하기 ▶" : "문장 학습 시작 ▶"}</button>
+    ${learned ? `<button class="btn ghost small" id="reLearn" style="margin-top:12px">문장 한 번 더 연습하고 테스트</button>` : ""}
+  </section>`;
+}
+function startSentenceDay(k, opts = {}) {
+  const d = SDAY + k, ss = sentWords(k);
+  const rec = dayRec(d);
+  if (!rec.started_at) { rec.started_at = S.nowISO(); saveDay(rec); }
+  const phases = [];
+  if (rec.status === "learning" || opts.relearn) phases.push(() => sentPractice(k));
+  phases.push(() => sentTest(k));
+  st.L = { session: newSession("lesson"), phases, p: -1, steps: [], i: 0, label: "", combo: 0, sentK: k };
+  saveSess(st.L.session);
+  $tabs.classList.add("hidden");
+  $app.className = "app focus";
+  ss.forEach(preloadSay);
+  nextPhase();
+}
+function sentPractice(k) {
+  const ss = sentWords(k), steps = [];
+  steps.push({ type: "phase", emoji: "👂", title: "1단계 · 듣고 이해하기", sub: `${sentTheme(k)} — 문장을 듣고 뜻을 알아봐요` });
+  ss.forEach((x) => steps.push({ type: "sintro", id: x.id }));
+  [1, 2].forEach((r) => {
+    steps.push({ type: "phase", emoji: "🎤", title: `2단계 · 따라 읽기 ${r}/2`, sub: "문장을 소리 내어 정확하게 읽으면 다음으로!" });
+    S.shuffle(ss).forEach((x) => steps.push({ type: "echo", id: x.id, round: r, kind: "x" }));
+  });
+  steps.push({ type: "phase", emoji: "🧩", title: "3단계 · 단어 순서 맞추기", sub: "섞인 단어를 순서대로 눌러 문장을 만들어요" });
+  S.shuffle(ss).forEach((x) => steps.push({ type: "practice", id: x.id, mode: "order", sent: true }));
+  steps.push({ type: "phase", emoji: "✍️", title: "4단계 · 직접 써 보기", sub: "한글 뜻을 보고 영어 문장을 직접 써요" });
+  S.shuffle(ss).forEach((x) => steps.push({ type: "stype", id: x.id }));
+  runSteps("문장 학습", steps, () => {
+    const rec = dayRec(SDAY + k);
+    if (rec.status === "learning") { rec.status = "testing"; rec.learned_at = S.nowISO(); saveDay(rec); }
+    nextPhase();
+  });
+}
+// 1단계: 문장 + 뜻, 그 주에 배운 단어는 색으로 표시. 한 번은 들어야 다음
+function sentHL(x) {
+  const week = sched(sentReviewDay(x.week))?.words || [];
+  const phrases = week.map((w) => S.spoken(w).toLowerCase()).filter((p) => p.length > 1).sort((a, b) => b.length - a.length);
+  const toks = x.example.split(/\s+/);
+  const bare = toks.map((t) => t.toLowerCase().replace(/[^a-z']/g, ""));
+  const mark = new Array(toks.length).fill(false);
+  for (const p of phrases) {
+    const pw = p.split(/\s+/);
+    for (let i = 0; i + pw.length <= bare.length; i++) {
+      if (pw.every((q, j) => bare[i + j] === q || (j === pw.length - 1 && (bare[i + j] === q + "s" || bare[i + j] === q + "es")))) for (let j = 0; j < pw.length; j++) mark[i + j] = true;
+    }
+  }
+  return toks.map((t, i) => (mark[i] ? `<b class="hl">${esc(t)}</b>` : esc(t))).join(" ");
+}
+function stepSentIntro(step, x) {
+  const L = st.L;
+  const intros = L.steps.filter((s) => s.type === "sintro");
+  const n = intros.indexOf(step) + 1;
+  let heard = false;
+  lessonFrame(`<p class="phase">1단계 · 듣고 이해하기 ${n}/${intros.length}</p>
+    <div class="card wordcard sent-card">
+      <div class="emoji">${x.emoji}</div>
+      <div class="sent-en">${sentHL(x)}</div>
+      <div class="sent-ko">${esc(x.example_ko)}</div>
+      ${sndBtns("x", "문장 듣기")}
+      <p class="muted" style="font-size:15px;margin:8px 0 0"><b class="hl">색칠된 단어</b>는 이번 주에 배운 단어예요</p>
+    </div>
+    <p class="muted" style="text-align:center;margin:12px 0 0;font-size:17px">듣고 소리 내어 두세 번 읽어 봐요!</p>
+    <button class="btn" id="go" style="margin-top:12px">문장을 들어 봐요</button>`);
+  const go = document.getElementById("go");
+  const ready = () => { heard = true; go.disabled = false; go.classList.add("ready"); go.textContent = "다음 ▶"; };
+  go.disabled = true;
+  L.sayT = setTimeout(() => say(x, "x").then(() => { if (st.L?.steps[st.L.i] === step) ready(); }), 500);
+  document.querySelectorAll("[data-snd]").forEach((b) => (b.onclick = () =>
+    say(x, "x", b.dataset.slow ? SLOW : 1).then(() => { if (st.L?.steps[st.L.i] === step) ready(); })));
+  go.onclick = () => { if (!heard) return; stopAll(); nextStep(); };
+}
+// 4단계: 한글만 보고 영어 문장 직접 쓰기 (대소문자·문장부호는 안 봐요). 틀린 단어는 빨강, 💡 힌트는 다음 단어 하나
+const sentNorm = (t) => t.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+function stepSentType(step, x) {
+  const L = st.L;
+  const all = L.steps.filter((s) => s.type === "stype");
+  const n = all.indexOf(step) + 1;
+  const ans = sentNorm(x.example);
+  const shownWords = x.example.split(/\s+/);
+  let hints = 0, tries = 0, done = false;
+  lessonFrame(`<p class="phase">4단계 · 직접 써 보기 ${n}/${all.length}</p>
+    <p class="prompt">영어 문장으로 써 보세요</p>
+    <div class="card wordcard" style="padding:16px"><div class="emoji" style="font-size:52px">${x.emoji}</div>
+      <div class="meaning" style="font-size:24px">${esc(x.example_ko)}</div>
+      <div class="muted" style="font-size:16px;margin-top:6px">단어 ${ans.length}개</div></div>
+    <textarea id="tIn" class="type-in" rows="2" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="여기에 영어로 써요"></textarea>
+    <div class="type-check" id="tChk"></div>
+    <div class="row" style="display:flex;gap:10px;margin-top:10px">
+      <button class="btn ghost" id="tHint" style="flex:1">💡 힌트</button>
+      <button class="btn" id="tOk" style="flex:2">확인</button></div>
+    <div class="spell-tools" style="margin-top:8px"><button class="hint-btn" id="tSnd">🔊 들어 보기 (힌트)</button></div>`);
+  const inp = document.getElementById("tIn"), chk = document.getElementById("tChk");
+  setTimeout(() => inp.focus(), 300);
+  const firstWrong = (got) => { for (let i = 0; i < ans.length; i++) if (got[i] !== ans[i]) return i; return got.length > ans.length ? ans.length : -1; };
+  const check = () => {
+    if (done) return;
+    const got = sentNorm(inp.value);
+    if (!got.length) return;
+    tries++;
+    const fw = firstWrong(got);
+    chk.innerHTML = got.map((g, i) => `<span class="${g === ans[i] ? "ok" : "no"}">${esc(g)}</span>`).join(" ")
+      + (got.length < ans.length ? ` <span class="miss">${"＿ ".repeat(ans.length - got.length)}</span>` : "");
+    if (fw === -1) {
+      done = true;
+      const clean = !hints && tries === 1;
+      record(x, { mode: "spell", phase: "practice", correct: clean, hint: !!hints, transcript: inp.value.trim() });
+      if (clean) { L.session.correct++; L.session.xp += 3; } else L.session.xp += 1;
+      saveSess(L.session);
+      fx("ok");
+      chk.insertAdjacentHTML("beforeend", `<div class="type-ok">${clean ? pick(PRAISE) : "완성! 👍"}</div>`);
+      document.getElementById("tOk").disabled = true;
+      say(x, "x").catch(() => {});
+      L.auto = setTimeout(() => { stopAll(); nextStep(); }, 2200);
+    } else {
+      fx("no");
+      chk.insertAdjacentHTML("beforeend", `<div class="type-no">빨간 단어를 고쳐 봐요${got.length < ans.length ? " · 아직 단어가 모자라요" : ""}</div>`);
+    }
+  };
+  document.getElementById("tOk").onclick = check;
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); check(); } });
+  document.getElementById("tHint").onclick = () => {
+    if (done) return;
+    hints++;
+    const got = sentNorm(inp.value), fw = firstWrong(got);
+    const upto = fw === -1 ? ans.length : Math.min(ans.length, fw + 1);
+    inp.value = shownWords.slice(0, upto).join(" ") + (upto < ans.length ? " " : "");
+    inp.focus();
+    chk.innerHTML = `<div class="type-no">💡 "${esc(shownWords[upto - 1])}" 까지 채웠어요</div>`;
+    if (upto === ans.length) check();
+  };
+  document.getElementById("tSnd").onclick = () => { hints++; say(x, "x").catch(() => {}); };
+}
+// 테스트: 한글만 보고 문장 만들기 (소리 없음), 틀린 문장은 다시 도전
+function sentTest(k) {
+  const ss = sentWords(k);
+  st.L.test = { day: SDAY + k, results: [], total: ss.length };
+  const steps = [{ type: "stestintro", k, n: ss.length }, ...S.shuffle(ss).map((x) => ({ type: "test", id: x.id, mode: "order", sent: true }))];
+  runSteps(`문장 Day ${k} 테스트`, steps, () => sentTestEnd(k));
+}
+function stepSentTestIntro(step) {
+  const rec = dayRec(SDAY + step.k);
+  lessonFrame(`<div class="celebrate"><div class="big">📝</div><h1>문장 Day ${step.k} 테스트</h1>
+    <p class="muted" style="margin:6px 0 18px">한글 뜻만 보고 문장 ${step.n}개를 만들어요. 모두 맞히면 통과!</p>
+    <div class="card test-rules"><div>소리는 안 나와요. 외운 문장을 떠올려 봐요</div>
+      <div class="muted">틀린 문장은 다시 도전할 수 있어요</div></div>
+    ${rec.test_rounds ? `<p class="muted" style="margin:12px 0 0">지난번에 ${rec.test_rounds}번 도전했어요. 이번엔 할 수 있어!</p>` : ""}
+    <button class="btn" id="go" style="margin-top:22px">테스트 시작!</button></div>`);
+  document.getElementById("go").onclick = nextStep;
+}
+function sentTestEnd(k) {
+  const L = st.L, T = L.test, d = SDAY + k;
+  const rec = dayRec(d);
+  const correct = T.results.filter((r) => r.ok).length;
+  const wrong = T.results.filter((r) => !r.ok).map((r) => r.q);
+  rec.test_rounds = (rec.test_rounds || 0) + 1;
+  if (rec.first_total == null) { rec.first_total = T.results.length; rec.first_correct = correct; }
+  if (rec.status === "learning") { rec.status = "testing"; rec.learned_at = rec.learned_at || S.nowISO(); }
+  if (wrong.length) {
+    saveDay(rec);
+    lessonFrame(`<div class="celebrate"><div class="big">💪</div><h1>${correct}개 맞았어요!</h1>
+      <p class="muted" style="margin:6px 0 16px">틀린 <b style="color:var(--primary-d)">${wrong.length}문장</b>만 다시 맞히면 통과예요</p>
+      <div class="wlist" style="text-align:left">${[...new Set(wrong.map((q) => q.id))].map((id) => { const x = st.byId[id];
+        return `<button class="wrow" data-id="${id}"><span class="em">${x.emoji}</span><span><div class="w" style="font-size:18px">${esc(x.example)}</div><div class="m">${esc(x.example_ko)}</div></span><span class="bx" style="background:var(--sky)">🔊</span></button>`; }).join("")}</div>
+      <button class="btn" id="again" style="margin-top:18px">다시 도전!</button></div>`);
+    document.querySelectorAll(".wrow").forEach((b) => (b.onclick = () => say(st.byId[b.dataset.id], "x")));
+    document.getElementById("again").onclick = () => { T.results = []; runSteps(`문장 Day ${k} 재도전`, S.shuffle(wrong).map((q) => ({ ...q, retryRound: true })), () => sentTestEnd(k)); };
+    return;
+  }
+  rec.status = "passed"; rec.passed_at = S.nowISO();
+  saveDay(rec);
+  const perfect = rec.first_correct === rec.first_total;
+  L.session.reviewed_words += sentWords(k).length;          // 연속 기록에 포함
+  L.session.xp += 80 + (perfect ? 30 : 0); L.session.ended_at = S.nowISO(); saveSess(L.session);
+  DB.flush();
+  fx("win");
+  lessonFrame(`<div class="celebrate"><div class="big">✍️🏆</div><h1>문장 Day ${k} 통과!</h1>
+    <p class="muted" style="margin:6px 0 14px">${perfect ? "한 번에 다 맞혔어요! 💯" : `${rec.test_rounds}번 만에 통과! 끝까지 해냈어요 👏`}</p>
+    <div class="wlist" style="text-align:left">${sentWords(k).map((x) => `<button class="wrow" data-id="${x.id}"><span class="em">${x.emoji}</span><span><div class="w" style="font-size:18px">${esc(x.example)}</div><div class="m">${esc(x.example_ko)}</div></span><span class="bx" style="background:var(--sky)">🔊</span></button>`).join("")}</div>
+    <p class="muted" style="font-size:16px;margin:10px 0 16px">문장을 눌러 한 번 더 들어 봐요 · ⭐ +${80 + (perfect ? 30 : 0)}</p>
+    <button class="btn" id="home">홈으로</button></div>`);
+  document.querySelectorAll(".wrow").forEach((b) => (b.onclick = () => say(st.byId[b.dataset.id], "x")));
+  document.getElementById("home").onclick = () => endLesson();
 }
 
 // ═════════════════════════ 학습 엔진 ═════════════════════════
@@ -343,6 +585,7 @@ function reviewMode(p, w) {
 }
 
 function startToday(opts = {}) {
+  if (!opts.reviewOnly && !passedToday()) { const k = sentenceMission(); if (k) return startSentenceDay(k, opts); }
   const phases = [];
   const d = currentDay();
   if (opts.reviewOnly || !d || passedToday()) {
@@ -392,7 +635,7 @@ function renderStep() {
   const step = st.L.steps[st.L.i];
   const w = st.byId[step.id];
   ({ phase: stepPhase, intro: stepIntro, echo: stepEcho, practice: stepQuiz, test: stepQuiz, review: stepQuiz, quiz: stepQuiz,
-     testintro: stepTestIntro })[step.type](step, w);
+     testintro: stepTestIntro, sintro: stepSentIntro, stype: stepSentType, stestintro: stepSentTestIntro })[step.type](step, w);
 }
 
 function lessonFrame(inner) {
@@ -798,12 +1041,13 @@ function stepEcho(step, w) {
   const n = echoes.indexOf(step) + 1;
   const isW = step.kind === "w";
   const shown = isW ? S.spoken(w) : w.example;
-  lessonFrame(`<p class="phase">발음하기 ${step.round || 1}/3 라운드 · ${n}/${echoes.length}</p>
+  const sentW = w.type === "sentence";
+  lessonFrame(`<p class="phase">${sentW ? `2단계 · 따라 읽기 ${step.round}/2` : `발음하기 ${step.round || 1}/3 라운드`} · ${n}/${echoes.length}</p>
     <p class="prompt">${isW ? "이 단어를 말해 보세요" : "이 문장을 말해 보세요"}</p>
     <div class="card wordcard" style="padding:18px">
       <div class="emoji" style="font-size:60px">${w.emoji}</div>
       ${isW ? `<div class="word ${shown.length > 10 ? "long" : ""}">${karaHTML(shown)}</div><div class="meaning">${esc(w.meaning)}</div>`
-            : `<div class="pattern">${karaHTML(shown, S.spoken(w))}</div><div class="muted" style="font-size:18px">${esc(w.example_ko)}</div>`}
+            : `<div class="pattern">${karaHTML(shown, sentW ? "" : S.spoken(w))}</div><div class="muted" style="font-size:18px">${esc(w.example_ko)}</div>`}
       ${sndBtns(step.kind, isW ? "단어 듣기" : "문장 듣기")}
     </div>
     ${speakPanelHTML()}
@@ -923,6 +1167,7 @@ function distractors(w, n = 3) {
 }
 
 function phaseLabel(step) {
+  if (step.sent) return step.type === "test" ? `문장 테스트 · 한글 보고 만들기${step.retryRound ? " · 재도전" : ""}` : `3단계 · 단어 순서 맞추기${step.again ? " · 다시 도전" : ""}`;
   if (step.type === "test") return `${{ 1: "1부 · 4지선다", 2: "2부 · 스펠링", 3: "3부 · 문장 만들기", 4: "4부 · 문장 말하기" }[step.part]}${step.retryRound ? " · 재도전" : ""}`;
   if (step.type === "review" || step.type === "quiz") return `복습${step.retry ? " · 다시 도전" : ""}`;
   if (step.round) return `스펠링 ${step.round}/2${step.mode !== "spell" ? " · 뜻 보고 고르기" : ""}${step.again ? " · 다시 도전" : ""}`;
@@ -1095,6 +1340,7 @@ function quizOrder(step, w) {
 
 // ── 3부 문장 말하기 테스트: 단어가 들어간 문장을 읽고, 음성이 일치해야 통과 ──
 function sentenceParts(w) {
+  if (w.type === "sentence") return { target: w.example, keys: [] };
   const sents = (w.example.match(/[^.?!]+[.?!]/g) || [w.example]).map((x) => x.trim());
   const ex = normalize(w.example).split(" ");
   const key = normalize(S.spoken(w)).split(" ")
@@ -1320,7 +1566,7 @@ function playlists() {
   const all = Object.values(st.progress);
   const w = (ps) => ps.map((p) => st.byId[p.word_id]).filter(Boolean);
   const weekAgo = S.todayKST(-6);
-  const done = passedToday(), cur = currentDay();
+  const done0 = passedToday(), done = done0 && !isSentDay(done0.day) ? done0 : null, cur = currentDay();
   const todayDay = done ? done.day : cur;
   const todayWords = todayDay ? dayWords(todayDay).filter((x) => done || st.progress[x.id]) : [];
   const nextDay = done ? cur : cur && cur + 1 <= lastDay() ? cur + 1 : null;

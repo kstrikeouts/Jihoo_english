@@ -115,6 +115,12 @@ async def main():
     words = []
     for f in sorted(DATA.glob("words_*.json")):
         words += json.loads(f.read_text(encoding="utf-8"))["words"]
+    # ✍️ 주간 문장 Day 문장도 같은 방식으로 (word = example = 영어 문장, meaning = example_ko = 한국어)
+    sp = DATA / "sentences.json"
+    if sp.exists():
+        for wk in json.loads(sp.read_text(encoding="utf-8"))["weeks"]:
+            for s in wk["sentences"]:
+                words.append({"id": s["id"], "word": s["en"], "meaning": s["ko"], "example": s["en"], "example_ko": s["ko"]})
     old = json.loads(MANIFEST.read_text(encoding="utf-8")).get("files", {}) if MANIFEST.exists() else {}
 
     todo = [w for w in words

@@ -136,7 +136,7 @@ function render() {
   const streak = S.streak(S.studyDates(D.sessions));
   const due = S.dueList(D.progress, 999).length;
   const L = DB.learner;
-  const passedN = Object.values(D.days).filter((r) => r.status === "passed").length;
+  const passedN = Object.values(D.days).filter((r) => r.status === "passed" && r.day < 200).length;
   const lastDay = D.sched.length;
   const testQ = D.answers.filter((a) => a.phase === "test" && inWeek(S.kstDate(a.answered_at), thisWeek));
 
@@ -339,7 +339,7 @@ function todayBanner(today, lastDay) {
   if (passedToday) {
     const r = passedToday, perfect = r.first_correct === r.first_total;
     icon = perfect ? "💯" : "✅";
-    title = `오늘 Day ${r.day} (${theme(r.day)}) 통과`;
+    title = r.day > 200 ? `오늘 ✍️ 문장 Day ${r.day - 200} 통과` : `오늘 Day ${r.day} (${theme(r.day)}) 통과`;
     sub = `첫 도전 ${r.first_correct}/${r.first_total} 정답${r.test_rounds > 1 ? ` · ${r.test_rounds}번 만에 통과` : " · 한 번에 통과"} · ${kstTime(r.passed_at)}`;
   } else if (cur) {
     const r = D.days[cur];
@@ -360,7 +360,7 @@ function dayTable(lastDay) {
     const rv = D.sched[i]?.kind === "review";
     return `<span title="Day ${i + 1}${rv ? " 복습" : ""}" style="min-width:0;aspect-ratio:1;border-radius:${rv ? "50%" : "6px"};background:${bg};display:grid;place-items:center;font-size:11px;color:${r?.status === "passed" ? "#fff" : "var(--muted)"};${rv && r?.status !== "passed" ? "outline:2px solid #F2C45A;outline-offset:-2px" : ""}">${rv ? "🌟" : i + 1}</span>`;
   }).join("");
-  const rows = Object.values(D.days).filter((r) => r.started_at).sort((a, b) => b.day - a.day).slice(0, 14);
+  const rows = Object.values(D.days).filter((r) => r.started_at).sort((a, b) => (b.updated_at || "").localeCompare(a.updated_at || "")).slice(0, 14);
   // 학년별로 묶어서 (학년마다 Day 수가 다를 수 있어 단어 id 의 학년으로 나눔)
   const cellList = cells.split("</span>").filter(Boolean).map((x) => x + "</span>");
   const gOf = (i) => (D.sched[i]?.words[0]?.id || "g4").split("-")[0].replace("g", "");
@@ -375,7 +375,7 @@ function dayTable(lastDay) {
   return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">${blocks.join("")}</div>
     <div class="legend" style="margin:10px 0 4px"><span><i style="background:var(--yellow)"></i>한 번에 통과</span><span><i style="background:var(--mint)"></i>재도전 후 통과</span><span><i style="background:var(--seq-2)"></i>진행 중</span><span>🌟 복습 Day</span></div>
     ${rows.length ? `<table class="t"><tr><th>Day</th><th>주제</th><th>상태</th><th style="text-align:right">첫 테스트</th><th style="text-align:right">도전</th></tr>
-    ${rows.map((r) => `<tr><td>${r.day}</td><td>${esc(theme(r.day))}</td>
+    ${rows.map((r) => `<tr><td>${r.day > 200 ? `✍️${r.day - 200}` : r.day}</td><td>${r.day > 200 ? "문장 Day (문장 5개)" : esc(theme(r.day))}</td>
       <td><span class="tag ${DSTATUS[r.status]?.[1] || ""}">${DSTATUS[r.status]?.[0] || r.status}</span>${r.passed_at ? ` <span class="muted" style="font-size:12px">${md(S.kstDate(r.passed_at))}</span>` : ""}</td>
       <td class="num">${r.first_total ? `${r.first_correct}/${r.first_total}` : "–"}</td><td class="num">${r.test_rounds || 0}번</td></tr>`).join("")}</table>`
       : `<p class="muted">아직 시작한 Day가 없어요</p>`}`;

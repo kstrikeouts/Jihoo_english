@@ -530,3 +530,16 @@ button.sync.test { background: #FFF1D6; color: #9A5B00; border-radius: 999px; pa
 .tip + .tip .tip-k { color: #B36B00; }
 .tip-v { font-size: 17px; line-height: 1.5; color: #2B2540; word-break: keep-all; }
 .tip-v b { color: #E0531F; font-weight: 800; }
+
+/* ✍️ 문장 Day */
+.mission.sent-day { background: linear-gradient(160deg, #FFF8E7, #FFE9C7); border: 3px solid #F5B942; }
+.mission.sent-day .day-badge { background: #F08C00; }
+.sent-card .sent-en { font: 700 30px/1.35 "Fredoka", sans-serif; color: #23214A; margin: 6px 0 8px; word-break: keep-all; }
+.sent-card .sent-ko { font-size: 21px; color: #555; margin-bottom: 10px; }
+b.hl { color: #E0531F; background: #FFF0C2; border-radius: 6px; padding: 0 3px; }
+.type-in { width: 100%; box-sizing: border-box; margin-top: 14px; padding: 14px; font: 600 24px/1.4 "Fredoka", sans-serif; border: 3px solid #C9C3F0; border-radius: 16px; resize: none; background: #fff; color: #23214A; }
+.type-in:focus { outline: none; border-color: #7B6CF6; }
+.type-check { margin-top: 10px; font: 600 22px/1.5 "Fredoka", sans-serif; text-align: center; min-height: 30px; word-break: break-word; }
+.type-check .ok { color: #13A05B; } .type-check .no { color: #E53935; text-decoration: underline wavy; } .type-check .miss { color: #aaa; }
+.type-check .type-ok { color: #13A05B; font-size: 22px; margin-top: 6px; font-family: inherit; }
+.type-check .type-no { color: #B36B00; font-size: 17px; margin-top: 6px; font-family: inherit; }
