@@ -33,6 +33,18 @@
      "en": "I go to bed late on Saturday.",
      "ko": "나는 토요일에 늦게 자.",
      "emoji": "🛏️"
+    },
+    {
+     "id": "s01-6",
+     "en": "What time is it now?",
+     "ko": "지금 몇 시야?",
+     "emoji": "🕐"
+    },
+    {
+     "id": "s01-7",
+     "en": "It is snowy on Sunday.",
+     "ko": "일요일에 눈이 와.",
+     "emoji": "☃️"
     }
    ]
   },
@@ -68,6 +80,18 @@
      "en": "This chicken soup is delicious.",
      "ko": "이 치킨 수프는 맛있어.",
      "emoji": "🍲"
+    },
+    {
+     "id": "s02-6",
+     "en": "I try on a new shirt.",
+     "ko": "나는 새 셔츠를 입어 봐.",
+     "emoji": "👕"
+    },
+    {
+     "id": "s02-7",
+     "en": "I buy bread at the store.",
+     "ko": "나는 가게에서 빵을 사.",
+     "emoji": "🥖"
     }
    ]
   },
@@ -103,6 +127,18 @@
      "en": "We play on the playground.",
      "ko": "우리는 운동장에서 놀아.",
      "emoji": "🛝"
+    },
+    {
+     "id": "s03-6",
+     "en": "The zoo is across from the hospital.",
+     "ko": "동물원은 병원 건너편에 있어.",
+     "emoji": "🦁"
+    },
+    {
+     "id": "s03-7",
+     "en": "My bedroom is next to the kitchen.",
+     "ko": "내 침실은 부엌 옆에 있어.",
+     "emoji": "🛏️"
     }
    ]
   },
@@ -138,6 +174,18 @@
      "en": "How about soccer after school?",
      "ko": "방과 후에 축구 어때?",
      "emoji": "⚽"
+    },
+    {
+     "id": "s04-6",
+     "en": "I go to school by bike.",
+     "ko": "나는 자전거로 학교에 가.",
+     "emoji": "🚴"
+    },
+    {
+     "id": "s04-7",
+     "en": "Let's go fishing this weekend.",
+     "ko": "이번 주말에 낚시하러 가자.",
+     "emoji": "🎣"
     }
    ]
   },
@@ -173,6 +221,18 @@
      "en": "I feel good after I exercise.",
      "ko": "나는 운동하고 나면 기분이 좋아.",
      "emoji": "💪"
+    },
+    {
+     "id": "s05-6",
+     "en": "I have ten fingers.",
+     "ko": "나는 손가락이 열 개 있어.",
+     "emoji": "🖐️"
+    },
+    {
+     "id": "s05-7",
+     "en": "This box is very heavy.",
+     "ko": "이 상자는 아주 무거워.",
+     "emoji": "📦"
     }
    ]
   },
@@ -208,6 +268,18 @@
      "en": "I watch TV with my family.",
      "ko": "나는 가족과 함께 TV를 봐.",
      "emoji": "📺"
+    },
+    {
+     "id": "s06-6",
+     "en": "My aunt is very busy.",
+     "ko": "우리 이모는 아주 바빠.",
+     "emoji": "👩"
+    },
+    {
+     "id": "s06-7",
+     "en": "I listen to music with my cousin.",
+     "ko": "나는 사촌과 함께 음악을 들어.",
+     "emoji": "🎧"
     }
    ]
   },
@@ -243,6 +315,18 @@
      "en": "We go to the sea in summer.",
      "ko": "우리는 여름에 바다에 가.",
      "emoji": "🌊"
+    },
+    {
+     "id": "s07-6",
+     "en": "Of course, I can come.",
+     "ko": "물론이지, 나 갈 수 있어.",
+     "emoji": "👌"
+    },
+    {
+     "id": "s07-7",
+     "en": "A bear lives in the mountain.",
+     "ko": "곰은 산에 살아.",
+     "emoji": "🐻"
     }
    ]
   },
@@ -278,6 +362,18 @@
      "en": "I will take a picture of the mountain.",
      "ko": "나는 산 사진을 찍을 거야.",
      "emoji": "📸"
+    },
+    {
+     "id": "s08-6",
+     "en": "Nice to meet you. I am from Korea.",
+     "ko": "만나서 반가워. 나는 한국에서 왔어.",
+     "emoji": "🇰🇷"
+    },
+    {
+     "id": "s08-7",
+     "en": "I am going to learn English this year.",
+     "ko": "나는 올해 영어를 배울 거야.",
+     "emoji": "📘"
     }
    ]
   },
@@ -313,6 +409,18 @@
      "en": "Please be quiet in the library.",
      "ko": "도서관에서는 조용히 해 주세요.",
      "emoji": "🤫"
+    },
+    {
+     "id": "s09-6",
+     "en": "Can I pay with cash?",
+     "ko": "현금으로 내도 돼요?",
+     "emoji": "💵"
+    },
+    {
+     "id": "s09-7",
+     "en": "My hair is long and my eyes are big.",
+     "ko": "내 머리는 길고 눈은 커.",
+     "emoji": "👧"
     }
    ]
   },
@@ -348,6 +456,18 @@
      "en": "I love animals and nature.",
      "ko": "나는 동물과 자연을 사랑해.",
      "emoji": "🌳"
+    },
+    {
+     "id": "s10-6",
+     "en": "It rains a lot in summer.",
+     "ko": "여름에는 비가 많이 와.",
+     "emoji": "🌧️"
+    },
+    {
+     "id": "s10-7",
+     "en": "That's too bad. Are you okay?",
+     "ko": "그거 참 안됐다. 괜찮아?",
+     "emoji": "😢"
     }
    ]
   },
@@ -383,6 +503,18 @@
      "en": "An elephant is stronger than a lion.",
      "ko": "코끼리는 사자보다 힘이 세.",
      "emoji": "🐘"
+    },
+    {
+     "id": "s11-6",
+     "en": "I want to be a scientist.",
+     "ko": "나는 과학자가 되고 싶어.",
+     "emoji": "🔬"
+    },
+    {
+     "id": "s11-7",
+     "en": "Please wait for me here.",
+     "ko": "여기서 나를 기다려 줘.",
+     "emoji": "⏳"
     }
    ]
   },
@@ -418,6 +550,18 @@
      "en": "Let's meet again next time.",
      "ko": "다음에 또 만나자.",
      "emoji": "👋"
+    },
+    {
+     "id": "s12-6",
+     "en": "I bring a cup and a spoon.",
+     "ko": "나는 컵과 숟가락을 가져와.",
+     "emoji": "🥄"
+    },
+    {
+     "id": "s12-7",
+     "en": "Do you remember my name?",
+     "ko": "너 내 이름 기억나?",
+     "emoji": "🤔"
     }
    ]
   },
@@ -453,6 +597,18 @@
      "en": "We eat cake and cookies at the party.",
      "ko": "우리는 파티에서 케이크와 쿠키를 먹어.",
      "emoji": "🍰"
+    },
+    {
+     "id": "s13-6",
+     "en": "I watch baseball videos on the internet.",
+     "ko": "나는 인터넷으로 야구 영상을 봐.",
+     "emoji": "💻"
+    },
+    {
+     "id": "s13-7",
+     "en": "Congratulations on your medal!",
+     "ko": "메달 딴 거 축하해!",
+     "emoji": "🏅"
     }
    ]
   },
@@ -488,6 +644,18 @@
      "en": "Please be on time for school.",
      "ko": "학교에 늦지 않게 와 주세요.",
      "emoji": "⏰"
+    },
+    {
+     "id": "s14-6",
+     "en": "The robot can sit and stand.",
+     "ko": "그 로봇은 앉고 설 수 있어.",
+     "emoji": "🤖"
+    },
+    {
+     "id": "s14-7",
+     "en": "Don't push your friends in line.",
+     "ko": "줄 서 있을 때 친구를 밀지 마.",
+     "emoji": "🚶"
     }
    ]
   },
@@ -523,6 +691,18 @@
      "en": "I call my grandmother on the telephone.",
      "ko": "나는 할머니께 전화를 드려.",
      "emoji": "☎️"
+    },
+    {
+     "id": "s15-6",
+     "en": "I write a letter to my friend.",
+     "ko": "나는 친구에게 편지를 써.",
+     "emoji": "✉️"
+    },
+    {
+     "id": "s15-7",
+     "en": "My dad reads the newspaper every morning.",
+     "ko": "우리 아빠는 매일 아침 신문을 읽으셔.",
+     "emoji": "📰"
     }
    ]
   },
@@ -558,6 +738,18 @@
      "en": "My mom works in an office.",
      "ko": "우리 엄마는 사무실에서 일하셔.",
      "emoji": "🏢"
+    },
+    {
+     "id": "s16-6",
+     "en": "I agree with you.",
+     "ko": "나는 네 말에 동의해.",
+     "emoji": "🤝"
+    },
+    {
+     "id": "s16-7",
+     "en": "The marathon runners are very fast.",
+     "ko": "마라톤 선수들은 정말 빨라.",
+     "emoji": "🏃"
     }
    ]
   },
@@ -593,6 +785,18 @@
      "en": "Can you give me your phone number?",
      "ko": "네 전화번호 좀 줄래?",
      "emoji": "📱"
+    },
+    {
+     "id": "s17-6",
+     "en": "Look at the top of the tree.",
+     "ko": "나무 꼭대기를 봐.",
+     "emoji": "🌲"
+    },
+    {
+     "id": "s17-7",
+     "en": "I start my homework in the afternoon.",
+     "ko": "나는 오후에 숙제를 시작해.",
+     "emoji": "📝"
     }
    ]
   },
@@ -628,6 +832,18 @@
      "en": "I buy two tickets for the film.",
      "ko": "나는 영화표 두 장을 사.",
      "emoji": "🎟️"
+    },
+    {
+     "id": "s18-6",
+     "en": "Ice is cold and wet.",
+     "ko": "얼음은 차갑고 축축해.",
+     "emoji": "🧊"
+    },
+    {
+     "id": "s18-7",
+     "en": "I decide to try again.",
+     "ko": "나는 다시 해 보기로 결심해.",
+     "emoji": "💡"
     }
    ]
   },
@@ -663,6 +879,18 @@
      "en": "I miss my friends when I am alone.",
      "ko": "나는 혼자 있을 때 친구들이 보고 싶어.",
      "emoji": "🥺"
+    },
+    {
+     "id": "s19-6",
+     "en": "The library is near my house.",
+     "ko": "도서관은 우리 집 근처에 있어.",
+     "emoji": "📚"
+    },
+    {
+     "id": "s19-7",
+     "en": "Do you know the end of the story?",
+     "ko": "그 이야기의 끝을 알아?",
+     "emoji": "📖"
     }
    ]
   }

@@ -1,5 +1,5 @@
 """주간 ✍️ 문장 Day 데이터 → data/sentences.json
-복습 Day(6일째)마다 한 주. 그 주에 배운 단어로 만든 문장 5개 (4학년 4~6단어 → 6학년 7~9단어)."""
+복습 Day(6일째)마다 한 주. 그 주에 배운 단어로 만든 문장 7개 (4학년 4~6단어 → 6학년 7~9단어)."""
 import json
 from pathlib import Path
 
@@ -100,9 +100,11 @@ W = [  # (영어, 한국어, 이모지)
   ("Baseball is my favorite sport.", "야구는 내가 제일 좋아하는 운동이야.", "⚾"),
   ("I miss my friends when I am alone.", "나는 혼자 있을 때 친구들이 보고 싶어.", "🥺")],
 ]
+EXTRA = [[('What time is it now?', '지금 몇 시야?', '🕐'), ('It is snowy on Sunday.', '일요일에 눈이 와.', '☃️')], [('I try on a new shirt.', '나는 새 셔츠를 입어 봐.', '👕'), ('I buy bread at the store.', '나는 가게에서 빵을 사.', '🥖')], [('The zoo is across from the hospital.', '동물원은 병원 건너편에 있어.', '🦁'), ('My bedroom is next to the kitchen.', '내 침실은 부엌 옆에 있어.', '🛏️')], [('I go to school by bike.', '나는 자전거로 학교에 가.', '🚴'), ("Let's go fishing this weekend.", '이번 주말에 낚시하러 가자.', '🎣')], [('I have ten fingers.', '나는 손가락이 열 개 있어.', '🖐️'), ('This box is very heavy.', '이 상자는 아주 무거워.', '📦')], [('My aunt is very busy.', '우리 이모는 아주 바빠.', '👩'), ('I listen to music with my cousin.', '나는 사촌과 함께 음악을 들어.', '🎧')], [('Of course, I can come.', '물론이지, 나 갈 수 있어.', '👌'), ('A bear lives in the mountain.', '곰은 산에 살아.', '🐻')], [('Nice to meet you. I am from Korea.', '만나서 반가워. 나는 한국에서 왔어.', '🇰🇷'), ('I am going to learn English this year.', '나는 올해 영어를 배울 거야.', '📘')], [('Can I pay with cash?', '현금으로 내도 돼요?', '💵'), ('My hair is long and my eyes are big.', '내 머리는 길고 눈은 커.', '👧')], [('It rains a lot in summer.', '여름에는 비가 많이 와.', '🌧️'), ("That's too bad. Are you okay?", '그거 참 안됐다. 괜찮아?', '😢')], [('I want to be a scientist.', '나는 과학자가 되고 싶어.', '🔬'), ('Please wait for me here.', '여기서 나를 기다려 줘.', '⏳')], [('I bring a cup and a spoon.', '나는 컵과 숟가락을 가져와.', '🥄'), ('Do you remember my name?', '너 내 이름 기억나?', '🤔')], [('I watch baseball videos on the internet.', '나는 인터넷으로 야구 영상을 봐.', '💻'), ('Congratulations on your medal!', '메달 딴 거 축하해!', '🏅')], [('The robot can sit and stand.', '그 로봇은 앉고 설 수 있어.', '🤖'), ("Don't push your friends in line.", '줄 서 있을 때 친구를 밀지 마.', '🚶')], [('I write a letter to my friend.', '나는 친구에게 편지를 써.', '✉️'), ('My dad reads the newspaper every morning.', '우리 아빠는 매일 아침 신문을 읽으셔.', '📰')], [('I agree with you.', '나는 네 말에 동의해.', '🤝'), ('The marathon runners are very fast.', '마라톤 선수들은 정말 빨라.', '🏃')], [('Look at the top of the tree.', '나무 꼭대기를 봐.', '🌲'), ('I start my homework in the afternoon.', '나는 오후에 숙제를 시작해.', '📝')], [('Ice is cold and wet.', '얼음은 차갑고 축축해.', '🧊'), ('I decide to try again.', '나는 다시 해 보기로 결심해.', '💡')], [('The library is near my house.', '도서관은 우리 집 근처에 있어.', '📚'), ('Do you know the end of the story?', '그 이야기의 끝을 알아?', '📖')]]
+W = [w + e for w, e in zip(W, EXTRA)]
 out = {"note": "주간 문장 Day — week n 은 n번째 복습 Day 통과 후 열림", "weeks": [
   {"n": i + 1, "sentences": [{"id": f"s{i+1:02d}-{j+1}", "en": en, "ko": ko, "emoji": em} for j, (en, ko, em) in enumerate(ws)]}
   for i, ws in enumerate(W)]}
-assert len(W) == 19 and all(len(w) == 5 for w in W)
+assert len(W) == 19 and all(len(w) == 7 for w in W)
 Path(__file__).resolve().parent.parent.joinpath("data/sentences.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("ok", sum(len(w) for w in W))

@@ -321,6 +321,7 @@ function renderHome() {
       <ul class="steps">
         ${rv || (!warm.words.length && !rec.warmup_at) ? "" : `<li class="${warmDone ? "done" : ""}"><span class="ic">☀️</span>${warm.prevDay ? `어제 배운 Day ${warm.prevDay} 복습` : "지난 단어 복습"}<span class="num">${warmDone ? "" : warm.words.length + "개"}</span></li>`}
         <li class="${learned ? "done" : ""}"><span class="ic">${rv ? "🔁" : "✨"}</span>${rv ? `단어 ${ws.length}개 반복 학습` : `오늘 단어 ${ws.length}개: 듣기 → 발음 3번 → 스펠링 2번`}<span class="num"></span></li>
+        ${(() => { const ds = dailySentFor(d); return ds ? `<li class="${ds.done ? "done" : ""}"><span class="ic">✍️</span>오늘의 문장 1개<span class="num"></span></li>` : ""; })()}
         <li><span class="ic">📝</span>${rv ? "복습 테스트 모두 맞히기" : "테스트 모두 맞히기"}<span class="num">${rec.test_rounds ? `도전 ${rec.test_rounds}번` : ""}</span></li>
       </ul>
       <button class="btn" id="startL">${learned ? "테스트 도전 ▶" : rec.started_at ? "이어서 하기 ▶" : "오늘 학습 시작 ▶"}</button>
@@ -378,11 +379,11 @@ function sentCardHTML(k) {
   const backlog = sentDueList().length;
   return `<section class="card mission sent-day">
     <div class="day-head"><span class="day-badge">✍️ 문장 Day ${k}</span><span class="day-theme">${esc(sentTheme(k))}</span></div>
-    <p class="muted" style="margin-top:6px">배운 단어로 만든 문장 ${ss.length}개를 외워요 · 약 15~20분</p>
+    <p class="muted" style="margin-top:6px">배운 단어로 만든 문장 ${ss.length}개를 외우고 발음해요 · 약 25분</p>
     <div class="chips7">${ss.map((x) => `<span>${x.emoji}</span>`).join("")}</div>
     <ul class="steps">
-      <li class="${learned ? "done" : ""}"><span class="ic">✨</span>듣기 → 따라 읽기 2번 → 순서 맞추기 → 직접 쓰기<span class="num"></span></li>
-      <li><span class="ic">📝</span>한글 보고 문장 만들기 테스트<span class="num">${rec.test_rounds ? `도전 ${rec.test_rounds}번` : ""}</span></li>
+      <li class="${learned ? "done" : ""}"><span class="ic">✨</span>듣기 → 따라 읽기 3번 → 순서 맞추기 → 직접 쓰기<span class="num"></span></li>
+      <li><span class="ic">📝</span>테스트: 한글 보고 문장 만들기 + 문장 말하기<span class="num">${rec.test_rounds ? `도전 ${rec.test_rounds}번` : ""}</span></li>
     </ul>
     ${backlog > 1 ? `<p class="muted" style="font-size:15px;margin:6px 0 0">지난 문장 Day ${backlog}개 — 단어 Day와 하루씩 번갈아 해요</p>` : ""}
     <button class="btn" id="startL">${learned ? "테스트 도전 ▶" : rec.started_at ? "이어서 하기 ▶" : "문장 학습 시작 ▶"}</button>
@@ -407,8 +408,8 @@ function sentPractice(k) {
   const ss = sentWords(k), steps = [];
   steps.push({ type: "phase", emoji: "👂", title: "1단계 · 듣고 이해하기", sub: `${sentTheme(k)} — 문장을 듣고 뜻을 알아봐요` });
   ss.forEach((x) => steps.push({ type: "sintro", id: x.id }));
-  [1, 2].forEach((r) => {
-    steps.push({ type: "phase", emoji: "🎤", title: `2단계 · 따라 읽기 ${r}/2`, sub: "문장을 소리 내어 정확하게 읽으면 다음으로!" });
+  [1, 2, 3].forEach((r) => {
+    steps.push({ type: "phase", emoji: "🎤", title: `2단계 · 따라 읽기 ${r}/3`, sub: r === 3 ? "마지막 라운드! 먼저 듣지 말고 혼자 읽어 봐요" : "문장을 소리 내어 정확하게 읽으면 다음으로!" });
     S.shuffle(ss).forEach((x) => steps.push({ type: "echo", id: x.id, round: r, kind: "x" }));
   });
   steps.push({ type: "phase", emoji: "🧩", title: "3단계 · 단어 순서 맞추기", sub: "섞인 단어를 순서대로 눌러 문장을 만들어요" });
@@ -441,7 +442,7 @@ function stepSentIntro(step, x) {
   const intros = L.steps.filter((s) => s.type === "sintro");
   const n = intros.indexOf(step) + 1;
   let heard = false;
-  lessonFrame(`<p class="phase">1단계 · 듣고 이해하기 ${n}/${intros.length}</p>
+  lessonFrame(`<p class="phase">${step.daily ? "✍️ 오늘의 문장 · 듣고 이해하기" : `1단계 · 듣고 이해하기 ${n}/${intros.length}`}</p>
     <div class="card wordcard sent-card">
       <div class="emoji">${x.emoji}</div>
       <div class="sent-en">${sentHL(x)}</div>
@@ -468,7 +469,7 @@ function stepSentType(step, x) {
   const ans = sentNorm(x.example);
   const shownWords = x.example.split(/\s+/);
   let hints = 0, tries = 0, done = false;
-  lessonFrame(`<p class="phase">4단계 · 직접 써 보기 ${n}/${all.length}</p>
+  lessonFrame(`<p class="phase">${step.daily ? "✍️ 오늘의 문장 · 직접 써 보기" : `4단계 · 직접 써 보기 ${n}/${all.length}`}</p>
     <p class="prompt">영어 문장으로 써 보세요</p>
     <div class="card wordcard" style="padding:16px"><div class="emoji" style="font-size:52px">${x.emoji}</div>
       <div class="meaning" style="font-size:24px">${esc(x.example_ko)}</div>
@@ -523,15 +524,20 @@ function stepSentType(step, x) {
 // 테스트: 한글만 보고 문장 만들기 (소리 없음), 틀린 문장은 다시 도전
 function sentTest(k) {
   const ss = sentWords(k);
-  st.L.test = { day: SDAY + k, results: [], total: ss.length };
-  const steps = [{ type: "stestintro", k, n: ss.length }, ...S.shuffle(ss).map((x) => ({ type: "test", id: x.id, mode: "order", sent: true }))];
+  const talk = canRecognize || azureReady();
+  const order = S.shuffle(ss).map((x) => ({ type: "test", id: x.id, mode: "order", sent: true }));
+  const speak = talk ? S.shuffle(ss).map((x) => ({ type: "test", id: x.id, mode: "chunk_speak", sent: true })) : [];
+  st.L.test = { day: SDAY + k, results: [], total: order.length + speak.length };
+  const steps = [{ type: "stestintro", k, n: ss.length, talk }, ...order];
+  if (speak.length) steps.push({ type: "phase", emoji: "🎤", title: "2부 · 문장 말하기", sub: "문장을 정확하게 읽으면 통과! 먼저 들어 봐도 돼요" }, ...speak);
   runSteps(`문장 Day ${k} 테스트`, steps, () => sentTestEnd(k));
 }
 function stepSentTestIntro(step) {
   const rec = dayRec(SDAY + step.k);
   lessonFrame(`<div class="celebrate"><div class="big">📝</div><h1>문장 Day ${step.k} 테스트</h1>
-    <p class="muted" style="margin:6px 0 18px">한글 뜻만 보고 문장 ${step.n}개를 만들어요. 모두 맞히면 통과!</p>
-    <div class="card test-rules"><div>소리는 안 나와요. 외운 문장을 떠올려 봐요</div>
+    <p class="muted" style="margin:6px 0 18px">모두 맞히면 통과!</p>
+    <div class="card test-rules"><div><b>1부</b> 한글 보고 문장 만들기 ${step.n}문제 (소리 없음)</div>
+      ${step.talk ? `<div><b>2부</b> 문장 말하기 ${step.n}문제</div>` : ""}
       <div class="muted">틀린 문장은 다시 도전할 수 있어요</div></div>
     ${rec.test_rounds ? `<p class="muted" style="margin:12px 0 0">지난번에 ${rec.test_rounds}번 도전했어요. 이번엔 할 수 있어!</p>` : ""}
     <button class="btn" id="go" style="margin-top:22px">테스트 시작!</button></div>`);
@@ -572,6 +578,32 @@ function sentTestEnd(k) {
   document.getElementById("home").onclick = () => endLesson();
 }
 
+// ── ✍️ 오늘의 문장: 단어 Day(학습·복습)마다 문장 1개 (이미 배운 단어 주차의 문장, 덜 연습한 것부터) ──
+const dsKey = () => DB.k("dailySent");
+function dailySentFor(d) {
+  const st0 = LSget(dsKey(), { byDay: {}, cnt: {}, done: {} });
+  if (st0.byDay[d]) return { id: st0.byDay[d], done: !!st0.done[d] };
+  const weeks = st.sentWeeks.map((_, i) => i + 1).filter((k) => st.days[sentReviewDay(k)]?.status === "passed");
+  if (!weeks.length) return null;
+  const cand = weeks.slice(-3).flatMap((k) => sentWords(k));
+  const min = Math.min(...cand.map((x) => st0.cnt[x.id] || 0));
+  const low = cand.filter((x) => (st0.cnt[x.id] || 0) === min);
+  const pickd = low[Math.floor(Math.random() * low.length)];
+  st0.byDay[d] = pickd.id; LSset(dsKey(), st0);
+  return { id: pickd.id, done: false };
+}
+function dailySentPhase(d, ds) {
+  const steps = [{ type: "phase", emoji: "✍️", title: "오늘의 문장", sub: "배운 단어로 만든 문장 하나! 듣고, 2번 읽고, 직접 써 봐요" },
+    { type: "sintro", id: ds.id, daily: true },
+    { type: "echo", id: ds.id, round: 1, kind: "x", daily: true }, { type: "echo", id: ds.id, round: 2, kind: "x", daily: true },
+    { type: "stype", id: ds.id, daily: true }];
+  runSteps("오늘의 문장", steps, () => {
+    const s0 = LSget(dsKey(), { byDay: {}, cnt: {}, done: {} });
+    if (!s0.done[d]) { s0.done[d] = true; s0.cnt[ds.id] = (s0.cnt[ds.id] || 0) + 1; LSset(dsKey(), s0); }
+    nextPhase();
+  });
+}
+
 // ═════════════════════════ 학습 엔진 ═════════════════════════
 // 철자 문제로 낼 수 있는지: 알파벳·띄어쓰기만, 글자 10개 이하
 const letterCount = (w) => w.word.replace(/[ ']/g, "").length;
@@ -602,6 +634,8 @@ function startToday(opts = {}) {
       if (!rec.warmup_at && warm.words.length && rec.status === "learning") phases.push(() => warmupPhase(d, warm));
       if (learning) phases.push(() => learnPhase(d, !!opts.relearn));
     }
+    const ds = dailySentFor(d);
+    if (ds && !ds.done) phases.push(() => dailySentPhase(d, ds));
     phases.push(() => testPhase(d));
   }
   if (!phases.length) return renderHome();
@@ -1042,7 +1076,7 @@ function stepEcho(step, w) {
   const isW = step.kind === "w";
   const shown = isW ? S.spoken(w) : w.example;
   const sentW = w.type === "sentence";
-  lessonFrame(`<p class="phase">${sentW ? `2단계 · 따라 읽기 ${step.round}/2` : `발음하기 ${step.round || 1}/3 라운드`} · ${n}/${echoes.length}</p>
+  lessonFrame(`<p class="phase">${step.daily ? `✍️ 오늘의 문장 · 따라 읽기 ${step.round}/2` : sentW ? `2단계 · 따라 읽기 ${step.round}/3` : `발음하기 ${step.round || 1}/3 라운드`}${step.daily ? "" : ` · ${n}/${echoes.length}`}</p>
     <p class="prompt">${isW ? "이 단어를 말해 보세요" : "이 문장을 말해 보세요"}</p>
     <div class="card wordcard" style="padding:18px">
       <div class="emoji" style="font-size:60px">${w.emoji}</div>
@@ -1167,7 +1201,7 @@ function distractors(w, n = 3) {
 }
 
 function phaseLabel(step) {
-  if (step.sent) return step.type === "test" ? `문장 테스트 · 한글 보고 만들기${step.retryRound ? " · 재도전" : ""}` : `3단계 · 단어 순서 맞추기${step.again ? " · 다시 도전" : ""}`;
+  if (step.sent) return step.type === "test" ? `문장 테스트 · ${step.mode === "chunk_speak" ? "2부 문장 말하기" : "1부 한글 보고 만들기"}${step.retryRound ? " · 재도전" : ""}` : `3단계 · 단어 순서 맞추기${step.again ? " · 다시 도전" : ""}`;
   if (step.type === "test") return `${{ 1: "1부 · 4지선다", 2: "2부 · 스펠링", 3: "3부 · 문장 만들기", 4: "4부 · 문장 말하기" }[step.part]}${step.retryRound ? " · 재도전" : ""}`;
   if (step.type === "review" || step.type === "quiz") return `복습${step.retry ? " · 다시 도전" : ""}`;
   if (step.round) return `스펠링 ${step.round}/2${step.mode !== "spell" ? " · 뜻 보고 고르기" : ""}${step.again ? " · 다시 도전" : ""}`;
@@ -1352,7 +1386,7 @@ function sentenceParts(w) {
 }
 function quizSentence(step, w) {
   const { target, keys } = sentenceParts(w);
-  const key = S.spoken(w);
+  const key = w.type === "sentence" ? "" : S.spoken(w);
   const i = target.toLowerCase().indexOf(key.toLowerCase());
   const shown = i >= 0
     ? esc(target.slice(0, i)) + `<b>${esc(target.slice(i, i + key.length))}</b>` + esc(target.slice(i + key.length))
